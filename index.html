@@ -2,7 +2,7 @@
 <html lang="bn" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
   <title>Serpent Arcade</title>
 
   <!-- Premium Bangla Google Fonts -->
@@ -12,7 +12,7 @@
 
   <style>
     :root {
-      --font-bangla: 'Hind Siliguri', sans-serif;
+      --font-bangla: system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
       --purple-300: #d8b4fe; --purple-400: #c084fc; --purple-500: #a855f7;
       --purple-600: #9333ea; --purple-700: #7e22ce;
       --accent-gradient: linear-gradient(135deg, #6d28d9 0%, #9333ea 55%, #a855f7 100%);
@@ -40,8 +40,9 @@
       --shadow-glow: 0 12px 32px rgba(88, 28, 135, 0.1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-bangla), system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-app); color: var(--text-primary); height: 100dvh; overflow: hidden; position: relative; transition: background 0.3s ease, color 0.3s ease; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-bangla); -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; overflow: hidden; }
+    body { background: var(--bg-app); color: var(--text-primary); height: 100dvh; position: relative; transition: background 0.3s ease, color 0.3s ease; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
     .hidden { display: none !important; }
     svg.ui-icon { display: block; flex-shrink: 0; }
 
@@ -68,6 +69,26 @@
       position: fixed; inset: 0; z-index: 500; background: var(--sk-bg); color: var(--sk-color);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       overflow: hidden; user-select: none; -webkit-user-select: none; transition: background 0.35s ease, color 0.35s ease;
+    }
+    #snake-layer.purple-online {
+      --sk-bg: radial-gradient(circle at 20% 15%, #2e1065 0%, #15072b 55%, #090314 100%);
+      --sk-color: #f5f3ff; --sk-grid: rgba(192, 132, 252, 0.065);
+      --sk-g1: #9333ea; --sk-g2: #7c3aed; --sk-g-op: 0.3;
+      --sk-emblem: linear-gradient(135deg, #6d28d9 0%, #9333ea 55%, #a855f7 100%);
+      --sk-emblem-sh: 0 16px 40px rgba(147, 51, 234, 0.45), inset 0 1px 1px rgba(255,255,255,0.4);
+      --sk-title: linear-gradient(135deg, #ede9fe 0%, #c084fc 60%, #a855f7 100%);
+      --sk-track-bd: rgba(192, 132, 252, 0.3); --sk-fill: linear-gradient(90deg, #6d28d9, #a855f7, #c084fc);
+      --sk-fill-sh: 0 0 14px rgba(168, 85, 247, 0.65); --sk-status: #d8b4fe;
+      --sk-surf: rgba(30, 12, 56, 0.78); --sk-bd: rgba(192, 132, 252, 0.34); --sk-dot: #c084fc;
+      --sk-btn-c: #ede9fe; --sk-btn-h: rgba(147, 51, 234, 0.25); --sk-btn-h-bd: #c084fc;
+      --sk-lbl: #d8b4fe; --sk-val: #c084fc;
+      --sk-wrap: linear-gradient(135deg, rgba(147, 51, 234, 0.42), rgba(192, 132, 252, 0.28));
+      --sk-wrap-sh: 0 16px 42px rgba(0, 0, 0, 0.55), 0 0 34px rgba(147, 51, 234, 0.28);
+      --sk-canvas: #120624; --sk-overlay: rgba(16, 6, 32, 0.84);
+      --sk-play: linear-gradient(135deg, #6d28d9, #9333ea);
+      --sk-play-sh: 0 8px 24px rgba(147, 51, 234, 0.48); --sk-play-sh-h: 0 12px 28px rgba(147, 51, 234, 0.65);
+      --sk-leg-bg: rgba(30, 12, 56, 0.66); --sk-leg-bd: rgba(192, 132, 252, 0.24); --sk-leg-c: #ede9fe;
+      --sk-dpad-bg: rgba(30, 12, 56, 0.86); --sk-dpad-c: #ede9fe; --sk-dpad-a: rgba(147, 51, 234, 0.38);
     }
     #snake-layer.pink-alert {
       --sk-bg: radial-gradient(circle at 20% 15%, #3d0c28 0%, #1a0613 55%, #0d030a 100%);
@@ -121,7 +142,8 @@
     .snake-stat-box { background: var(--sk-surf); border: 1px solid var(--sk-bd); border-radius: 13px; padding: 7px 8px; text-align: center; backdrop-filter: blur(10px); }
     .snake-stat-label { font-size: 10.5px; color: var(--sk-lbl); display: block; }
     .snake-stat-val { font-size: 16px; font-weight: 700; color: var(--sk-val); }
-    #snake-layer.pink-alert .snake-stat-val { color: var(--sk-val) !important; }
+    #snake-layer.pink-alert .snake-stat-val,
+    #snake-layer.purple-online .snake-stat-val { color: var(--sk-val) !important; }
 
     .snake-board-wrap { position: relative; width: min(100%, 400px); aspect-ratio: 1; flex-shrink: 1; max-height: 48dvh; border-radius: 20px; padding: 6px; background: var(--sk-wrap); box-shadow: var(--sk-wrap-sh); }
     #snake-canvas { width: 100%; height: 100%; display: block; border-radius: 15px; background: var(--sk-canvas); touch-action: none; }
@@ -138,14 +160,13 @@
     .dpad-down { grid-column: 2; grid-row: 2; } .dpad-right { grid-column: 3; grid-row: 2; }
 
     /* ================= MESSENGER SHELL WRAPPER ================= */
-    #messenger-root { position: relative; width: 100%; height: 100dvh; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #messenger-root { position: relative; width: 100%; height: 100%; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     #messenger-root input, #messenger-root textarea, #messenger-root [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: none; }
 
     .ambient-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; transform: translateZ(0); backface-visibility: hidden; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.24; will-change: transform; animation: floatOrb 20s ease-in-out infinite alternate; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.24; }
     .orb-1 { width: 460px; height: 460px; background: #6d28d9; top: -150px; left: -120px; }
-    .orb-2 { width: 380px; height: 380px; background: #9333ea; bottom: -140px; right: -100px; animation-delay: -7s; }
-    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, -25px) scale(1.08); } }
+    .orb-2 { width: 380px; height: 380px; background: #9333ea; bottom: -140px; right: -100px; }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -182,7 +203,7 @@
     @keyframes popUp { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     /* ================= AUTH SCREEN ================= */
-    #auth-screen { position: relative; z-index: 10; height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+    #auth-screen { position: relative; z-index: 10; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
     .auth-card { width: 100%; max-width: 420px; background: var(--bg-surface); backdrop-filter: var(--glass-blur); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 30px 26px; box-shadow: var(--shadow-glow); animation: popUp 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
     .brand-logo { display: flex; align-items: center; justify-content: center; gap: 11px; margin-bottom: 8px; }
     .brand-badge { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4); }
@@ -204,7 +225,7 @@
     .divider-or::before, .divider-or::after { content: ""; flex: 1; height: 1px; background: var(--border-color); }
 
     /* ================= MAIN APP SHELL ================= */
-    #app-shell { position: relative; z-index: 5; height: 100dvh; display: grid; grid-template-columns: 70px 320px 1fr; overflow: hidden; }
+    #app-shell { position: relative; z-index: 5; height: 100%; display: grid; grid-template-columns: 70px 320px 1fr; overflow: hidden; }
     .nav-rail { background: var(--bg-surface); backdrop-filter: var(--glass-blur); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 8px; z-index: 20; }
     .rail-top, .rail-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
     .rail-logo { width: 42px; height: 42px; border-radius: 13px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.38); cursor: pointer; transition: var(--transition); }
@@ -259,12 +280,12 @@
     .archive-toggle-pill:hover, .archive-toggle-pill.active { background: var(--bg-hover); color: var(--accent-text); border-color: var(--purple-400); }
 
     /* ================= CHAT WORKSPACE ================= */
-    .chat-workspace { display: flex; flex-direction: column; height: 100dvh; min-width: 0; overflow: hidden; position: relative; background: var(--bg-app); }
+    .chat-workspace { display: flex; flex-direction: column; height: 100%; min-width: 0; overflow: hidden; position: relative; background: var(--bg-app); }
     .empty-chat-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; }
     .empty-orb { width: 84px; height: 84px; border-radius: 26px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 18px; box-shadow: 0 16px 40px rgba(124, 58, 237, 0.38); animation: giftFloat 3.2s ease-in-out infinite; }
 
-    .active-chat-container { display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%; position: relative; background-size: cover; background-position: center; transform: translateZ(0); }
-    .chat-bg-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; transform: translateZ(0); backface-visibility: hidden; }
+    .active-chat-container { display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%; position: relative; background-size: cover; background-position: center; }
+    .chat-bg-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 
     .chat-header { padding: 10px 16px; background: var(--bg-surface); backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; z-index: 25; flex-shrink: 0; }
     .chat-header-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; cursor: pointer; }
@@ -273,7 +294,7 @@
     .chat-header-title { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 6px; line-height: 1.3; }
     .chat-header-title span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chat-header-sub { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-    .pulse-online-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); animation: onlinePulse 1.8s infinite; }
+    .pulse-online-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; display: inline-block; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); animation: onlinePulse 1.8s infinite; flex-shrink: 0; }
     @keyframes onlinePulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); } 70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
 
     .chat-header-menu-wrap { position: relative; flex-shrink: 0; }
@@ -290,18 +311,26 @@
     mark.search-match.current { background: #facc15; color: #1a102e; font-weight: 700; }
 
     .chat-main-body { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; z-index: 2; }
-    .messages-feed { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 44px 26px 22px; display: flex; flex-direction: column; gap: 13px; position: relative; scroll-behavior: smooth; }
+    .messages-feed { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 44px 26px 22px; display: flex; flex-direction: column; gap: 13px; position: relative; overflow-anchor: auto; }
     .date-divider { align-self: center; background: var(--bg-surface); backdrop-filter: blur(10px); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 11.5px; font-weight: 600; padding: 4px 14px; border-radius: 99px; margin: 8px 0; }
 
-    .msg-row { display: flex; flex-direction: column; max-width: min(76%, 680px); animation: msgPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); position: relative; }
+    .msg-row { display: flex; flex-direction: column; max-width: min(76%, 680px); position: relative; touch-action: pan-y; }
+    .msg-row.msg-animate { animation: msgPop 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes msgPop { from { opacity: 0; transform: translateY(7px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .msg-row.self { align-self: flex-end; align-items: flex-end; }
     .msg-row.other { align-self: flex-start; align-items: flex-start; }
     .msg-row.highlight-jump .msg-bubble { box-shadow: 0 0 0 3px var(--purple-400), 0 0 26px rgba(168, 85, 247, 0.7); transition: box-shadow 0.3s ease; }
 
-    .msg-wrapper { position: relative; display: inline-flex; flex-direction: column; max-width: 100%; }
+    .msg-wrapper { position: relative; display: inline-flex; flex-direction: column; max-width: 100%; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .msg-row.swiping .msg-wrapper { transition: none; }
     .msg-row.self .msg-wrapper { align-items: flex-end; }
     .msg-row.other .msg-wrapper { align-items: flex-start; }
+
+    /* Swipe-to-reply hint icon */
+    .swipe-reply-badge { position: absolute; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-panel); border: 1px solid var(--border-color); color: var(--accent-text); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.5); pointer-events: none; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; z-index: 1; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24); }
+    .swipe-reply-badge.left-side { left: -40px; }
+    .swipe-reply-badge.right-side { right: -40px; }
+    .swipe-reply-badge.ready { background: var(--purple-600); color: #fff; border-color: var(--purple-400); }
 
     .msg-bubble { padding: 12px 17px; border-radius: 20px; font-size: 15px; line-height: 1.56; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; position: relative; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14); }
     .msg-row.self .msg-bubble { background: var(--chat-self-bg, var(--purple-gradient)); color: #fff; border-bottom-right-radius: 5px; }
@@ -376,7 +405,7 @@
     .composer-input-box:focus-within { border-color: var(--purple-400); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.14); }
     .msg-rich-input { flex: 1; min-width: 0; border: none; background: transparent; color: var(--text-primary); padding: 6px 4px; font-size: 15.5px; min-height: 36px; max-height: 155px; line-height: 1.48; overflow-y: auto; overflow-x: hidden; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
     .msg-rich-input:empty::before { content: attr(data-placeholder); color: var(--text-muted); opacity: 0.9; pointer-events: none; }
-    .send-btn { width: 48px; height: 48px; border-radius: 16px; background: var(--accent-gradient); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 16px rgba(124, 58, 237, 0.38); transition: var(--transition); flex-shrink: 0; user-select: none; touch-action: manipulation; }
+    .send-btn { width: 48px; height: 48px; border-radius: 16px; background: var(--accent-gradient); color: #fff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 16px rgba(124, 58, 237, 0.38); transition: transform 0.15s ease, box-shadow 0.2s ease; flex-shrink: 0; user-select: none; touch-action: manipulation; }
     .send-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(124, 58, 237, 0.48); }
     .send-btn:active { transform: scale(0.93); }
 
@@ -428,7 +457,7 @@
       .nav-item { width: 72px; height: 48px; border-radius: 12px; }
       .nav-label-mini { display: block; }
       .sidebar-panel { grid-row: 1; border-right: none; }
-      .chat-workspace { position: fixed; inset: 0; height: 100dvh; z-index: 50; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+      .chat-workspace { position: fixed; inset: 0; height: 100%; z-index: 50; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
       .chat-workspace.mobile-open { transform: translateX(0); }
       .mobile-back-btn { display: inline-flex; }
       .chat-header { padding: 9px 10px; gap: 6px; }
@@ -740,7 +769,7 @@
                 </button>
 
                 <div class="composer-input-box">
-                  <div id="msg-input" class="msg-rich-input" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="এখানে লিখুন বা কিবোর্ডের ইমোজি/PNG দিন..."></div>
+                  <div id="msg-input" class="msg-rich-input" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="এখানে লিখুন "></div>
                   <button class="btn-icon" id="toggle-effect-btn" title="স্পেশাল গ্লো ও কনফেটি ইফেক্ট" style="width:34px; height:34px; border-radius:10px; align-self:center;">
                     <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                   </button>
@@ -809,7 +838,7 @@
     const BONUS_FOOD = { emoji: "⭐", color: "#facc15", points: 35, growth: 2 };
 
     const snakeState = {
-      running: false, paused: false, gameOver: false, pinkAlert: false,
+      running: false, paused: false, gameOver: false, pinkAlert: false, purpleOnline: false,
       snake: [], dir: { x: 1, y: 0 }, nextDirQueue: [], food: null, bonusFood: null,
       score: 0, best: Number(localStorage.getItem(SNAKE_BEST_KEY) || 0), level: 1,
       foodsEaten: 0, particles: [], floatingTexts: [], lastStepTime: 0, rafId: null
@@ -977,12 +1006,15 @@
     function drawSnakeCanvas(now) {
       const canvas = $("snake-canvas");
       if (!canvas) return;
-      const ctx = canvas.getContext("2d"), w = canvas.width, cell = w / SNAKE_GRID, isPink = snakeState.pinkAlert;
+      const ctx = canvas.getContext("2d"), w = canvas.width, cell = w / SNAKE_GRID;
+      const isPink = snakeState.pinkAlert, isPurple = !isPink && snakeState.purpleOnline;
       ctx.clearRect(0, 0, w, canvas.height);
 
       for (let gx = 0; gx < SNAKE_GRID; gx++) {
         for (let gy = 0; gy < SNAKE_GRID; gy++) {
-          ctx.fillStyle = isPink ? ((gx + gy) % 2 === 0 ? "#190713" : "#220a1a") : ((gx + gy) % 2 === 0 ? "#091320" : "#0b1726");
+          if (isPink) ctx.fillStyle = (gx + gy) % 2 === 0 ? "#190713" : "#220a1a";
+          else if (isPurple) ctx.fillStyle = (gx + gy) % 2 === 0 ? "#120624" : "#1a0933";
+          else ctx.fillStyle = (gx + gy) % 2 === 0 ? "#091320" : "#0b1726";
           ctx.fillRect(gx * cell, gy * cell, cell, cell);
         }
       }
@@ -1014,13 +1046,14 @@
         const pad = isHead ? cell * 0.06 : cell * (0.1 + (1 - ratio) * 0.08), sz = cell - pad * 2;
         ctx.save();
         if (isHead) {
-          ctx.shadowColor = isPink ? "rgba(244, 114, 182, 0.65)" : "rgba(52, 211, 153, 0.55)";
+          if (isPink) { ctx.shadowColor = "rgba(244, 114, 182, 0.65)"; ctx.fillStyle = "#f472b6"; }
+          else if (isPurple) { ctx.shadowColor = "rgba(192, 132, 252, 0.68)"; ctx.fillStyle = "#c084fc"; }
+          else { ctx.shadowColor = "rgba(52, 211, 153, 0.55)"; ctx.fillStyle = "#34d399"; }
           ctx.shadowBlur = cell * 0.45;
-          ctx.fillStyle = isPink ? "#f472b6" : "#34d399";
         } else {
-          ctx.fillStyle = isPink
-            ? `rgb(${Math.round(185 + ratio * 60)}, ${Math.round(35 + ratio * 65)}, ${Math.round(120 + ratio * 55)})`
-            : `rgb(16, ${Math.round(135 + ratio * 75)}, 125)`;
+          if (isPink) ctx.fillStyle = `rgb(${Math.round(185 + ratio * 60)}, ${Math.round(35 + ratio * 65)}, ${Math.round(120 + ratio * 55)})`;
+          else if (isPurple) ctx.fillStyle = `rgb(${Math.round(108 + ratio * 75)}, ${Math.round(36 + ratio * 52)}, ${Math.round(192 + ratio * 55)})`;
+          else ctx.fillStyle = `rgb(16, ${Math.round(135 + ratio * 75)}, 125)`;
         }
         ctx.beginPath(); ctx.roundRect(seg.x * cell + pad, seg.y * cell + pad, sz, sz, isHead ? sz * 0.36 : sz * 0.32); ctx.fill();
         ctx.restore();
@@ -1028,7 +1061,7 @@
         if (isHead) {
           const eyeR = Math.max(1.8, cell * 0.095), cx = (seg.x + 0.5) * cell, cy = (seg.y + 0.5) * cell, d = snakeState.dir;
           const fwd = cell * 0.17, side = cell * 0.18;
-          ctx.fillStyle = isPink ? "#500724" : "#042f2e";
+          ctx.fillStyle = isPink ? "#500724" : (isPurple ? "#2e1065" : "#042f2e");
           ctx.beginPath(); ctx.arc(cx + d.x * fwd - d.y * side, cy + d.y * fwd + d.x * side, eyeR, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.arc(cx + d.x * fwd + d.y * side, cy + d.y * fwd - d.x * side, eyeR, 0, Math.PI * 2); ctx.fill();
         }
@@ -1115,12 +1148,17 @@
       if (navigator.vibrate) navigator.vibrate([18, 30, 18]);
 
       if (state.currentUser) {
+        DB.update(`users/${state.currentUser.uid}`, { playingGame: false, online: true, lastSeen: Date.now() });
         if (!state.activeChatId && window.innerWidth > 860) {
           const visible = Object.values(state.chats || {}).filter((c) => !c.meta?.archivedBy?.[state.currentUser.uid]);
           if (visible.length === 1 && !localStorage.getItem(`pp_lock_${visible[0].meta.id}`)) { selectChat(visible[0].meta.id); return; }
         }
         if (canAutoMarkSeen()) markChatSeen(state.activeChatId);
         renderChatList(true);
+        if (state.activeChatId) {
+          scrollFeedToBottom(true);
+          setTimeout(() => scrollFeedToBottom(true), 90);
+        }
       }
     }
 
@@ -1134,6 +1172,9 @@
       $("snake-loading-screen").classList.add("hidden");
       $("snake-game-screen").classList.remove("hidden");
       document.title = "Serpent Arcade";
+      if (state.currentUser) {
+        DB.update(`users/${state.currentUser.uid}`, { playingGame: true, online: true, lastSeen: Date.now() });
+      }
       initSnakeCanvasSize(); updateSnakeHud(); updateSnakeAlertTheme();
       drawSnakeCanvas(performance.now()); startSnakeRenderLoop();
       if (navigator.vibrate) navigator.vibrate(25);
@@ -1197,9 +1238,10 @@
     };
 
     const BANGLA_FONTS = [
+      { id: "system-ui, -apple-system, 'Noto Sans Bengali', sans-serif", name: "নরমাল ডিফল্ট (স্পষ্ট ও পরিচ্ছন্ন)", desc: "সিস্টেম স্ট্যান্ডার্ড — সবচেয়ে নিট অ্যান্ড ক্লিন" },
+      { id: "'Noto Sans Bengali', sans-serif", name: "নোটো স্যান্স বাংলা", desc: "পরিচ্ছন্ন ও স্ট্যান্ডার্ড" },
       { id: "'Hind Siliguri', sans-serif", name: "হিন্দ শিলিগুড়ি (Hind Siliguri)", desc: "আধুনিক ও স্মার্ট মেসেজিং ফন্ট" },
       { id: "'Baloo Da 2', sans-serif", name: "বালু দা ২ (Baloo Da 2)", desc: "রাউন্ডেড ও মসৃণ" },
-      { id: "'Noto Sans Bengali', sans-serif", name: "নোটো স্যান্স বাংলা", desc: "পরিচ্ছন্ন ও স্ট্যান্ডার্ড" },
       { id: "'Noto Serif Bengali', serif", name: "নোটো সেরিফ বাংলা", desc: "এলিগ্যান্ট ও সাহিত্যিক" },
       { id: "'Tiro Bangla', serif", name: "তিরো বাংলা (Tiro Bangla)", desc: "ক্ল্যাসিক প্রিমিয়াম স্টাইল" },
       { id: "'Mina', sans-serif", name: "মিনা (Mina)", desc: "মিনিমাল ও শার্প" },
@@ -1243,9 +1285,10 @@
       currentUser: null, usersMap: {}, chats: {}, activeNav: "chats", activeChatId: null,
       activeMessages: {}, activeTyping: {}, showArchived: false,
       lastRenderHash: "", lastChatListHash: "", lastNotesHash: "", lastAppliedThemeKey: "", lastHeaderKey: "",
-      lastMsgCount: 0, lastSeenMsgTimestamp: 0, lastTypingSentAt: 0,
+      lastMsgCount: 0, lastLatestMsgId: null, lastSeenMsgTimestamp: 0, lastTypingSentAt: 0,
       replyTo: null, editingMsgId: null, sendWithEffect: false, selectedGiftId: GIFT_CATALOG[0].id,
-      unlockedChats: new Set(), localSeenIds: new Set(), searchMatchIndex: 0, searchMatches: [],
+      unlockedChats: new Set(), localSeenIds: new Set(), renderedMsgIds: new Set(),
+      searchMatchIndex: 0, searchMatches: [],
       unsubscribers: [], typingUnsub: null, expiryTimer: null, typingTimer: null, typingDisplayClearTimer: null, demoChannel: null
     };
 
@@ -1298,6 +1341,23 @@
 
     const getChatId = (u1, u2) => [u1, u2].sort().join("__");
     const isFeedNearBottom = () => { const f = $("messages-feed"); return !f || (f.scrollHeight - f.scrollTop - f.clientHeight < 140); };
+
+    function scrollFeedToBottom(deferred = false) {
+      const feed = $("messages-feed");
+      if (!feed) return;
+      feed.scrollTop = feed.scrollHeight;
+      $("scroll-bottom-btn")?.classList.add("hidden");
+      if (deferred) {
+        requestAnimationFrame(() => {
+          const f = $("messages-feed");
+          if (f) {
+            f.scrollTop = f.scrollHeight;
+            $("scroll-bottom-btn")?.classList.add("hidden");
+          }
+        });
+      }
+    }
+    window._scrollFeedToBottom = () => scrollFeedToBottom(true);
 
     function analyzeEmojiOnly(text = "") {
       const noSpaces = text.trim().replace(/\s+/g, "");
@@ -1416,8 +1476,8 @@
       const now = Date.now(), demoUid = "demo_me", partnerUid = "bot_tanha";
       localStorage.setItem(DEMO_KEY, JSON.stringify({
         users: {
-          [demoUid]: { uid: demoUid, name: "নাবিল হাসান", username: "nabil_bd", email: "demo@mymessenger.app", demoPass: "123456", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "অনলাইন", note: "আজ দারুণ দিন", noteTime: now, online: true, lastSeen: now, showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" },
-          [partnerUid]: { uid: partnerUid, name: "তানহা ইসলাম", username: "tanha_x", email: "tanha@demo.app", avatar: "🦋", avatarColor: "#9d174d", coverStyle: PROFILE_COVERS[2], bio: "শুধু আমাদের ব্যক্তিগত গল্প", statusText: "গল্পের বই পড়ছি", note: "নতুন থিমটা চমৎকার", noteTime: now, online: true, lastSeen: now, showOnline: true }
+          [demoUid]: { uid: demoUid, name: "নাবিল হাসান", username: "nabil_bd", email: "demo@mymessenger.app", demoPass: "123456", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "অনলাইন", note: "আজ দারুণ দিন", noteTime: now, online: true, playingGame: false, lastSeen: now, showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" },
+          [partnerUid]: { uid: partnerUid, name: "তানহা ইসলাম", username: "tanha_x", email: "tanha@demo.app", avatar: "🦋", avatarColor: "#9d174d", coverStyle: PROFILE_COVERS[2], bio: "শুধু আমাদের ব্যক্তিগত গল্প", statusText: "গল্পের বই পড়ছি", note: "নতুন থিমটা চমৎকার", noteTime: now, online: true, playingGame: false, lastSeen: now, showOnline: true }
         },
         usernames: { nabil_bd: demoUid, tanha_x: partnerUid },
         chats: {
@@ -1491,8 +1551,16 @@
       ensureDemoChannel();
       const savedTheme = localStorage.getItem("pp_theme");
       if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
-      const savedFont = localStorage.getItem("pp_font");
-      if (savedFont) document.documentElement.style.setProperty("--font-bangla", savedFont);
+
+      // Migrate old default Hind Siliguri once to crisp system default Bangla font
+      if (!localStorage.getItem("pp_font_default_v2")) {
+        if (localStorage.getItem("pp_font") === "'Hind Siliguri', sans-serif") {
+          localStorage.setItem("pp_font", BANGLA_FONTS[0].id);
+        }
+        localStorage.setItem("pp_font_default_v2", "1");
+      }
+      const savedFont = localStorage.getItem("pp_font") || BANGLA_FONTS[0].id;
+      document.documentElement.style.setProperty("--font-bangla", savedFont);
 
       if (isConfigValid(firebaseConfig)) {
         try {
@@ -1516,7 +1584,7 @@
             if (!profile) {
               const fallbackName = user.displayName || (user.email ? user.email.split("@")[0] : "ইউজার");
               const fallbackUser = (user.email ? user.email.split("@")[0] : "user").replace(/[^a-zA-Z0-9_]/g, "").toLowerCase() + "_" + user.uid.slice(0, 4);
-              profile = { uid: user.uid, name: fallbackName, username: fallbackUser, email: user.email || "", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "", note: "", noteTime: 0, online: true, lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" };
+              profile = { uid: user.uid, name: fallbackName, username: fallbackUser, email: user.email || "", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "", note: "", noteTime: 0, online: true, playingGame: isSnakeMode, lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" };
               await DB.set(`users/${user.uid}`, profile); await DB.set(`usernames/${fallbackUser}`, user.uid);
             }
             startAppSession(profile);
@@ -1536,9 +1604,9 @@
       Object.assign(state, {
         currentUser: null, usersMap: {}, chats: {}, activeChatId: null, activeMessages: {}, activeTyping: {},
         lastRenderHash: "", lastChatListHash: "", lastNotesHash: "", lastAppliedThemeKey: "", lastHeaderKey: "",
-        lastMsgCount: 0, replyTo: null, editingMsgId: null
+        lastMsgCount: 0, lastLatestMsgId: null, replyTo: null, editingMsgId: null
       });
-      state.unlockedChats.clear(); state.localSeenIds.clear();
+      state.unlockedChats.clear(); state.localSeenIds.clear(); state.renderedMsgIds.clear();
       updateSnakeAlertTheme();
       $("active-chat-container").classList.add("hidden"); $("empty-chat-state").classList.remove("hidden");
       $("chat-workspace").classList.remove("mobile-open"); $("app-shell").classList.add("hidden"); $("auth-screen").classList.remove("hidden");
@@ -1548,12 +1616,20 @@
       cleanupSession();
       state.currentUser = user; state.lastSeenMsgTimestamp = Date.now();
       $("auth-screen").classList.add("hidden"); $("app-shell").classList.remove("hidden");
-      applyFont(user.font || BANGLA_FONTS[0].id, false);
+
+      let chosenFont = user.font || BANGLA_FONTS[0].id;
+      if (chosenFont === "'Hind Siliguri', sans-serif" && !localStorage.getItem("pp_font_user_migrated")) {
+        chosenFont = BANGLA_FONTS[0].id;
+        localStorage.setItem("pp_font_user_migrated", "1");
+        await DB.update(`users/${user.uid}`, { font: chosenFont });
+      }
+      applyFont(chosenFont, false);
       applyThemeMode(user.themeMode || "dark", false);
 
-      await DB.update(`users/${user.uid}`, { online: true, lastSeen: Date.now() });
+      await DB.update(`users/${user.uid}`, { online: true, playingGame: isSnakeMode, lastSeen: Date.now() });
       if (state.isFirebase) {
         onDisconnect(ref(state.fbDb, `users/${user.uid}/online`)).set(false);
+        onDisconnect(ref(state.fbDb, `users/${user.uid}/playingGame`)).set(false);
         onDisconnect(ref(state.fbDb, `users/${user.uid}/lastSeen`)).set(serverTimestamp());
       }
       applyAvatarToElement($("rail-my-avatar"), state.currentUser);
@@ -1574,11 +1650,30 @@
       );
     }
 
+    function hasOnlinePartner() {
+      if (!state.currentUser) return false;
+      const uid = state.currentUser.uid;
+      return Object.values(state.chats || {}).some((chat) => {
+        if (!chat?.meta?.participants) return false;
+        const otherId = Object.keys(chat.meta.participants).find((id) => id !== uid);
+        const other = otherId && state.usersMap[otherId];
+        return Boolean(other && other.online && other.showOnline !== false);
+      });
+    }
+
     function updateSnakeAlertTheme() {
-      const hasUnread = hasUnreadIncomingMessages(), changed = snakeState.pinkAlert !== hasUnread;
-      snakeState.pinkAlert = hasUnread;
-      $("snake-layer")?.classList.toggle("pink-alert", hasUnread);
-      if (changed && isSnakeMode && !$("snake-game-screen").classList.contains("hidden")) drawSnakeCanvas(performance.now());
+      const hasUnread = hasUnreadIncomingMessages();
+      const friendOnline = hasOnlinePartner();
+      const nextPink = hasUnread;
+      const nextPurple = !hasUnread && friendOnline;
+      const changed = snakeState.pinkAlert !== nextPink || snakeState.purpleOnline !== nextPurple;
+      snakeState.pinkAlert = nextPink;
+      snakeState.purpleOnline = nextPurple;
+      $("snake-layer")?.classList.toggle("pink-alert", nextPink);
+      $("snake-layer")?.classList.toggle("purple-online", nextPurple);
+      if (changed && isSnakeMode && !$("snake-game-screen").classList.contains("hidden")) {
+        drawSnakeCanvas(performance.now());
+      }
     }
 
     function setupRealtimeListeners() {
@@ -1589,6 +1684,7 @@
         renderNotesStrip(); renderChatList();
         if (state.activeNav === "settings") renderSettingsPanel();
         if (state.activeChatId) updateActiveChatHeader();
+        updateSnakeAlertTheme();
       });
 
       DB.listen("chats", (val) => {
@@ -1611,11 +1707,16 @@
         }
 
         if (state.activeChatId && myChats[state.activeChatId]) {
-          const prevCount = state.lastMsgCount, wasNear = isFeedNearBottom();
-          state.activeMessages = myChats[state.activeChatId].messages || {};
-          renderMessages(Object.keys(state.activeMessages).length > prevCount && wasNear);
+          const prevCount = state.lastMsgCount;
+          const activeChatObj = myChats[state.activeChatId];
+          state.activeMessages = activeChatObj.messages || {};
+          const visibleMsgs = getVisibleMessagesForUser(activeChatObj, uid).sort((a, b) => a.timestamp - b.timestamp);
+          const newestMsg = visibleMsgs[visibleMsgs.length - 1];
+          const hasNewMsg = visibleMsgs.length > prevCount || (newestMsg && newestMsg.id !== state.lastLatestMsgId);
+          state.lastLatestMsgId = newestMsg ? newestMsg.id : null;
+          renderMessages(hasNewMsg);
           updateActiveChatHeader();
-          applyChatTheme(myChats[state.activeChatId].meta?.theme);
+          applyChatTheme(activeChatObj.meta?.theme);
           if (canAutoMarkSeen()) markChatSeen(state.activeChatId);
           if (state.activeNav === "memories") renderMemoriesPanel();
         }
@@ -1685,7 +1786,7 @@
         const profile = {
           uid, name, username, email, avatar: selectedSignupEmoji, avatarColor: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
           coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "", note: "", noteTime: 0,
-          online: true, lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark",
+          online: true, playingGame: isSnakeMode, lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark",
           ...(state.isFirebase ? {} : { demoPass: pass })
         };
         await DB.set(`users/${uid}`, profile); await DB.set(`usernames/${username}`, uid);
@@ -1810,7 +1911,7 @@
 
       const listHash = JSON.stringify({
         cleanQuery, activeChatId: state.activeChatId, showArchived: state.showArchived, unlocked: [...state.unlockedChats],
-        normal: normalChats.map((c) => [c.meta.id, c.displayName, c.isPinned, c.isOtherTyping, c.unread, c.previewText, c.lastTime, c.other.online, c.other.photoURL]),
+        normal: normalChats.map((c) => [c.meta.id, c.displayName, c.isPinned, c.isOtherTyping, c.unread, c.previewText, c.lastTime, c.other.online, c.other.playingGame, c.other.photoURL]),
         archived: archivedChats.map((c) => [c.meta.id, c.displayName, c.isOtherTyping, c.unread, c.previewText, c.lastTime])
       });
       if (!force && listHash === state.lastChatListHash && !cleanQuery) return;
@@ -1898,7 +1999,8 @@
     };
     window.clearChatForMe = async (cid) => {
       await DB.set(`chats/${cid}/meta/clearedBy/${state.currentUser.uid}`, Date.now());
-      state.lastRenderHash = ""; if (state.activeChatId === cid) renderMessages(false, true);
+      state.lastRenderHash = ""; state.renderedMsgIds.clear(); state.lastMsgCount = 0; state.lastLatestMsgId = null;
+      if (state.activeChatId === cid) renderMessages(false, true);
       renderChatList(true); updateSnakeAlertTheme(); showToast("আপনার দিক থেকে চ্যাট হিস্টরি পরিষ্কার করা হয়েছে");
     };
 
@@ -1920,23 +2022,31 @@
       if (pin && !state.unlockedChats.has(cid)) { openPinPromptModal(cid, pin); return; }
       if (state.typingUnsub) { try { state.typingUnsub(); } catch {} state.typingUnsub = null; }
 
-      Object.assign(state, { activeChatId: cid, lastRenderHash: "", lastAppliedThemeKey: "", lastHeaderKey: "", lastMsgCount: 0, replyTo: null, editingMsgId: null });
+      Object.assign(state, { activeChatId: cid, lastRenderHash: "", lastAppliedThemeKey: "", lastHeaderKey: "", lastMsgCount: 0, lastLatestMsgId: null, replyTo: null, editingMsgId: null });
+      state.renderedMsgIds.clear();
+      $("messages-feed").innerHTML = "";
       ["reply-preview-bar", "inchat-search-bar", "emoji-popover", "gift-popover", "chat-header-dropdown", "react-picker", "empty-chat-state"].forEach((id) => $(id).classList.add("hidden"));
       $("inchat-search-input").value = "";
       $("active-chat-container").classList.remove("hidden"); $("chat-workspace").classList.add("mobile-open");
 
       state.activeMessages = chat.messages || {}; state.activeTyping = chat.typing || {};
       updateActiveChatHeader(); applyChatTheme(chat.meta?.theme); renderMessages(true, true);
+      scrollFeedToBottom(true);
+      setTimeout(() => { if (state.activeChatId === cid) scrollFeedToBottom(true); }, 120);
+      setTimeout(() => { if (state.activeChatId === cid) scrollFeedToBottom(true); }, 320);
+
       if (!isSnakeMode) await markChatSeen(cid);
       renderChatList(true);
 
       state.typingUnsub = DB.listen(`chats/${cid}/typing`, (val) => {
         if (state.activeChatId !== cid) return;
         state.activeTyping = val || {};
-        renderMessages(isFeedNearBottom(), true); updateActiveChatHeader(); renderChatList(true);
+        renderTypingIndicator();
+        updateActiveChatHeader();
+        renderChatList();
         clearTimeout(state.typingDisplayClearTimer);
         state.typingDisplayClearTimer = setTimeout(() => {
-          if (state.activeChatId === cid) { renderMessages(false, true); updateActiveChatHeader(); renderChatList(true); }
+          if (state.activeChatId === cid) { renderTypingIndicator(); updateActiveChatHeader(); renderChatList(); }
         }, 6200);
       });
     };
@@ -2020,17 +2130,26 @@
 
       const nick = meta.nicknames?.[other.uid], title = nick || other.name, hasLock = Boolean(localStorage.getItem(`pp_lock_${cid}`));
       const isTyping = Boolean(state.activeTyping?.[other.uid]?.isTyping && (Date.now() - (state.activeTyping[other.uid].timestamp || 0) < 6000));
-      const statusHtml = isTyping
-        ? `<span style="color:var(--accent-text); font-weight:600;">টাইপ করছে...</span>`
-        : (other.online && other.showOnline !== false
-            ? `<span class="pulse-online-dot"></span><span style="color:#4ade80; font-weight:600;">অনলাইন</span>${other.statusText ? ` • ${escapeHtml(other.statusText)}` : ""}`
-            : (other.showOnline === false ? `<span style="color:var(--text-muted);">অফলাইন</span>` : `<span style="color:var(--text-secondary);">● ${escapeHtml(formatLastSeen(other.lastSeen))}</span>`));
+      let statusHtml = "";
+      if (isTyping) {
+        statusHtml = `<span style="color:var(--accent-text); font-weight:600;">টাইপ করছে...</span>`;
+      } else if (other.online && other.showOnline !== false) {
+        if (other.playingGame) {
+          statusHtml = `<span class="pulse-online-dot" style="background:#a855f7;"></span><span style="color:var(--accent-text); font-weight:600;">🐍 সাপ গেম খেলছে</span>`;
+        } else {
+          statusHtml = `<span class="pulse-online-dot"></span><span style="color:#4ade80; font-weight:600;">অনলাইন</span>${other.statusText ? ` • ${escapeHtml(other.statusText)}` : ""}`;
+        }
+      } else if (other.showOnline === false) {
+        statusHtml = `<span style="color:var(--text-muted);">অফলাইন</span>`;
+      } else {
+        statusHtml = `<span style="color:var(--text-secondary);">● ${escapeHtml(formatLastSeen(other.lastSeen))}</span>`;
+      }
 
       const iBlocked = Boolean(meta.blockedBy?.[uid]), theyBlocked = Boolean(meta.blockedBy?.[other.uid]);
       const clearedAt = meta.clearedBy?.[uid] || 0, pinId = meta.pinnedMessageId, pinnedMsg = pinId && state.activeMessages[pinId];
       const showPin = Boolean(pinnedMsg && pinnedMsg.timestamp > clearedAt && !pinnedMsg.deleted && (!pinnedMsg.expiresAt || pinnedMsg.expiresAt > Date.now()));
       const pinText = showPin ? (pinnedMsg.text || pinnedMsg.giftData?.title || (pinnedMsg.stickerUrl || pinnedMsg.imageUrl ? "✨ পিন করা স্টিকার" : "পিন করা মেসেজ")) : "";
-      const headerKey = JSON.stringify([cid, title, hasLock, statusHtml, iBlocked, theyBlocked, showPin ? pinId : "", pinText, other.photoURL || other.avatar, other.avatarColor]);
+      const headerKey = JSON.stringify([cid, title, hasLock, statusHtml, iBlocked, theyBlocked, showPin ? pinId : "", pinText, other.photoURL || other.avatar, other.avatarColor, Boolean(other.playingGame)]);
       if (headerKey === state.lastHeaderKey) return;
       state.lastHeaderKey = headerKey;
 
@@ -2079,7 +2198,115 @@
     $("messages-feed").addEventListener("scroll", () => $("scroll-bottom-btn").classList.toggle("hidden", isFeedNearBottom()));
     $("scroll-bottom-btn").onclick = () => $("messages-feed").scrollTo({ top: $("messages-feed").scrollHeight, behavior: "smooth" });
 
-    /* ================= RENDER MESSAGES ================= */
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", () => {
+        if (!isSnakeMode && state.activeChatId && (document.activeElement === $("msg-input") || isFeedNearBottom())) {
+          scrollFeedToBottom(true);
+        }
+      });
+    }
+
+    /* ================= RENDER MESSAGES (ZERO-FLICKER KEYED SYNC) ================= */
+    function ensureTypingSlot(feed) {
+      let slot = $("typing-indicator-slot");
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.id = "typing-indicator-slot";
+        slot.className = "hidden";
+      }
+      if (slot.parentElement !== feed || feed.lastElementChild !== slot) {
+        feed.appendChild(slot);
+      }
+      return slot;
+    }
+
+    function renderTypingIndicator() {
+      const feed = $("messages-feed"), cid = state.activeChatId;
+      if (!feed || !cid || !state.currentUser) return;
+      const other = getOtherParticipant(cid);
+      const isOtherTyping = Boolean(other && state.activeTyping?.[other.uid]?.isTyping && (Date.now() - (state.activeTyping[other.uid].timestamp || 0) < 6000));
+      const slot = ensureTypingSlot(feed);
+      const wasNear = isFeedNearBottom();
+
+      if (isOtherTyping) {
+        const nextText = `${other.name.split(" ")[0]} লিখছে...`;
+        if (slot.classList.contains("hidden") || slot.dataset.label !== nextText) {
+          slot.dataset.label = nextText;
+          slot.className = "typing-bubble";
+          slot.innerHTML = `<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div><span style="font-size:11.5px; color:var(--text-secondary); margin-left:4px;">${escapeHtml(nextText)}</span>`;
+          if (wasNear) scrollFeedToBottom(true);
+        }
+      } else if (!slot.classList.contains("hidden")) {
+        slot.className = "hidden";
+        slot.innerHTML = "";
+        slot.dataset.label = "";
+      }
+    }
+
+    function buildMsgInnerHtml(m, uid, other, searchQ) {
+      const isSelf = m.senderId === uid, isDeleted = m.deleted;
+      let extraCls = "", contentHtml = "";
+
+      if (isDeleted) {
+        contentHtml = `এই মেসেজটি মুছে ফেলা হয়েছে`;
+      } else if (m.type === "gift" && m.giftData) {
+        extraCls = "gift-bubble";
+        const g = m.giftData;
+        contentHtml = `
+          <div class="gift-card" style="background:${escapeHtml(g.grad)};">
+            <div class="gift-icon-wrap">${escapeHtml(g.icon)}</div>
+            <div class="gift-title">${escapeHtml(g.title)}</div>
+            <div class="gift-sub">${escapeHtml(g.sub)}</div>
+            ${g.note ? `<div class="gift-note">"${escapeHtml(g.note)}"</div>` : ""}
+            ${g.opened ? `<div class="gift-opened-badge">✨ গিফট ওপেন করা হয়েছে ✓</div>` : `<button class="gift-open-btn" onclick="openGiftCard('${escapeHtml(m.id)}')">🎁 গিফট ওপেন করুন</button>`}
+          </div>`;
+      } else if ((m.type === "sticker" && m.stickerUrl) || (m.type === "image" && m.imageUrl)) {
+        extraCls = "sticker-bubble";
+        contentHtml = `<img src="${escapeHtml(sanitizeImageUrl(m.stickerUrl || m.imageUrl))}" class="chat-sticker-img" onload="if(window._keepScrollBottom && window._scrollFeedToBottom) window._scrollFeedToBottom();" alt="স্টিকার" />`;
+      } else {
+        const emojiCheck = analyzeEmojiOnly(m.text);
+        if (emojiCheck.isEmojiOnly) {
+          extraCls = `jumbo-emoji ${emojiCheck.count === 1 ? "jumbo-1" : "jumbo-2"}`;
+          contentHtml = `<span class="jumbo-emoji-text">${escapeHtml(m.text.trim())}</span>`;
+        } else {
+          contentHtml = highlightHtmlText(formatRichText(m.text), searchQ);
+        }
+      }
+
+      const reactCounts = {};
+      Object.values(m.reactions || {}).forEach((em) => (reactCounts[em] = (reactCounts[em] || 0) + 1));
+      const reactHtml = Object.keys(reactCounts).length
+        ? `<div class="reactions-pill" title="রিয়্যাকশন পরিবর্তন/রিমুভ করতে ক্লিক করুন" onclick="toggleMyReaction('${escapeHtml(m.id)}')">${Object.entries(reactCounts).map(([e, c]) => `${e}${c > 1 ? toBnNumber(c) : ""}`).join(" ")}</div>`
+        : "";
+      const replyHtml = m.replyTo && !isDeleted
+        ? `<div class="reply-quote" onclick="event.stopPropagation(); jumpToMessage('${escapeHtml(m.replyTo.id)}')"><strong>${escapeHtml(m.replyTo.senderName)}</strong><br>${escapeHtml(m.replyTo.text)}</div>`
+        : "";
+      const isSeen = other && m.seenBy?.[other.uid];
+      const receipt = isSelf ? `<span style="color:${isSeen ? "var(--accent-text)" : "var(--text-muted)"}; display:inline-flex; align-items:center;" title="${isSeen ? "দেখেছেন" : "পাঠানো হয়েছে"}">${isSeen ? ICONS.checkDouble : ICONS.check}</span>` : "";
+
+      return `
+        <div class="swipe-reply-badge">${ICONS.reply}</div>
+        <div class="msg-wrapper">
+          ${!isDeleted ? `<div class="msg-actions-hover">
+            <button class="mini-act-btn" onclick="openReactPicker(event, '${escapeHtml(m.id)}')" title="রিয়্যাকশন">${ICONS.smile}</button>
+            <button class="mini-act-btn" onclick="setReply('${escapeHtml(m.id)}')" title="রিপ্লাই">${ICONS.reply}</button>
+            <button class="mini-act-btn" onclick="toggleStarMsg('${escapeHtml(m.id)}')" title="স্টার">${ICONS.star}</button>
+            <button class="mini-act-btn" onclick="pinMsg('${escapeHtml(m.id)}')" title="পিন">${ICONS.pin}</button>
+            ${isSelf && (!m.type || m.type === "text") ? `<button class="mini-act-btn" onclick="startEditMsg('${escapeHtml(m.id)}')" title="এডিট">${ICONS.edit}</button>` : ""}
+            ${isSelf ? `<button class="mini-act-btn" onclick="deleteMsg('${escapeHtml(m.id)}')" title="আনসেন্ড">${ICONS.trash}</button>` : ""}
+          </div>` : ""}
+          <div class="msg-bubble ${extraCls} ${isDeleted ? "deleted" : ""} ${m.effect === "glow" ? "effect-glow" : ""}" onclick="toggleMobileMsgActions(event, '${escapeHtml(m.id)}')">
+            ${replyHtml}${contentHtml}
+          </div>
+        </div>
+        ${reactHtml}
+        <div class="msg-meta">
+          ${m.starredBy?.[uid] ? `<span style="color:#facc15; display:inline-flex;">${ICONS.star}</span>` : ""}
+          <span>${formatTime(m.timestamp)}</span>
+          ${m.edited ? "<span>(সম্পাদিত)</span>" : ""}${receipt}
+        </div>`;
+    }
+
     function renderMessages(scrollToBottom = false, forceRender = false) {
       const feed = $("messages-feed"), cid = state.activeChatId;
       if (!cid || !feed || !state.currentUser) return;
@@ -2089,95 +2316,98 @@
       const msgs = Object.values(state.activeMessages || {})
         .filter((m) => m.timestamp > clearedAt && (!m.expiresAt || m.expiresAt > now))
         .sort((a, b) => a.timestamp - b.timestamp);
-      const isOtherTyping = Boolean(other && state.activeTyping?.[other.uid]?.isTyping && (now - (state.activeTyping[other.uid].timestamp || 0) < 6000));
 
       const renderHash = JSON.stringify({
-        cid, searchQ, isOtherTyping, clearedAt,
+        cid, searchQ, clearedAt, otherSeenKey: other?.uid || "",
         msgs: msgs.map((m) => [m.id, m.text, m.deleted, m.edited, m.stickerUrl || m.imageUrl, m.giftData?.opened, JSON.stringify(m.reactions || {}), JSON.stringify(m.seenBy || {}), JSON.stringify(m.starredBy || {})])
       });
       if (!forceRender && renderHash === state.lastRenderHash) {
-        if (scrollToBottom) feed.scrollTop = feed.scrollHeight;
+        if (scrollToBottom) scrollFeedToBottom(true);
+        renderTypingIndicator();
         return;
       }
       state.lastRenderHash = renderHash;
-      state.lastMsgCount = Object.keys(state.activeMessages || {}).length;
+      state.lastMsgCount = msgs.length;
+      state.lastLatestMsgId = msgs.length ? msgs[msgs.length - 1].id : null;
 
-      let html = "", lastDateKey = "";
-      msgs.forEach((m) => {
-        const dKey = new Date(m.timestamp).toDateString();
-        if (dKey !== lastDateKey) { lastDateKey = dKey; html += `<div class="date-divider">${formatDateLabel(m.timestamp)}</div>`; }
-        const isSelf = m.senderId === uid, isDeleted = m.deleted;
-        let extraCls = "", contentHtml = "";
+      const typingSlot = ensureTypingSlot(feed);
 
-        if (isDeleted) {
-          contentHtml = `এই মেসেজটি মুছে ফেলা হয়েছে`;
-        } else if (m.type === "gift" && m.giftData) {
-          extraCls = "gift-bubble";
-          const g = m.giftData;
-          contentHtml = `
-            <div class="gift-card" style="background:${escapeHtml(g.grad)};">
-              <div class="gift-icon-wrap">${escapeHtml(g.icon)}</div>
-              <div class="gift-title">${escapeHtml(g.title)}</div>
-              <div class="gift-sub">${escapeHtml(g.sub)}</div>
-              ${g.note ? `<div class="gift-note">"${escapeHtml(g.note)}"</div>` : ""}
-              ${g.opened ? `<div class="gift-opened-badge">✨ গিফট ওপেন করা হয়েছে ✓</div>` : `<button class="gift-open-btn" onclick="openGiftCard('${escapeHtml(m.id)}')">🎁 গিফট ওপেন করুন</button>`}
-            </div>`;
-        } else if ((m.type === "sticker" && m.stickerUrl) || (m.type === "image" && m.imageUrl)) {
-          extraCls = "sticker-bubble";
-          contentHtml = `<img src="${escapeHtml(sanitizeImageUrl(m.stickerUrl || m.imageUrl))}" class="chat-sticker-img" onload="if(window._keepScrollBottom) document.getElementById('messages-feed').scrollTop = document.getElementById('messages-feed').scrollHeight;" alt="স্টিকার" />`;
-        } else {
-          const emojiCheck = analyzeEmojiOnly(m.text);
-          if (emojiCheck.isEmojiOnly) {
-            extraCls = `jumbo-emoji ${emojiCheck.count === 1 ? "jumbo-1" : "jumbo-2"}`;
-            contentHtml = `<span class="jumbo-emoji-text">${escapeHtml(m.text.trim())}</span>`;
-          } else {
-            contentHtml = highlightHtmlText(formatRichText(m.text), searchQ);
-          }
+      if (msgs.length === 0) {
+        [...feed.children].forEach((ch) => {
+          if (ch !== typingSlot && ch.id !== "empty-feed-placeholder") ch.remove();
+        });
+        if (!$("empty-feed-placeholder")) {
+          const ph = document.createElement("div");
+          ph.id = "empty-feed-placeholder";
+          ph.style.cssText = "text-align:center; color:var(--text-muted); margin-top:70px; font-size:13.5px;";
+          ph.textContent = "কথোপকথন শুরু করতে একটি মেসেজ, ইমোজি বা স্টিকার পাঠান 💜";
+          feed.insertBefore(ph, typingSlot);
         }
-
-        const reactCounts = {};
-        Object.values(m.reactions || {}).forEach((em) => (reactCounts[em] = (reactCounts[em] || 0) + 1));
-        const reactHtml = Object.keys(reactCounts).length
-          ? `<div class="reactions-pill" title="রিয়্যাকশন পরিবর্তন/রিমুভ করতে ক্লিক করুন" onclick="toggleMyReaction('${escapeHtml(m.id)}')">${Object.entries(reactCounts).map(([e, c]) => `${e}${c > 1 ? toBnNumber(c) : ""}`).join(" ")}</div>`
-          : "";
-        const replyHtml = m.replyTo && !isDeleted
-          ? `<div class="reply-quote" onclick="event.stopPropagation(); jumpToMessage('${escapeHtml(m.replyTo.id)}')"><strong>${escapeHtml(m.replyTo.senderName)}</strong><br>${escapeHtml(m.replyTo.text)}</div>`
-          : "";
-        const isSeen = other && m.seenBy?.[other.uid];
-        const receipt = isSelf ? `<span style="color:${isSeen ? "var(--accent-text)" : "var(--text-muted)"}; display:inline-flex; align-items:center;" title="${isSeen ? "দেখেছেন" : "পাঠানো হয়েছে"}">${isSeen ? ICONS.checkDouble : ICONS.check}</span>` : "";
-
-        html += `
-          <div class="msg-row ${isSelf ? "self" : "other"}" data-mid="${escapeHtml(m.id)}">
-            <div class="msg-wrapper">
-              ${!isDeleted ? `<div class="msg-actions-hover">
-                <button class="mini-act-btn" onclick="openReactPicker(event, '${escapeHtml(m.id)}')" title="রিয়্যাকশন">${ICONS.smile}</button>
-                <button class="mini-act-btn" onclick="setReply('${escapeHtml(m.id)}')" title="রিপ্লাই">${ICONS.reply}</button>
-                <button class="mini-act-btn" onclick="toggleStarMsg('${escapeHtml(m.id)}')" title="স্টার">${ICONS.star}</button>
-                <button class="mini-act-btn" onclick="pinMsg('${escapeHtml(m.id)}')" title="পিন">${ICONS.pin}</button>
-                ${isSelf && (!m.type || m.type === "text") ? `<button class="mini-act-btn" onclick="startEditMsg('${escapeHtml(m.id)}')" title="এডিট">${ICONS.edit}</button>` : ""}
-                ${isSelf ? `<button class="mini-act-btn" onclick="deleteMsg('${escapeHtml(m.id)}')" title="আনসেন্ড">${ICONS.trash}</button>` : ""}
-              </div>` : ""}
-              <div class="msg-bubble ${extraCls} ${isDeleted ? "deleted" : ""} ${m.effect === "glow" ? "effect-glow" : ""}" onclick="toggleMobileMsgActions(event, '${escapeHtml(m.id)}')">
-                ${replyHtml}${contentHtml}
-              </div>
-            </div>
-            ${reactHtml}
-            <div class="msg-meta">
-              ${m.starredBy?.[uid] ? `<span style="color:#facc15; display:inline-flex;">${ICONS.star}</span>` : ""}
-              <span>${formatTime(m.timestamp)}</span>
-              ${m.edited ? "<span>(সম্পাদিত)</span>" : ""}${receipt}
-            </div>
-          </div>`;
-      });
-
-      if (isOtherTyping) {
-        html += `<div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div><span style="font-size:11.5px; color:var(--text-secondary); margin-left:4px;">${escapeHtml(other.name.split(" ")[0])} লিখছে...</span></div>`;
+        renderTypingIndicator();
+        $("scroll-bottom-btn").classList.add("hidden");
+        return;
       }
 
+      $("empty-feed-placeholder")?.remove();
+
+      const desiredItems = [];
+      let lastDateKey = "";
+      msgs.forEach((m) => {
+        const dKey = new Date(m.timestamp).toDateString();
+        if (dKey !== lastDateKey) {
+          lastDateKey = dKey;
+          desiredItems.push({ key: `d_${dKey}`, type: "date", label: formatDateLabel(m.timestamp) });
+        }
+        const sig = JSON.stringify([m.text, m.deleted, m.edited, m.stickerUrl || m.imageUrl, m.giftData?.opened, m.reactions || null, m.seenBy || null, m.starredBy || null, m.replyTo || null, searchQ]);
+        desiredItems.push({ key: `m_${m.id}`, type: "msg", m, sig });
+      });
+
+      const desiredKeys = new Set(desiredItems.map((it) => it.key));
+      const existingMap = new Map();
+      [...feed.children].forEach((ch) => {
+        if (ch === typingSlot) return;
+        const rk = ch.dataset.rkey;
+        if (!rk || !desiredKeys.has(rk)) ch.remove();
+        else existingMap.set(rk, ch);
+      });
+
       window._keepScrollBottom = scrollToBottom;
-      feed.innerHTML = html || `<div style="text-align:center; color:var(--text-muted); margin-top:70px; font-size:13.5px;">কথোপকথন শুরু করতে একটি মেসেজ, ইমোজি বা স্টিকার পাঠান 💜</div>`;
+      let prevEl = null;
+
+      desiredItems.forEach((item) => {
+        let el = existingMap.get(item.key);
+        if (item.type === "date") {
+          if (!el) {
+            el = document.createElement("div");
+            el.className = "date-divider";
+            el.dataset.rkey = item.key;
+            el.textContent = item.label;
+          }
+        } else {
+          const m = item.m, isSelf = m.senderId === uid;
+          if (!el) {
+            const isBrandNew = !state.renderedMsgIds.has(m.id);
+            el = document.createElement("div");
+            el.className = `msg-row ${isSelf ? "self" : "other"}${isBrandNew ? " msg-animate" : ""}`;
+            el.dataset.rkey = item.key;
+            el.dataset.mid = m.id;
+            el.dataset.sig = item.sig;
+            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ);
+          } else if (el.dataset.sig !== item.sig) {
+            el.className = `msg-row ${isSelf ? "self" : "other"}`;
+            el.dataset.sig = item.sig;
+            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ);
+          }
+          state.renderedMsgIds.add(m.id);
+        }
+        const expectedNext = prevEl ? prevEl.nextElementSibling : feed.firstElementChild;
+        if (el !== expectedNext) feed.insertBefore(el, expectedNext || typingSlot);
+        prevEl = el;
+      });
+
+      renderTypingIndicator();
       if (searchQ) updateSearchMatches();
-      else if (scrollToBottom) feed.scrollTop = feed.scrollHeight;
+      else if (scrollToBottom) scrollFeedToBottom(true);
       else feed.scrollTop = prevScrollTop;
       $("scroll-bottom-btn").classList.toggle("hidden", isFeedNearBottom());
     }
@@ -2189,6 +2419,81 @@
       document.querySelectorAll(".msg-row.actions-open").forEach((r) => r.classList.remove("actions-open"));
       if (!wasOpen) row.classList.add("actions-open");
     };
+
+    /* ================= SWIPE TO REPLY (MENTION) ================= */
+    (function setupSwipeToReply() {
+      const feed = $("messages-feed");
+      let sw = null;
+
+      function startSwipe(x, y, target) {
+        const row = target.closest(".msg-row[data-mid]");
+        if (!row || target.closest("button, a, .spoiler-text, .reply-quote, .reactions-pill")) return;
+        const mid = row.dataset.mid, m = state.activeMessages[mid];
+        if (!m || m.deleted) return;
+        const wrapper = row.querySelector(".msg-wrapper"), badge = row.querySelector(".swipe-reply-badge");
+        if (!wrapper) return;
+        sw = { row, mid, wrapper, badge, startX: x, startY: y, locked: null, dx: 0, triggered: false };
+      }
+
+      function moveSwipe(x, y, preventFn) {
+        if (!sw) return;
+        const dx = x - sw.startX, dy = y - sw.startY;
+        if (sw.locked === null) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            sw.locked = "x";
+            cancelGlobalHold();
+            sw.row.classList.add("swiping");
+          } else return;
+        }
+        if (sw.locked === "x") {
+          preventFn?.();
+          const clamped = Math.max(-68, Math.min(68, dx * 0.72));
+          sw.dx = clamped;
+          sw.wrapper.style.transform = `translateX(${clamped}px)`;
+          if (sw.badge) {
+            const prog = Math.min(1, Math.abs(clamped) / 42);
+            sw.badge.style.left = clamped > 0 ? "6px" : "auto";
+            sw.badge.style.right = clamped < 0 ? "6px" : "auto";
+            sw.badge.style.opacity = String(prog);
+            sw.badge.style.transform = `scale(${0.55 + prog * 0.45})`;
+            const ready = Math.abs(clamped) >= 42;
+            sw.badge.classList.toggle("ready", ready);
+            if (ready && !sw.triggered) { sw.triggered = true; if (navigator.vibrate) navigator.vibrate(12); }
+            else if (!ready) sw.triggered = false;
+          }
+        }
+      }
+
+      function endSwipe() {
+        if (!sw) return;
+        const { row, wrapper, badge, mid, locked, triggered } = sw;
+        sw = null;
+        row.classList.remove("swiping");
+        wrapper.style.transform = "";
+        if (badge) {
+          badge.style.opacity = "0";
+          badge.style.transform = "scale(0.5)";
+          badge.classList.remove("ready");
+        }
+        if (locked === "x" && triggered) {
+          window.setReply(mid);
+        }
+      }
+
+      feed.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+      feed.addEventListener("touchmove", (e) => {
+        if (sw && e.touches.length === 1) moveSwipe(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
+      }, { passive: false });
+      feed.addEventListener("touchend", endSwipe, { passive: true });
+      feed.addEventListener("touchcancel", endSwipe, { passive: true });
+
+      feed.addEventListener("mousedown", (e) => { if (e.button === 0) startSwipe(e.clientX, e.clientY, e.target); });
+      window.addEventListener("mousemove", (e) => { if (sw && (e.buttons & 1)) moveSwipe(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", endSwipe);
+    })();
 
     /* ================= IN-CHAT SEARCH & GIFT OPEN ================= */
     function updateSearchMatches() {
@@ -2211,18 +2516,19 @@
       triggerConfetti(); showToast("গিফটটি ওপেন করা হয়েছে!");
     };
 
-    /* ================= RICH COMPOSER & THROTTLED TYPING ================= */
+    /* ================= RICH COMPOSER & KEYBOARD PERSISTENCE ================= */
     const msgInput = $("msg-input");
     let sendingStickerLock = false;
     const getComposerText = () => (msgInput.innerText || "").replace(/\u200B/g, "").replace(/\r\n/g, "\n").replace(/\n$/, "");
     const clearComposer = () => { msgInput.innerHTML = ""; };
     function placeCaretAtEnd(el) {
-      el.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+      el.focus({ preventScroll: true });
+      const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
       const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     }
     function setComposerText(txt) { msgInput.textContent = txt || ""; if (txt) placeCaretAtEnd(msgInput); else msgInput.innerHTML = ""; }
     function insertTextAtCursor(txt) {
-      msgInput.focus();
+      msgInput.focus({ preventScroll: true });
       const sel = window.getSelection();
       if (sel && sel.rangeCount > 0 && msgInput.contains(sel.getRangeAt(0).commonAncestorContainer)) {
         const range = sel.getRangeAt(0); range.deleteContents();
@@ -2274,7 +2580,7 @@
     }).observe(msgInput, { childList: true, subtree: true });
 
     msgInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrentMessage(); }
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendCurrentMessage(true); }
       if (e.key === "Escape") cancelReplyAndEdit();
     });
 
@@ -2297,7 +2603,30 @@
       }
     }
 
-    $("send-msg-btn").addEventListener("click", () => sendCurrentMessage());
+    // Keep mobile virtual keyboard open when tapping Send
+    const sendBtn = $("send-msg-btn");
+    let sendTouchStart = null, lastTouchSendAt = 0;
+    sendBtn.addEventListener("mousedown", (e) => e.preventDefault());
+    sendBtn.addEventListener("touchstart", (e) => {
+      const t = e.touches?.[0];
+      sendTouchStart = t ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+    sendBtn.addEventListener("touchend", (e) => {
+      const t = e.changedTouches?.[0];
+      const moved = (sendTouchStart && t) ? Math.hypot(t.clientX - sendTouchStart.x, t.clientY - sendTouchStart.y) : 0;
+      sendTouchStart = null;
+      if (moved < 24) {
+        e.preventDefault();
+        lastTouchSendAt = Date.now();
+        sendCurrentMessage(true);
+      }
+    }, { passive: false });
+    sendBtn.addEventListener("click", () => {
+      if (Date.now() - lastTouchSendAt < 400) return;
+      sendCurrentMessage(true);
+    });
+
+    $("toggle-effect-btn").addEventListener("mousedown", (e) => e.preventDefault());
     $("toggle-effect-btn").onclick = () => {
       state.sendWithEffect = !state.sendWithEffect;
       $("toggle-effect-btn").classList.toggle("active-tool", state.sendWithEffect);
@@ -2311,7 +2640,10 @@
       if (!grid.dataset.loaded) {
         grid.dataset.loaded = "1";
         grid.innerHTML = QUICK_EMOJIS.map((em) => `<button type="button" class="emoji-cell" data-em="${em}">${em}</button>`).join("");
-        grid.querySelectorAll(".emoji-cell").forEach((b) => { b.onclick = () => insertTextAtCursor(b.dataset.em); });
+        grid.querySelectorAll(".emoji-cell").forEach((b) => {
+          b.onmousedown = (ev) => ev.preventDefault();
+          b.onclick = () => insertTextAtCursor(b.dataset.em);
+        });
       }
     };
     $("close-emoji-btn").onclick = () => $("emoji-popover").classList.add("hidden");
@@ -2324,21 +2656,38 @@
       await DB.update(`chats/${cid}/meta`, { lastMessage: preview, lastMessageTime: latest?.timestamp || chat.meta?.lastMessageTime || now });
     }
 
-    async function sendCurrentMessage() {
+    async function sendCurrentMessage(keepFocus = false) {
       const text = getComposerText().trim(), cid = state.activeChatId;
+      if (keepFocus || document.activeElement === msgInput) {
+        msgInput.focus({ preventScroll: true });
+      }
       if (!text || !cid) return;
       const meta = state.chats[cid]?.meta, other = getOtherParticipant(cid);
       if (meta?.blockedBy?.[state.currentUser.uid] || (other && meta?.blockedBy?.[other.uid])) return showToast("এই চ্যাটটি ব্লক করা আছে");
 
       if (state.editingMsgId) {
-        await DB.update(`chats/${cid}/messages/${state.editingMsgId}`, { text, edited: true });
-        await syncChatMetaLastMessage(cid); cancelReplyAndEdit(); clearComposer();
+        const editId = state.editingMsgId;
+        clearComposer();
+        cancelReplyAndEdit();
+        if (keepFocus) placeCaretAtEnd(msgInput);
+        await DB.update(`chats/${cid}/messages/${editId}`, { text, edited: true });
+        await syncChatMetaLastMessage(cid);
         return showToast("মেসেজ এডিট হয়েছে");
       }
-      clearComposer(); emitTyping(false);
-      const ok = await deliverMessageToChat(cid, text, { replyTo: state.replyTo, effect: state.sendWithEffect ? "glow" : null });
-      if (ok && state.sendWithEffect) { triggerConfetti(); state.sendWithEffect = false; $("toggle-effect-btn").classList.remove("active-tool"); }
+
+      const replySnapshot = state.replyTo;
+      const withEffect = state.sendWithEffect;
+      clearComposer();
       cancelReplyAndEdit();
+      if (keepFocus) placeCaretAtEnd(msgInput);
+      emitTyping(false);
+
+      const ok = await deliverMessageToChat(cid, text, { replyTo: replySnapshot, effect: withEffect ? "glow" : null });
+      if (ok && withEffect) {
+        triggerConfetti();
+        state.sendWithEffect = false;
+        $("toggle-effect-btn").classList.remove("active-tool");
+      }
     }
 
     async function deliverMessageToChat(cid, text, opts = {}) {
@@ -2357,7 +2706,7 @@
       const preview = opts.type === "gift" ? `🎁 গিফট: ${opts.giftData.title}` : (opts.type === "sticker" ? "✨ স্টিকার" : text);
       await DB.set(`chats/${cid}/messages/${mid}`, msgObj);
       await DB.update(`chats/${cid}/meta`, { lastMessage: preview, lastMessageTime: Date.now(), lastSenderId: uid });
-      if (state.activeChatId === cid && $("messages-feed")) $("messages-feed").scrollTop = $("messages-feed").scrollHeight;
+      if (state.activeChatId === cid) scrollFeedToBottom(true);
       const other = getOtherParticipant(cid);
       if (!state.isFirebase && other && other.uid.startsWith("bot_")) simulateBotReply(cid, other, preview, opts.type);
       return true;
@@ -2377,6 +2726,7 @@
     }
 
     document.querySelectorAll(".quick-phrases-bar .chip-btn").forEach((btn) => {
+      btn.addEventListener("mousedown", (e) => e.preventDefault());
       btn.onclick = () => { const cur = getComposerText(); insertTextAtCursor((cur && !cur.endsWith(" ") ? " " : "") + btn.dataset.phrase); };
     });
 
@@ -2386,7 +2736,7 @@
       const preview = m.text || m.giftData?.title || (m.stickerUrl || m.imageUrl ? "✨ স্টিকার" : "মেসেজ");
       state.replyTo = { id: mid, senderName: m.senderName, text: preview };
       $("reply-preview-bar").classList.remove("hidden"); $("reply-preview-user").textContent = `রিপ্লাই: ${m.senderName}`; $("reply-preview-text").textContent = preview;
-      msgInput.focus();
+      placeCaretAtEnd(msgInput);
     };
     window.startEditMsg = (mid) => {
       const m = state.activeMessages[mid]; if (!m) return;
@@ -2702,7 +3052,7 @@
       $("settings-theme-btn").onclick = () => { applyThemeMode(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true); renderSettingsPanel(); };
       $("settings-sound-btn").onclick = () => { const m = !(localStorage.getItem("pp_sound_muted") === "true"); localStorage.setItem("pp_sound_muted", String(m)); if (!m) playNotificationSound(); renderSettingsPanel(); };
       $("logout-btn").onclick = async () => {
-        await DB.update(`users/${u.uid}`, { online: false, lastSeen: Date.now() });
+        await DB.update(`users/${u.uid}`, { online: false, playingGame: false, lastSeen: Date.now() });
         if (localStorage.getItem("purplepulse_demo_uid")) { localStorage.removeItem("purplepulse_demo_uid"); showAuthScreen(); }
         else if (state.isFirebase && state.fbAuth) await signOut(state.fbAuth);
         else showAuthScreen();
