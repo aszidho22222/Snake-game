@@ -152,7 +152,7 @@
 
     /* ================= MESSENGER SHELL WRAPPER ================= */
     #messenger-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg-app); isolation: isolate; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    #messenger-root input, #messenger-root textarea, #messenger-root [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: none; }
+    #messenger-root input, #messenger-root textarea, #messenger-root [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 
     .ambient-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; transform: translateZ(0); }
     .orb { position: absolute; border-radius: 50%; }
@@ -273,8 +273,6 @@
     .mini-card:hover { border-color: rgba(168, 85, 247, 0.38); }
     .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.2px; color: var(--accent-text); margin: 10px 6px 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .section-tag span { display: inline-flex; align-items: center; gap: 6px; }
-    .archive-toggle-pill { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; margin: 4px 4px 8px; border-radius: 12px; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: var(--transition); }
-    .archive-toggle-pill:hover, .archive-toggle-pill.active { background: var(--bg-hover); color: var(--accent-text); border-color: var(--purple-400); }
 
     /* ================= CHAT WORKSPACE ================= */
     .chat-workspace { display: flex; flex-direction: column; height: 100%; min-width: 0; overflow: hidden; position: relative; background: var(--bg-app); isolation: isolate; }
@@ -306,13 +304,22 @@
     @keyframes actIconBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2.5px) scale(1.16); } }
     @keyframes actDotJump { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-2.5px); opacity: 1; } }
 
+    .chat-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .chat-header-menu-wrap { position: relative; flex-shrink: 0; }
-    .chat-header-dropdown { position: absolute; top: calc(100% + 8px); right: 0; min-width: 226px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 14px; padding: 6px; box-shadow: var(--shadow-glow); z-index: 60; animation: popUp 0.16s ease; }
+    .chat-header-dropdown { position: absolute; top: calc(100% + 8px); right: 0; min-width: 236px; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 14px; padding: 6px; box-shadow: var(--shadow-glow); z-index: 60; animation: popUp 0.16s ease; }
     .dropdown-item { width: 100%; border: none; background: transparent; color: var(--text-primary); padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left; transition: var(--transition); }
     .dropdown-item:hover { background: var(--bg-hover); color: var(--accent-text); }
 
     .pinned-banner { background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; gap: 10px; z-index: 10; flex-shrink: 0; cursor: pointer; }
     .pinned-banner:hover { background: var(--bg-hover); }
+
+    .rel-request-banner {
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.24), rgba(219, 39, 119, 0.18));
+      border-bottom: 1px solid rgba(192, 132, 252, 0.35);
+      padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12.5px; z-index: 10; flex-shrink: 0;
+    }
 
     .inchat-search-bar { background: var(--bg-panel); border-bottom: 1px solid var(--border-color); padding: 8px 16px; display: flex; align-items: center; gap: 8px; z-index: 10; flex-shrink: 0; }
     .search-count-pill { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; padding: 0 4px; font-weight: 600; }
@@ -320,7 +327,7 @@
     mark.search-match.current { background: #facc15; color: #1a102e; font-weight: 700; }
 
     .chat-main-body { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; z-index: 2; }
-    .messages-feed { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 44px 26px 22px; display: flex; flex-direction: column; gap: 13px; position: relative; overflow-anchor: auto; -webkit-overflow-scrolling: touch; }
+    .messages-feed { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 44px 26px 22px; display: flex; flex-direction: column; gap: 11px; position: relative; overflow-anchor: auto; -webkit-overflow-scrolling: touch; }
     .load-older-btn { align-self: center; margin-bottom: 6px; padding: 6px 14px; border-radius: 99px; font-size: 12px; }
     .date-divider { align-self: center; background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-secondary); font-size: 11.5px; font-weight: 600; padding: 4px 14px; border-radius: 99px; margin: 8px 0; }
 
@@ -346,6 +353,11 @@
     .msg-bubble a.msg-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
     .msg-bubble.deleted { font-style: italic; opacity: 0.72; }
 
+    .call-history-pill { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; }
+    .call-history-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .call-history-icon.missed { background: rgba(244, 63, 94, 0.22); color: #fb7185; }
+    .call-history-icon.ok { background: rgba(34, 197, 94, 0.22); color: #4ade80; }
+
     .msg-actions-hover { position: absolute; bottom: calc(100% + 5px); display: flex; gap: 3px; padding: 4px 5px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--border-color); box-shadow: var(--shadow-glow); opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 0.16s ease, transform 0.16s ease; z-index: 25; white-space: nowrap; }
     .msg-row.self .msg-actions-hover { right: 0; }
     .msg-row.other .msg-actions-hover { left: 0; }
@@ -368,13 +380,11 @@
     .chat-sticker-img { max-width: 175px; max-height: 175px; width: auto; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.24)); animation: emojiPopIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
 
     .msg-bubble.gift-bubble, .msg-bubble.wrapped-bubble { padding: 0 !important; }
-    .gift-card { width: 250px; max-width: 100%; border-radius: 20px; padding: 16px; color: #fff; text-align: center; position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); }
+    .gift-card { width: 230px; max-width: 100%; border-radius: 20px; padding: 16px 15px; color: #fff; text-align: center; position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); }
     .gift-card::before { content: ""; position: absolute; inset: -40%; background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 65%); pointer-events: none; }
-    .gift-icon-wrap { font-size: 48px; line-height: 1.1; margin-bottom: 6px; display: inline-block; animation: giftFloat 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.28)); }
+    .gift-icon-wrap { font-size: 52px; line-height: 1.1; margin-bottom: 8px; display: inline-block; animation: giftFloat 2.4s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.28)); }
     @keyframes giftFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.06); } }
-    .gift-title { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
-    .gift-sub { font-size: 12px; opacity: 0.9; margin-bottom: 8px; }
-    .gift-note { background: rgba(0, 0, 0, 0.24); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; margin-bottom: 10px; }
+    .gift-note { background: rgba(0, 0, 0, 0.24); border-radius: 10px; padding: 7px 10px; font-size: 13px; margin-bottom: 10px; line-height: 1.45; }
     .gift-open-btn { width: 100%; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.94); color: #1a102e; transition: var(--transition); }
     .gift-open-btn:hover { transform: scale(1.02); background: #fff; }
     .gift-opened-badge { display: inline-block; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 99px; padding: 4px 12px; font-size: 11.5px; font-weight: 600; }
@@ -423,13 +433,60 @@
     [data-theme="dark"] .composer-blocked-banner { color: #fca5a5; }
     .reply-preview-bar { display: flex; justify-content: space-between; align-items: center; background: var(--bg-input); border-left: 3px solid var(--purple-400); padding: 8px 13px; border-radius: 9px; margin-bottom: 9px; font-size: 13px; gap: 10px; }
 
-    /* Quick Phrases & Emoji Auto-Scroll Bar */
+    /* Quick Phrases, Emoji & Compact Gift Auto-Scroll Bar */
     .quick-phrases-bar { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x; }
     .quick-phrases-bar::-webkit-scrollbar { display: none; }
     .chip-btn { flex-shrink: 0; white-space: nowrap; background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 500; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease; user-select: none; }
     .chip-btn:hover, .chip-btn.active { background: var(--bg-hover); color: var(--accent-text); border-color: var(--purple-400); }
     .chip-btn:active { transform: scale(0.94); }
     .chip-btn.emoji-bar-chip { font-size: 19px; padding: 3px 10px; line-height: 1.25; }
+
+    /* Compact Docked Gift Drawer */
+    .gift-compact-drawer {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+      animation: popUp 0.18s ease;
+    }
+    .gift-scroll-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 7px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      touch-action: pan-x;
+    }
+    .gift-scroll-strip::-webkit-scrollbar { display: none; }
+    .gift-chip-card {
+      flex-shrink: 0;
+      width: 50px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+    .gift-chip-card:hover { transform: translateY(-2px) scale(1.04); }
+    .gift-chip-card:active { transform: scale(0.93); }
+    .gift-chip-card.selected {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--purple-400), 0 6px 16px rgba(168, 85, 247, 0.45);
+      transform: scale(1.05);
+    }
+    .gift-note-row { display: flex; align-items: center; gap: 7px; }
+    .gift-note-row input { flex: 1; min-width: 0; padding: 7px 11px; font-size: 12.5px; border-radius: 10px; height: 34px; }
+    .gift-note-row .btn { height: 34px; padding: 0 14px; font-size: 12.5px; border-radius: 10px; flex-shrink: 0; }
 
     .composer-row { display: flex; align-items: flex-end; gap: 7px; }
     .composer-row > .btn-icon { width: 42px; height: 42px; border-radius: 13px; }
@@ -442,12 +499,126 @@
     .send-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(124, 58, 237, 0.48); }
     .send-btn:active { transform: scale(0.93); }
 
-    .gift-popover { position: absolute; bottom: 88px; left: 18px; max-width: calc(100vw - 28px); background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 13px; box-shadow: var(--shadow-glow); z-index: 40; animation: popUp 0.18s ease; width: 350px; max-height: 62dvh; display: flex; flex-direction: column; }
-    .gift-grid-scroll { overflow-y: auto; margin-top: 10px; padding-right: 2px; }
-    .gift-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-    .gift-opt-card { border-radius: 13px; padding: 10px 8px; text-align: center; cursor: pointer; border: 1.5px solid var(--border-color); background: var(--bg-card); transition: var(--transition); }
-    .gift-opt-card:hover { border-color: rgba(168, 85, 247, 0.55); transform: translateY(-2px); }
-    .gift-opt-card.selected { border-color: var(--purple-400); background: rgba(147, 51, 234, 0.22); }
+    /* ================= RELATIONSHIP & UNLIMITED LEVEL UI ================= */
+    .rel-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 10px; }
+    .rel-preset-chip { background: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); border-radius: 99px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+    .rel-preset-chip:hover { border-color: var(--purple-400); background: var(--bg-hover); }
+    .rel-preset-chip.active { background: var(--accent-gradient); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.32); }
+
+    .rel-pending-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .rel-incoming-box {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .level-hero-card {
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.28) 0%, rgba(147, 51, 234, 0.22) 55%, rgba(219, 39, 119, 0.18) 100%);
+      border: 1px solid rgba(192, 132, 252, 0.34);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .level-badge-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-gradient); color: #fff;
+      padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.42);
+      margin-bottom: 8px;
+    }
+    .level-progress-track {
+      width: 100%; height: 10px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border-color);
+      overflow: hidden; margin: 10px 0 6px;
+    }
+    .level-progress-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(90deg, #7c3aed, #c084fc, #f472b6);
+      transition: width 0.35s ease;
+    }
+    .stats-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-mini-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 13px; padding: 10px 12px; text-align: center; }
+    .stat-mini-val { font-size: 18px; font-weight: 700; color: var(--accent-text); display: block; }
+    .stat-mini-lbl { font-size: 11.5px; color: var(--text-secondary); }
+
+    /* ================= AUDIO CALL OVERLAY ================= */
+    .call-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: radial-gradient(circle at 50% 25%, rgba(109, 40, 217, 0.45), rgba(8, 5, 16, 0.94) 70%);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      animation: popUp 0.22s ease;
+    }
+    .call-card {
+      width: 100%; max-width: 370px;
+      background: rgba(20, 13, 38, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      color: #f5f3ff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .call-avatar-rings {
+      position: relative; width: 104px; height: 104px; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .call-pulse-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid rgba(192, 132, 252, 0.55);
+      animation: callRingExpand 1.9s ease-out infinite;
+    }
+    .call-pulse-ring:nth-child(2) { animation-delay: 0.7s; }
+    @keyframes callRingExpand {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .call-avatar-core { width: 82px; height: 82px; font-size: 32px; z-index: 2; border: 3px solid rgba(255,255,255,0.28); }
+    .call-partner-name { font-size: 21px; font-weight: 700; margin-bottom: 5px; }
+    .call-status-text { font-size: 13.5px; color: #d8b4fe; font-weight: 600; margin-bottom: 14px; min-height: 20px; }
+    .call-mute-warn {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .call-partner-muted-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.1);
+      color: #fde68a;
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .call-controls-row { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 12px; }
+    .call-btn-circle {
+      width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .call-btn-circle:active { transform: scale(0.92); }
+    .call-btn-accept { background: linear-gradient(135deg, #16a34a, #22c55e); box-shadow: 0 10px 24px rgba(34, 197, 94, 0.45); }
+    .call-btn-decline { background: linear-gradient(135deg, #dc2626, #ef4444); box-shadow: 0 10px 24px rgba(239, 68, 68, 0.45); }
+    .call-btn-mute { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
+    .call-btn-mute.muted { background: #f59e0b; color: #1a102e; border-color: #fde68a; }
+    .call-btn-lbl { font-size: 11.5px; color: #cbc0e6; margin-top: 6px; font-weight: 600; }
 
     /* ================= FLOATING LOVE & EMOJI SHOWER ================= */
     #floating-emoji-layer { position: fixed; inset: 0; pointer-events: none; z-index: 998; overflow: hidden; }
@@ -515,7 +686,6 @@
       .msg-rich-input { font-size: 16px; }
       .send-btn { width: 44px; height: 44px; border-radius: 14px; }
       .messages-feed { padding: 40px 14px 16px; }
-      .gift-popover { left: 10px; bottom: 78px; width: calc(100vw - 20px); }
       .scroll-bottom-btn { right: 14px; bottom: 14px; }
     }
   </style>
@@ -712,7 +882,7 @@
           <p style="color:var(--text-secondary); max-width:340px; font-size:13.5px; line-height:1.65;">
             বাম পাশ থেকে আপনার চ্যাট সিলেক্ট করুন অথবা সার্চ বক্সে সঙ্গীর <strong>@ইউজারনেম</strong> লিখে ফ্রেন্ড রিকোয়েস্ট পাঠিয়ে কথা বলা শুরু করুন।
           </p>
-          <p style="color:var(--text-muted); font-size:12px; margin-top:14px;">টিপস: অ্যাপের যেকোনো জায়গায় ১ সেকেন্ড চেপে ধরে রাখলেই দ্রুত স্নেক গেমে ফিরে যাবেন।</p>
+          <p style="color:var(--text-muted); font-size:12px; margin-top:14px;">টিপস: টেক্সট বক্স বাদে অ্যাপের যেকোনো জায়গায় চেপে ধরে রাখলেই দ্রুত স্নেক গেমে ফিরে যাবেন।</p>
         </div>
 
         <div class="active-chat-container hidden" id="active-chat-container">
@@ -727,28 +897,33 @@
               <div class="chat-header-info">
                 <div class="chat-header-title">
                   <span id="chat-header-name">সঙ্গী</span>
-                  <span id="chat-lock-indicator" class="hidden" title="PIN লক সক্রিয়" style="color:var(--accent-text); display:inline-flex;">
-                    <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  </span>
                 </div>
                 <div class="chat-header-sub" id="chat-header-status">অনলাইন</div>
               </div>
             </div>
 
-            <div class="chat-header-menu-wrap">
-              <button class="btn-icon" id="chat-header-menu-btn" style="width:36px; height:36px; border-radius:11px;" title="চ্যাট অপশন">
-                <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
+            <div class="chat-header-actions">
+              <button class="btn-icon" id="audio-call-btn" style="width:36px; height:36px; border-radius:11px;" title="অডিও কল">
+                <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </button>
-              <div class="chat-header-dropdown hidden" id="chat-header-dropdown">
-                <button class="dropdown-item" id="menu-inchat-search-btn">
-                  <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>চ্যাটে মেসেজ খুঁজুন
+              <div class="chat-header-menu-wrap">
+                <button class="btn-icon" id="chat-header-menu-btn" style="width:36px; height:36px; border-radius:11px;" title="চ্যাট অপশন">
+                  <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/></svg>
                 </button>
-                <button class="dropdown-item" id="menu-chat-theme-btn">
-                  <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>চ্যাট থিম ও ওয়ালপেপার
-                </button>
-                <button class="dropdown-item" id="menu-chat-info-btn">
-                  <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>চ্যাট ইনফো ও সেটিংস
-                </button>
+                <div class="chat-header-dropdown hidden" id="chat-header-dropdown">
+                  <button class="dropdown-item" id="menu-inchat-search-btn">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>চ্যাটে মেসেজ খুঁজুন
+                  </button>
+                  <button class="dropdown-item" id="menu-chat-rel-btn">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>সম্পর্ক ও কথার লেভেল
+                  </button>
+                  <button class="dropdown-item" id="menu-chat-theme-btn">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>চ্যাট থিম ও ওয়ালপেপার
+                  </button>
+                  <button class="dropdown-item" id="menu-chat-info-btn">
+                    <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>চ্যাট ইনফো ও সেটিংস
+                  </button>
+                </div>
               </div>
             </div>
           </header>
@@ -760,6 +935,8 @@
             </div>
             <button class="link-btn" id="unpin-btn" style="font-size:12px;">সরান</button>
           </div>
+
+          <div class="rel-request-banner hidden" id="rel-request-banner"></div>
 
           <div class="inchat-search-bar hidden" id="inchat-search-bar">
             <input type="text" id="inchat-search-input" placeholder="চ্যাটের ভেতর মেসেজ খুঁজুন..." style="padding:7px 12px;" />
@@ -789,12 +966,17 @@
 
               <div class="quick-phrases-bar" id="quick-phrases-bar"></div>
 
+              <div class="gift-compact-drawer hidden" id="gift-drawer">
+                <div class="gift-scroll-strip" id="gift-scroll-strip"></div>
+                <div class="gift-note-row">
+                  <input type="text" id="pop-gift-note" maxlength="60" placeholder="ঐচ্ছিক বার্তা (না লিখলে কিছুই যাবে না)..." />
+                  <button type="button" class="btn btn-primary" id="pop-send-gift-btn">🎁 পাঠান</button>
+                </div>
+              </div>
+
               <div class="composer-row">
-                <button class="btn-icon" id="toggle-emoji-btn" title="ইমোজি দেখুন">
+                <button class="btn-icon" id="toggle-emoji-btn" title="ইমোজি / গিফট / কুইক মেসেজ">
                   <svg class="ui-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
-                </button>
-                <button class="btn-icon" id="toggle-gift-btn" title="গিফট পাঠান">
-                  <svg class="ui-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
                 </button>
 
                 <div class="composer-input-box" id="composer-input-box">
@@ -809,18 +991,14 @@
                 </button>
               </div>
             </div>
-
-            <div class="gift-popover hidden" id="gift-popover">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                <strong style="font-size:14px; color:var(--accent-text);">🎁 গিফট পাঠান</strong>
-                <button class="btn-icon" id="close-gift-btn" style="width:26px; height:26px;"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-              </div>
-              <div class="gift-grid-scroll" id="gift-grid-body"></div>
-            </div>
           </div>
         </div>
       </section>
     </main>
+
+    <!-- AUDIO CALL OVERLAY -->
+    <div class="call-overlay hidden" id="call-overlay"></div>
+    <audio id="remote-call-audio" autoplay playsinline></audio>
 
     <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal-box" id="modal-content"></div></div>
     <div class="react-picker hidden" id="react-picker"><span>❤️</span><span>😂</span><span>😮</span><span>😢</span><span>🔥</span><span>👍</span><span>🙏</span></div>
@@ -874,7 +1052,6 @@
       }
     }
 
-    // Unlock audio context on first user interaction
     ["pointerdown", "keydown"].forEach((ev) => {
       window.addEventListener(ev, () => { getAudioEngine(); }, { once: true, passive: true });
     });
@@ -1278,9 +1455,16 @@
       }
     });
 
-    /* ================= SECRET SWITCHING GESTURES (KEYBOARD-SAFE HOLD) ================= */
+    /* ================= SECRET SWITCHING GESTURES (TEXT-BOX SAFE) ================= */
     let topRightTapTimestamps = [];
     const canAutoMarkSeen = () => !isSnakeMode && Boolean(state.activeChatId) && state.activeNav === "chats" && (window.innerWidth > 860 || $("chat-workspace").classList.contains("mobile-open"));
+
+    function isTextBoxTarget(el) {
+      if (!el) return false;
+      if (el.closest && el.closest('input, textarea, [contenteditable="true"], .msg-rich-input')) return true;
+      if (el.classList && el.classList.contains("composer-input-box")) return true;
+      return false;
+    }
 
     function revealMessengerFromSnake() {
       if (!isSnakeMode) return;
@@ -1296,32 +1480,40 @@
       if (state.currentUser) {
         DB.update(`users/${state.currentUser.uid}`, { playingGame: false, online: true, lastSeen: Date.now() });
         if (!state.activeChatId && window.innerWidth > 860) {
-          const visible = Object.values(state.chats || {}).filter((c) => !c.meta?.archivedBy?.[state.currentUser.uid]);
-          if (visible.length === 1 && !localStorage.getItem(`pp_lock_${visible[0].meta.id}`)) { selectChat(visible[0].meta.id); return; }
+          const visible = Object.values(state.chats || {});
+          if (visible.length === 1) { selectChat(visible[0].meta.id); return; }
         }
-        if (canAutoMarkSeen()) markChatSeen(state.activeChatId);
+        if (canAutoMarkSeen()) {
+          checkAndTriggerIncomingSpecialEffect(state.activeChatId);
+          markChatSeen(state.activeChatId);
+        }
         renderChatList(true);
         if (state.activeChatId) {
           scrollFeedToBottom(true);
           setTimeout(() => scrollFeedToBottom(true), 90);
         }
+        checkIncomingCallsSnapshot();
       }
     }
 
     function hideMessengerToSnake() {
       if (isSnakeMode) return;
+      if (callState.activeCid) {
+        endActiveCall(callState.status === "connected" ? "hangup" : (callState.isCaller ? "missed" : "declined"));
+      }
       isSnakeMode = true; topRightTapTimestamps = []; cancelGlobalHold();
       try { window.getSelection()?.removeAllRanges(); } catch {}
       if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
       clearActivityIndicator();
-      ["modal-backdrop", "chat-header-dropdown", "gift-popover", "react-picker"].forEach((id) => $(id)?.classList.add("hidden"));
+      ["modal-backdrop", "chat-header-dropdown", "react-picker", "call-overlay"].forEach((id) => $(id)?.classList.add("hidden"));
       $("messenger-root").classList.add("hidden");
       $("snake-layer").classList.remove("hidden");
       $("snake-loading-screen").classList.add("hidden");
       $("snake-game-screen").classList.remove("hidden");
       document.title = "Serpent Arcade";
       if (state.currentUser) {
-        DB.update(`users/${state.currentUser.uid}`, { playingGame: true, online: true, lastSeen: Date.now() });
+        const vis = document.visibilityState !== "hidden";
+        DB.update(`users/${state.currentUser.uid}`, { playingGame: vis, online: vis, lastSeen: Date.now() });
       }
       initSnakeCanvasSize(); updateSnakeHud(); updateSnakeAlertTheme();
       drawSnakeCanvas(performance.now()); startSnakeRenderLoop();
@@ -1343,6 +1535,7 @@
 
     document.addEventListener("pointerdown", (e) => {
       if (isSnakeMode || (e.pointerType === "mouse" && e.button !== 0) || !$("messenger-root").contains(e.target)) return;
+      if (isTextBoxTarget(e.target)) { cancelGlobalHold(); return; }
       cancelGlobalHold();
       holdPointerId = e.pointerId;
       holdOriginX = typeof e.screenX === "number" && e.screenX ? e.screenX : e.clientX;
@@ -1360,7 +1553,10 @@
     document.addEventListener("pointerup", (e) => { if (holdPointerId === null || e.pointerId === holdPointerId) cancelGlobalHold(); }, true);
     document.addEventListener("touchend", (e) => { if (!e.touches || e.touches.length === 0) cancelGlobalHold(); }, true);
     window.addEventListener("blur", cancelGlobalHold);
-    document.addEventListener("contextmenu", (e) => { if (!isSnakeMode && globalHoldTimer && e.pointerType !== "mouse") e.preventDefault(); }, true);
+    document.addEventListener("contextmenu", (e) => {
+      if (isTextBoxTarget(e.target)) return;
+      if (!isSnakeMode && globalHoldTimer && e.pointerType !== "mouse") e.preventDefault();
+    }, true);
 
     /* ================= SVG ICON LIBRARY & CONSTANTS ================= */
     const svg = (body, w = 15, color = "currentColor", sw = 2) => `<svg class="ui-icon" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}">${body}</svg>`;
@@ -1370,25 +1566,29 @@
       close: svg('<path d="M18 6 6 18M6 6l12 12"/>'),
       smile: svg('<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>', 13),
       smileBtn: svg('<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>', 19),
+      giftBtn: svg('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>', 19),
       textMsgBtn: svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', 19),
       reply: svg('<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>', 13),
       star: svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 13),
       pin: svg('<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>', 13),
       edit: svg('<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>', 13),
       trash: svg('<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>', 13),
-      archive: svg('<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>'),
       font: svg('<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>'),
       check: svg('<polyline points="20 6 9 17 4 12"/>', 14, "currentColor", 2.2),
       checkDouble: svg('<path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/>', 14, "currentColor", 2.2),
       image: svg('<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', 16),
       logout: svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>', 16),
-      lock: svg('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
       download: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'),
       block: svg('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
       camera: svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
       volumeOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>', 16),
       volumeOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>', 16),
       user: svg('<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', 16),
+      heart: svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>', 16),
+      phone: svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', 18),
+      phoneOff: svg('<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/>', 22),
+      micOn: svg('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>', 22),
+      micOff: svg('<line x1="2" x2="22" y1="2" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" x2="12" y1="19" y2="22"/>', 22),
       moreDots: svg('<circle cx="12" cy="5" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="19" r="1.5" fill="currentColor"/>'),
       info: svg('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', 15, "var(--purple-400)")
     };
@@ -1415,14 +1615,19 @@
     ];
 
     const GIFT_CATALOG = [
-      { id: "rose", icon: "🌹", title: "লাল গোলাপ", sub: "শুভেচ্ছা ও ভালোবাসা", grad: "linear-gradient(135deg, #9f1239, #e11d48)" },
-      { id: "heartbox", icon: "💝", title: "ভালোবাসার বক্স", sub: "হৃদয়ের গভীর থেকে", grad: "linear-gradient(135deg, #7e22ce, #db2777)" },
-      { id: "crown", icon: "👑", title: "রয়্যাল ক্রাউন", sub: "তুমি সেরা!", grad: "linear-gradient(135deg, #b45309, #d97706)" },
-      { id: "cake", icon: "🎂", title: "উৎসবের কেক", sub: "শুভ মুহূর্ত ও আনন্দ", grad: "linear-gradient(135deg, #6d28d9, #a855f7)" },
-      { id: "diamond", icon: "💎", title: "প্রিমিয়াম ডায়মন্ড", sub: "অমূল্য সম্পর্ক", grad: "linear-gradient(135deg, #1d4ed8, #0891b2)" },
-      { id: "bouquet", icon: "💐", title: "ফুলের তোড়া", sub: "অনেক শুভকামনা", grad: "linear-gradient(135deg, #047857, #059669)" },
-      { id: "coffee", icon: "☕", title: "কফি ট্রিট", sub: "উষ্ণ আড্ডার নিমন্ত্রণ", grad: "linear-gradient(135deg, #78350f, #b45309)" },
-      { id: "chocolate", icon: "🍫", title: "চকলেট বক্স", sub: "মিষ্টি মুহূর্তের জন্য", grad: "linear-gradient(135deg, #581c87, #9333ea)" }
+      { id: "rose", icon: "🌹", grad: "linear-gradient(135deg, #9f1239, #e11d48)" },
+      { id: "heartbox", icon: "💝", grad: "linear-gradient(135deg, #7e22ce, #db2777)" },
+      { id: "crown", icon: "👑", grad: "linear-gradient(135deg, #b45309, #d97706)" },
+      { id: "cake", icon: "🎂", grad: "linear-gradient(135deg, #6d28d9, #a855f7)" },
+      { id: "diamond", icon: "💎", grad: "linear-gradient(135deg, #1d4ed8, #0891b2)" },
+      { id: "bouquet", icon: "💐", grad: "linear-gradient(135deg, #047857, #059669)" },
+      { id: "coffee", icon: "☕", grad: "linear-gradient(135deg, #78350f, #b45309)" },
+      { id: "chocolate", icon: "🍫", grad: "linear-gradient(135deg, #581c87, #9333ea)" }
+    ];
+
+    const RELATIONSHIP_PRESETS = [
+      "❤️ ভালোবাসার মানুষ", "💜 প্রিয়জন", "🦋 জীবনসঙ্গী", "🤝 বেস্ট ফ্রেন্ড",
+      "🌸 কাছের বন্ধু", "✨ বিশেষ মানুষ", "🫂 ভাই / বোন", "☕ আড্ডার সাথী"
     ];
 
     const QUICK_PHRASES = [
@@ -1449,20 +1654,34 @@
     const AVATAR_EMOJIS = ["😎", "🦋", "💜", "🚀", "🌸", "🦊", "✨", "💎", "🌙", "🌹"];
     const AVATAR_COLORS = ["#6d28d9", "#7c3aed", "#9d174d", "#1d4ed8", "#047857", "#b45309", "#4338ca"];
 
+    const DAILY_CALL_LIMIT = 5;
+    const CALL_RING_TIMEOUT_MS = 30000;
+    const BOTH_MUTED_CUT_MS = 60000;
+
     /* ================= STATE ================= */
     const state = {
-      isFirebase: false, isAuthenticating: false, fbApp: null, fbAuth: null, fbDb: null,
-      currentUser: null, usersMap: {}, chats: {}, friendsMap: {}, allFriendRequests: {},
+      isFirebase: false, isAuthenticating: false, fbApp: null, fbAuth: null, fbDb: null, cachedIdToken: null,
+      currentUser: null, usersMap: {}, chats: {}, friendsMap: {}, allFriendRequests: {}, callsMap: {},
       activeNav: "chats", activeChatId: null,
-      activeMessages: {}, activeTyping: {}, showArchived: false, visibleMsgLimit: 90,
+      activeMessages: {}, activeTyping: {}, visibleMsgLimit: 90,
       composerBarMode: "phrases",
       lastRenderHash: "", lastChatListHash: "", lastNotesHash: "", lastAppliedThemeKey: "", lastHeaderKey: "",
       lastMsgCount: 0, lastLatestMsgId: null, lastSeenMsgTimestamp: 0, lastTypingSentAt: 0,
       replyTo: null, editingMsgId: null, sendAsWrapped: false, selectedGiftId: GIFT_CATALOG[0].id,
-      unlockedChats: new Set(), localSeenIds: new Set(), renderedMsgIds: new Set(), autoFriendedIds: new Set(),
+      localSeenIds: new Set(), renderedMsgIds: new Set(), autoFriendedIds: new Set(),
+      knownLevelsByChat: {},
       searchMatchIndex: 0, searchMatches: [],
-      unsubscribers: [], typingUnsub: null, expiryTimer: null, presenceTimer: null,
+      unsubscribers: [], typingUnsub: null, expiryTimer: null, presenceTimer: null, presenceWatchdogTimer: null,
       typingTimer: null, activityKeepAliveTimer: null, typingDisplayClearTimer: null, demoChannel: null
+    };
+
+    const callState = {
+      activeCid: null, callId: null, isCaller: false, partnerUid: null,
+      status: "idle", // idle | ringing-out | ringing-in | connected
+      isMuted: false, pc: null, localStream: null,
+      processedRemoteIce: new Set(), remoteDescSet: false,
+      ringTimeoutTimer: null, ringtoneTimer: null, callTickTimer: null,
+      connectedAt: 0, localBothMutedFallbackAt: null, endingLock: false, loggedCallIds: new Set()
     };
 
     const escapeHtml = (str = "") => String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -1498,6 +1717,15 @@
 
     const formatTime = (ts) => ts ? new Date(ts).toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" }) : "";
     const formatDateTime = (ts) => new Date(ts).toLocaleString("bn-BD", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    function formatCallDurationBn(totalSec = 0) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60), rem = s % 60;
+      return `${toBnNumber(String(m).padStart(2, "0"))}:${toBnNumber(String(rem).padStart(2, "0"))}`;
+    }
+    function getMinuteKey(ts) {
+      const d = new Date(ts || 0);
+      return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${d.getHours()}-${d.getMinutes()}`;
+    }
     function formatLastSeen(ts) {
       if (!ts || typeof ts !== "number") return "অফলাইন";
       const mins = Math.floor((Date.now() - ts) / 60000);
@@ -1516,6 +1744,71 @@
 
     const getChatId = (u1, u2) => [u1, u2].sort().join("__");
     const isFeedNearBottom = () => { const f = $("messages-feed"); return !f || (f.scrollHeight - f.scrollTop - f.clientHeight < 140); };
+
+    function isPartnerOnline(u) {
+      if (!u || !u.online || u.showOnline === false) return false;
+      if (typeof u.lastSeen === "number" && (Date.now() - u.lastSeen > 45000)) return false;
+      return true;
+    }
+
+    function isGiftOpenedFor(msg, uid) {
+      const g = msg?.giftData;
+      if (!g) return false;
+      if (g.openedBy) return Boolean(g.openedBy[uid]);
+      return Boolean(g.opened);
+    }
+
+    function isWrappedOpenedFor(msg, uid) {
+      if (!msg || msg.type !== "wrapped") return false;
+      if (msg.wrappedOpenedBy) return Boolean(msg.wrappedOpenedBy[uid]);
+      return Boolean(msg.wrappedOpened);
+    }
+
+    function getMessagePreviewLabel(m, uid) {
+      if (!m) return "কথা বলা শুরু করুন";
+      if (m.deleted) return "মেসেজটি মুছে ফেলা হয়েছে";
+      if (m.type === "call") {
+        if (m.callStatus === "missed" || m.callStatus === "declined") return "📞 মিসড অডিও কল";
+        return `📞 অডিও কল (${formatCallDurationBn(m.durationSec || 0)})`;
+      }
+      if (m.type === "wrapped" && !isWrappedOpenedFor(m, uid)) return "🎁 সারপ্রাইজ মেসেজ";
+      if (m.type === "gift") return m.giftData?.note ? `🎁 ${m.giftData.note}` : "🎁 গিফট";
+      if (m.type === "sticker" || m.type === "image") return "✨ স্টিকার";
+      return m.text || "মেসেজ";
+    }
+
+    /* ================= UNLIMITED CONVERSATION LEVEL ENGINE ================= */
+    function computeConversationProgress(chat, uid) {
+      const msgs = Object.values(chat?.messages || {}).filter((m) => !m.deleted);
+      const totalMsgs = msgs.length;
+      const myMsgs = msgs.filter((m) => m.senderId === uid).length;
+      const theirMsgs = totalMsgs - myMsgs;
+      const specialCount = msgs.filter((m) => m.type === "gift" || m.type === "wrapped").length;
+
+      let level = 1;
+      let remainingPool = totalMsgs;
+      let nextStepCost = 10;
+      while (remainingPool >= nextStepCost) {
+        remainingPool -= nextStepCost;
+        level += 1;
+        nextStepCost = 10 + (level - 1) * 5;
+      }
+
+      let tierTitle = "🌱 নতুন পরিচয়";
+      if (level >= 101) tierTitle = "🌌 অসীম বন্ধন";
+      else if (level >= 51) tierTitle = "💎 চিরন্তন স্মৃতি";
+      else if (level >= 36) tierTitle = "👑 হৃদয়ের কাছের মানুষ";
+      else if (level >= 21) tierTitle = "🔥 অবিচ্ছেদ্য সাথী";
+      else if (level >= 11) tierTitle = "💜 গভীর বন্ধন";
+      else if (level >= 6) tierTitle = "✨ প্রাণবন্ত আড্ডা";
+      else if (level >= 3) tierTitle = "💬 গল্পের শুরু";
+
+      const pct = Math.min(100, Math.round((remainingPool / nextStepCost) * 100));
+      return {
+        level, tierTitle, totalMsgs, myMsgs, theirMsgs, specialCount,
+        inLevelProgress: remainingPool, inLevelGoal: nextStepCost, neededForNext: nextStepCost - remainingPool, pct
+      };
+    }
 
     function scrollFeedToBottom(deferred = false) {
       const feed = $("messages-feed");
@@ -1551,6 +1844,28 @@
     }
 
     /* ================= FLOATING LOVE / JAN / SLEEP / EMOJI SHOWER ================= */
+    function getSpecialEffectPool(rawText = "") {
+      const text = (rawText || "").trim();
+      if (!text) return null;
+      const eInfo = analyzeEmojiOnly(text);
+      const isOnlyLoveEmojis = eInfo.isEmojiOnly && eInfo.segs.every((s) => LOVE_EMOJI_SET.has(s) || LOVE_EMOJI_SET.has(s.replace(/\uFE0F/g, "")));
+      const hasLove = isOnlyLoveEmojis || LOVE_TEXT_RX.test(text);
+      const hasJan = JAN_TEXT_RX.test(text);
+      const hasSleep = SLEEP_TEXT_RX.test(text);
+
+      const pool = [];
+      if (hasLove) {
+        pool.push("❤️", "💜", "💖", "🩷", "💕", "💘");
+        if (eInfo.isEmojiOnly && eInfo.segs[0]) pool.unshift(eInfo.segs[0], eInfo.segs[0]);
+      }
+      if (hasJan) pool.push("☺️", "☺️", "☺️", "☺️");
+      if (hasSleep) pool.push("😴", "😴", "😴", "💤");
+
+      if (pool.length > 0) return pool;
+      if (eInfo.isEmojiOnly && eInfo.count === 1 && eInfo.segs[0]) return [eInfo.segs[0]];
+      return null;
+    }
+
     function launchFloatingEmojiShower(emojis, count = 30) {
       if (isSnakeMode) return;
       const layer = $("floating-emoji-layer");
@@ -1581,33 +1896,60 @@
     }
 
     function checkAndLaunchEmojiShower(rawText = "") {
-      const text = (rawText || "").trim();
-      if (!text) return;
-      const eInfo = analyzeEmojiOnly(text);
-      const isOnlyLoveEmojis = eInfo.isEmojiOnly && eInfo.segs.every((s) => LOVE_EMOJI_SET.has(s) || LOVE_EMOJI_SET.has(s.replace(/\uFE0F/g, "")));
-      const hasLove = isOnlyLoveEmojis || LOVE_TEXT_RX.test(text);
-      const hasJan = JAN_TEXT_RX.test(text);
-      const hasSleep = SLEEP_TEXT_RX.test(text);
+      const pool = getSpecialEffectPool(rawText);
+      if (!pool) return false;
+      const count = pool.length === 1 ? 28 : Math.min(40, 26 + (pool.length > 6 ? 8 : 4));
+      launchFloatingEmojiShower(pool, count);
+      return true;
+    }
 
-      const pool = [];
-      if (hasLove) {
-        pool.push("❤️", "💜", "💖", "🩷", "💕", "💘");
-        if (eInfo.isEmojiOnly && eInfo.segs[0]) pool.unshift(eInfo.segs[0], eInfo.segs[0]);
+    function getPlayedFxKey(uid, cid) { return `pp_fx_played_${uid}_${cid}`; }
+    function hasPlayedFxForMsg(uid, cid, mid) {
+      if (!uid || !cid || !mid) return true;
+      try {
+        const arr = JSON.parse(localStorage.getItem(getPlayedFxKey(uid, cid)) || "[]");
+        return arr.includes(mid);
+      } catch { return false; }
+    }
+    function markFxPlayedForMsg(uid, cid, mid) {
+      if (!uid || !cid || !mid) return;
+      try {
+        const key = getPlayedFxKey(uid, cid);
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        if (!arr.includes(mid)) {
+          arr.push(mid);
+          if (arr.length > 40) arr.splice(0, arr.length - 40);
+          localStorage.setItem(key, JSON.stringify(arr));
+        }
+      } catch {}
+    }
+
+    function checkAndTriggerIncomingSpecialEffect(cid) {
+      if (isSnakeMode || !state.currentUser || !cid || state.activeChatId !== cid) return;
+      const uid = state.currentUser.uid;
+      const chat = state.chats[cid];
+      if (!chat) return;
+      const visibleMsgs = getVisibleMessagesForUser(chat, uid).sort((a, b) => a.timestamp - b.timestamp);
+      if (!visibleMsgs.length) return;
+
+      const latestMsg = visibleMsgs[visibleMsgs.length - 1];
+      let targetMsg = null;
+
+      if (latestMsg.senderId !== uid && !latestMsg.deleted && (!latestMsg.type || latestMsg.type === "text") && getSpecialEffectPool(latestMsg.text)) {
+        if (!hasPlayedFxForMsg(uid, cid, latestMsg.id)) targetMsg = latestMsg;
       }
-      if (hasJan) {
-        pool.push("☺️", "☺️", "☺️", "☺️");
-      }
-      if (hasSleep) {
-        pool.push("😴", "😴", "😴", "💤");
+      if (!targetMsg) {
+        for (let i = visibleMsgs.length - 1; i >= 0; i--) {
+          const m = visibleMsgs[i];
+          if (m.senderId !== uid && !m.deleted && (!m.type || m.type === "text") && !m.seenBy?.[uid] && getSpecialEffectPool(m.text)) {
+            if (!hasPlayedFxForMsg(uid, cid, m.id)) { targetMsg = m; break; }
+          }
+        }
       }
 
-      if (pool.length > 0) {
-        launchFloatingEmojiShower(pool, Math.min(40, 26 + (pool.length > 6 ? 8 : 4)));
-        return;
-      }
-
-      if (eInfo.isEmojiOnly && eInfo.count === 1 && eInfo.segs[0]) {
-        launchFloatingEmojiShower([eInfo.segs[0]], 28);
+      if (targetMsg) {
+        markFxPlayedForMsg(uid, cid, targetMsg.id);
+        checkAndLaunchEmojiShower(targetMsg.text);
       }
     }
 
@@ -1630,7 +1972,8 @@
     function avatarMarkup(entity, extraClass = "", showStatus = false) {
       const safe = sanitizeImageUrl(entity?.photoURL);
       const bg = safe ? `background-image:url('${safe}');` : `background:${escapeHtml(entity?.avatarColor || entity?.color || "#6d28d9")};`;
-      const dot = showStatus && entity?.showOnline !== false ? `<span class="status-dot ${entity?.online ? "" : "offline"}"></span>` : "";
+      const isOn = isPartnerOnline(entity);
+      const dot = showStatus && entity?.showOnline !== false ? `<span class="status-dot ${isOn ? "" : "offline"}"></span>` : "";
       return `<div class="avatar ${extraClass}" style="${bg}">${safe ? "" : escapeHtml(entity?.avatar || entity?.name?.[0] || "U")}${dot}</div>`;
     }
 
@@ -1642,7 +1985,7 @@
       else { el.style.background = entity?.avatarColor || "#6d28d9"; el.textContent = entity?.avatar || entity?.name?.[0] || "U"; }
     }
 
-    function compressImageFile(file, maxW = 960, maxH = 960, quality = 0.78) {
+    function compressImageFile(file, maxW = 860, maxH = 860, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1719,6 +2062,7 @@
         usernames: { nabil_bd: demoUid, tanha_x: partnerUid },
         friends: { [demoUid]: { [partnerUid]: true }, [partnerUid]: { [demoUid]: true } },
         friendRequests: {},
+        calls: {},
         chats: {
           "bot_tanha__demo_me": {
             meta: { id: "bot_tanha__demo_me", participants: { [demoUid]: true, [partnerUid]: true }, nicknames: { [partnerUid]: "তানহা" }, theme: { preset: "velvet" }, lastMessage: "দুজনের নতুন মেসেঞ্জারটা অসাধারণ হয়েছে!", lastMessageTime: now - 120000, lastSenderId: partnerUid },
@@ -1818,11 +2162,12 @@
           if (localStorage.getItem("purplepulse_demo_uid") || state.isAuthenticating) return;
           if (user) {
             state.isFirebase = true;
+            user.getIdToken().then((tok) => { state.cachedIdToken = tok; }).catch(() => {});
             let profile = await DB.get(`users/${user.uid}`);
             if (!profile) {
               const fallbackName = user.displayName || (user.email ? user.email.split("@")[0] : "ইউজার");
               const fallbackUser = (user.email ? user.email.split("@")[0] : "user").replace(/[^a-zA-Z0-9_]/g, "").toLowerCase() + "_" + user.uid.slice(0, 4);
-              profile = { uid: user.uid, name: fallbackName, username: fallbackUser, email: user.email || "", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "", note: "", noteTime: 0, online: true, playingGame: isSnakeMode, lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" };
+              profile = { uid: user.uid, name: fallbackName, username: fallbackUser, email: user.email || "", avatar: "💜", avatarColor: "#6d28d9", coverStyle: PROFILE_COVERS[0], bio: "My messenger ব্যবহার করছি", statusText: "", note: "", noteTime: 0, online: document.visibilityState !== "hidden", playingGame: isSnakeMode && document.visibilityState !== "hidden", lastSeen: Date.now(), showOnline: true, showReadReceipts: true, font: BANGLA_FONTS[0].id, themeMode: "dark" };
               await DB.set(`users/${user.uid}`, profile); await DB.set(`usernames/${fallbackUser}`, user.uid);
             }
             startAppSession(profile);
@@ -1834,26 +2179,35 @@
     function cleanupSession() {
       state.unsubscribers.forEach((u) => { try { u(); } catch {} }); state.unsubscribers = [];
       if (state.typingUnsub) { try { state.typingUnsub(); } catch {} state.typingUnsub = null; }
-      clearInterval(state.expiryTimer); clearInterval(state.presenceTimer);
+      clearInterval(state.expiryTimer); clearInterval(state.presenceTimer); clearInterval(state.presenceWatchdogTimer);
       clearInterval(state.activityKeepAliveTimer);
       clearTimeout(state.typingTimer); clearTimeout(state.typingDisplayClearTimer);
+      cleanupCallResources(true);
     }
 
     function showAuthScreen() {
       cleanupSession();
       Object.assign(state, {
-        currentUser: null, usersMap: {}, chats: {}, friendsMap: {}, allFriendRequests: {},
+        currentUser: null, cachedIdToken: null, usersMap: {}, chats: {}, friendsMap: {}, allFriendRequests: {}, callsMap: {},
         activeChatId: null, activeMessages: {}, activeTyping: {}, visibleMsgLimit: 90,
         lastRenderHash: "", lastChatListHash: "", lastNotesHash: "", lastAppliedThemeKey: "", lastHeaderKey: "",
-        lastMsgCount: 0, lastLatestMsgId: null, replyTo: null, editingMsgId: null, sendAsWrapped: false
+        lastMsgCount: 0, lastLatestMsgId: null, replyTo: null, editingMsgId: null, sendAsWrapped: false,
+        knownLevelsByChat: {}
       });
-      state.unlockedChats.clear(); state.localSeenIds.clear(); state.renderedMsgIds.clear(); state.autoFriendedIds.clear();
+      state.localSeenIds.clear(); state.renderedMsgIds.clear(); state.autoFriendedIds.clear();
       updateSnakeAlertTheme();
       $("active-chat-container").classList.add("hidden"); $("empty-chat-state").classList.remove("hidden");
       $("chat-workspace").classList.remove("mobile-open"); $("app-shell").classList.add("hidden"); $("auth-screen").classList.remove("hidden");
     }
 
     function setupPresenceReliability(uid) {
+      const refreshToken = () => {
+        if (state.isFirebase && state.fbAuth?.currentUser) {
+          state.fbAuth.currentUser.getIdToken().then((tok) => { state.cachedIdToken = tok; }).catch(() => {});
+        }
+      };
+      refreshToken();
+
       if (state.isFirebase && state.fbDb) {
         const connRef = ref(state.fbDb, ".info/connected");
         const unsubConn = onValue(connRef, (snap) => {
@@ -1861,29 +2215,64 @@
             onDisconnect(ref(state.fbDb, `users/${uid}/online`)).set(false);
             onDisconnect(ref(state.fbDb, `users/${uid}/playingGame`)).set(false);
             onDisconnect(ref(state.fbDb, `users/${uid}/lastSeen`)).set(serverTimestamp());
-            update(ref(state.fbDb, `users/${uid}`), { online: true, playingGame: isSnakeMode, lastSeen: Date.now() }).catch(() => {});
+            const isVis = document.visibilityState !== "hidden";
+            update(ref(state.fbDb, `users/${uid}`), { online: isVis, playingGame: isVis && isSnakeMode, lastSeen: Date.now() }).catch(() => {});
           }
         });
         state.unsubscribers.push(unsubConn);
       }
 
       const syncOnlineNow = () => {
-        if (state.currentUser?.uid === uid && document.visibilityState === "visible") {
-          DB.update(`users/${uid}`, { online: true, playingGame: isSnakeMode, lastSeen: Date.now() }).catch(() => {});
+        if (state.currentUser?.uid !== uid) return;
+        if (document.visibilityState === "hidden") return;
+        refreshToken();
+        DB.update(`users/${uid}`, { online: true, playingGame: isSnakeMode, lastSeen: Date.now() }).catch(() => {});
+      };
+
+      const markOfflineNow = () => {
+        if (state.currentUser?.uid !== uid) return;
+        const payload = { online: false, playingGame: false, lastSeen: Date.now() };
+        DB.update(`users/${uid}`, payload).catch(() => {});
+        if (state.isFirebase && state.cachedIdToken && firebaseConfig.databaseURL) {
+          const url = `${firebaseConfig.databaseURL.replace(/\/$/, "")}/users/${uid}.json?auth=${encodeURIComponent(state.cachedIdToken)}`;
+          try {
+            fetch(url, {
+              method: "PATCH", keepalive: true,
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
+          } catch {}
         }
       };
 
-      const onVis = () => syncOnlineNow();
+      const onVis = () => { if (document.visibilityState === "hidden") markOfflineNow(); else syncOnlineNow(); };
       const onFocus = () => syncOnlineNow();
+      const onPageHide = () => markOfflineNow();
+      const onPageShow = () => syncOnlineNow();
+
       document.addEventListener("visibilitychange", onVis);
       window.addEventListener("focus", onFocus);
+      window.addEventListener("pageshow", onPageShow);
+      window.addEventListener("pagehide", onPageHide);
+      window.addEventListener("beforeunload", onPageHide);
+
       state.unsubscribers.push(() => {
         document.removeEventListener("visibilitychange", onVis);
         window.removeEventListener("focus", onFocus);
+        window.removeEventListener("pageshow", onPageShow);
+        window.removeEventListener("pagehide", onPageHide);
+        window.removeEventListener("beforeunload", onPageHide);
       });
 
       clearInterval(state.presenceTimer);
-      state.presenceTimer = setInterval(syncOnlineNow, 20000);
+      state.presenceTimer = setInterval(syncOnlineNow, 15000);
+
+      clearInterval(state.presenceWatchdogTimer);
+      state.presenceWatchdogTimer = setInterval(() => {
+        updateSnakeAlertTheme();
+        if (state.activeChatId) updateActiveChatHeader();
+        renderChatList();
+      }, 10000);
     }
 
     async function startAppSession(user) {
@@ -1900,7 +2289,8 @@
       applyFont(chosenFont, false);
       applyThemeMode(user.themeMode || "dark", false);
 
-      await DB.update(`users/${user.uid}`, { online: true, playingGame: isSnakeMode, lastSeen: Date.now() });
+      const isVis = document.visibilityState !== "hidden";
+      await DB.update(`users/${user.uid}`, { online: isVis, playingGame: isVis && isSnakeMode, lastSeen: Date.now() });
       setupPresenceReliability(user.uid);
       applyAvatarToElement($("rail-my-avatar"), state.currentUser);
       renderQuickComposerBar();
@@ -1923,7 +2313,7 @@
       if (!state.currentUser) return false;
       const uid = state.currentUser.uid;
       return Object.values(state.chats || {}).some((chat) =>
-        chat?.meta && !chat.meta.archivedBy?.[uid] &&
+        chat?.meta &&
         getVisibleMessagesForUser(chat, uid).some((m) => m.senderId !== uid && !m.deleted && !m.seenBy?.[uid] && !state.localSeenIds.has(m.id))
       );
     }
@@ -1935,7 +2325,7 @@
         if (!chat?.meta?.participants) return false;
         const otherId = Object.keys(chat.meta.participants).find((id) => id !== uid);
         const other = otherId && state.usersMap[otherId];
-        return Boolean(other && other.online && other.showOnline !== false);
+        return isPartnerOnline(other);
       });
     }
 
@@ -1975,6 +2365,11 @@
         renderChatList(true);
       });
 
+      DB.listen("calls", (val) => {
+        state.callsMap = val || {};
+        handleCallsSnapshot();
+      });
+
       DB.listen("chats", (val) => {
         const myChats = {};
         let newestTs = state.lastSeenMsgTimestamp, hasNew = false;
@@ -1987,6 +2382,12 @@
               DB.set(`friends/${uid}/${otherId}`, true).catch(() => {});
               DB.set(`friends/${otherId}/${uid}`, true).catch(() => {});
             }
+            const prog = computeConversationProgress(cobj, uid);
+            if (state.knownLevelsByChat[cid] !== undefined && prog.level > state.knownLevelsByChat[cid] && !isSnakeMode && state.activeChatId === cid) {
+              showToast(`🎉 অভিনন্দন! কথোপকথনের লেভেল ${toBnNumber(prog.level)} পূর্ণ হয়েছে!`);
+            }
+            state.knownLevelsByChat[cid] = prog.level;
+
             const lTime = cobj.meta.lastMessageTime || 0, lSender = cobj.meta.lastSenderId;
             if (lSender && lSender !== uid && lTime > state.lastSeenMsgTimestamp) { hasNew = true; if (lTime > newestTs) newestTs = lTime; }
           }
@@ -1996,8 +2397,8 @@
         renderChatList();
 
         if (!isSnakeMode && !state.activeChatId && window.innerWidth > 860) {
-          const visible = Object.values(myChats).filter((c) => !c.meta?.archivedBy?.[uid]);
-          if (visible.length === 1 && !localStorage.getItem(`pp_lock_${visible[0].meta.id}`)) { selectChat(visible[0].meta.id); return; }
+          const visible = Object.values(myChats);
+          if (visible.length === 1) { selectChat(visible[0].meta.id); return; }
         }
 
         if (state.activeChatId && myChats[state.activeChatId]) {
@@ -2008,15 +2409,15 @@
           const newestMsg = visibleMsgs[visibleMsgs.length - 1];
           const hasNewMsg = visibleMsgs.length > prevCount || (newestMsg && newestMsg.id !== state.lastLatestMsgId);
 
-          if (!isSnakeMode && newestMsg && newestMsg.senderId !== uid && !newestMsg.deleted && (!newestMsg.type || newestMsg.type === "text") && !state.renderedMsgIds.has(newestMsg.id) && (Date.now() - (newestMsg.timestamp || 0) < 15000)) {
-            checkAndLaunchEmojiShower(newestMsg.text);
-          }
-
           state.lastLatestMsgId = newestMsg ? newestMsg.id : null;
           renderMessages(hasNewMsg);
           updateActiveChatHeader();
+          renderRelationshipBanner(state.activeChatId);
           applyChatTheme(activeChatObj.meta?.theme);
-          if (canAutoMarkSeen()) markChatSeen(state.activeChatId);
+          if (canAutoMarkSeen()) {
+            checkAndTriggerIncomingSpecialEffect(state.activeChatId);
+            markChatSeen(state.activeChatId);
+          }
           if (state.activeNav === "memories") renderMemoriesPanel();
         }
         updateSnakeAlertTheme();
@@ -2118,7 +2519,10 @@
       const hi = nav === "fonts" ? "settings" : nav;
       document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.nav === hi));
       ["chats", "memories", "fonts", "settings"].forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== nav));
-      if (nav === "chats" && canAutoMarkSeen()) markChatSeen(state.activeChatId);
+      if (nav === "chats" && canAutoMarkSeen()) {
+        checkAndTriggerIncomingSpecialEffect(state.activeChatId);
+        markChatSeen(state.activeChatId);
+      }
       if (nav === "memories") renderMemoriesPanel();
       if (nav === "fonts") renderFontsPanel();
       if (nav === "settings") renderSettingsPanel();
@@ -2136,7 +2540,7 @@
         const oid = Object.keys(c.meta?.participants || {}).find((id) => id !== me.uid);
         if (oid && state.usersMap[oid]) partners.set(oid, state.usersMap[oid]);
       });
-      const hash = JSON.stringify({ myNote, myPhoto: me.photoURL || me.avatar, online: me.online, p: [...partners.values()].map((p) => [p.uid, p.note, p.noteTime, p.online, p.photoURL || p.avatar, p.name]) });
+      const hash = JSON.stringify({ myNote, myPhoto: me.photoURL || me.avatar, online: isPartnerOnline(me), p: [...partners.values()].map((p) => [p.uid, p.note, p.noteTime, isPartnerOnline(p), p.photoURL || p.avatar, p.name]) });
       if (hash === state.lastNotesHash) return;
       state.lastNotesHash = hash;
 
@@ -2213,7 +2617,7 @@
       const container = $("chat-list-container");
       if (!state.currentUser) return;
       const cleanQuery = $("chat-filter-input").value.trim().toLowerCase().replace(/^@/, "");
-      const uid = state.currentUser.uid, normalChats = [], archivedChats = [], activeOtherIds = new Set();
+      const uid = state.currentUser.uid, normalChats = [], activeOtherIds = new Set();
       let unreadTotal = 0;
 
       const incomingReqs = Object.values(state.allFriendRequests?.[uid] || {});
@@ -2225,31 +2629,20 @@
         if (!other) return;
         activeOtherIds.add(otherId);
         const nick = meta.nicknames?.[otherId] || "", displayName = nick || other.name;
-        const isArchived = Boolean(meta.archivedBy?.[uid]), isPinned = Boolean(meta.pinnedBy?.[uid]);
-        const isLocked = Boolean(localStorage.getItem(`pp_lock_${meta.id}`));
+        const isPinned = Boolean(meta.pinnedBy?.[uid]);
         const tInfo = chat.typing?.[other.uid];
         const isOtherActive = Boolean(tInfo?.isTyping && (Date.now() - (tInfo.timestamp || 0) < 7000));
         const otherActText = tInfo?.activity === "emoji" ? "ইমোজি খুঁজছে..." : (tInfo?.activity === "gift" ? "গিফট খুঁজছে..." : "টাইপ করছে...");
         const visibleMsgs = getVisibleMessagesForUser(chat, uid).sort((a, b) => b.timestamp - a.timestamp);
         const latest = visibleMsgs[0];
         const unread = visibleMsgs.filter((m) => m.senderId !== uid && !m.deleted && !m.seenBy?.[uid] && !state.localSeenIds.has(m.id)).length;
-        if (!isArchived) unreadTotal += unread;
+        unreadTotal += unread;
 
-        let previewText = "কথা বলা শুরু করুন";
-        if (isLocked && !state.unlockedChats.has(meta.id)) previewText = "🔒 লক করা চ্যাট — দেখতে আনলক করুন";
-        else if (latest) {
-          if (latest.deleted) previewText = "মেসেজটি মুছে ফেলা হয়েছে";
-          else if (latest.type === "wrapped" && !latest.wrappedOpened) previewText = "🎁 সারপ্রাইজ মেসেজ";
-          else if (latest.type === "gift") previewText = `🎁 গিফট: ${latest.giftData?.title || ""}`;
-          else if (latest.type === "sticker" || latest.type === "image") previewText = "✨ স্টিকার";
-          else previewText = latest.text;
-        }
+        const previewText = latest ? getMessagePreviewLabel(latest, uid) : "কথা বলা শুরু করুন";
         const lastTime = latest?.timestamp || meta.lastMessageTime || 0;
         const matchesId = other.name.toLowerCase().includes(cleanQuery) || (other.username || "").toLowerCase().includes(cleanQuery) || nick.toLowerCase().includes(cleanQuery);
-        const matchesSearch = !cleanQuery || matchesId || (!isLocked && previewText.toLowerCase().includes(cleanQuery));
-        const entry = { meta, other, displayName, isPinned, isArchived, isOtherActive, otherActText, unread, previewText, lastTime };
-        if (isArchived) { if (!cleanQuery || matchesId) archivedChats.push(entry); }
-        else if (matchesSearch) normalChats.push(entry);
+        const matchesSearch = !cleanQuery || matchesId || previewText.toLowerCase().includes(cleanQuery);
+        if (matchesSearch) normalChats.push({ meta, other, displayName, isPinned, isOtherActive, otherActText, unread, previewText, lastTime });
       });
 
       const totalBadge = unreadTotal + incomingReqs.length;
@@ -2257,12 +2650,11 @@
       $("badge-chats").classList.toggle("hidden", totalBadge === 0);
 
       const listHash = JSON.stringify({
-        cleanQuery, activeChatId: state.activeChatId, showArchived: state.showArchived, unlocked: [...state.unlockedChats],
+        cleanQuery, activeChatId: state.activeChatId,
         friends: Object.keys(state.friendsMap || {}),
         reqs: Object.keys(state.allFriendRequests || {}),
         inReqs: incomingReqs.map((r) => r.fromUid),
-        normal: normalChats.map((c) => [c.meta.id, c.displayName, c.isPinned, c.isOtherActive, c.otherActText, c.unread, c.previewText, c.lastTime, c.other.online, c.other.playingGame, c.other.photoURL]),
-        archived: archivedChats.map((c) => [c.meta.id, c.displayName, c.isOtherActive, c.unread, c.previewText, c.lastTime])
+        normal: normalChats.map((c) => [c.meta.id, c.displayName, c.isPinned, c.isOtherActive, c.otherActText, c.unread, c.previewText, c.lastTime, isPartnerOnline(c.other), c.other.playingGame, c.other.photoURL])
       });
       if (!force && listHash === state.lastChatListHash && !cleanQuery) return;
       state.lastChatListHash = listHash;
@@ -2270,7 +2662,7 @@
       const prevScroll = container.scrollTop;
       normalChats.sort((a, b) => (a.isPinned !== b.isPinned ? (a.isPinned ? -1 : 1) : b.lastTime - a.lastTime));
 
-      const renderRow = ({ meta, other, displayName, isPinned, isArchived, isOtherActive, otherActText, unread, previewText, lastTime }) => `
+      const renderRow = ({ meta, other, displayName, isPinned, isOtherActive, otherActText, unread, previewText, lastTime }) => `
         <div class="chat-list-item ${state.activeChatId === meta.id ? "active" : ""}" oncontextmenu="handleChatItemContext(event, '${escapeHtml(meta.id)}')" onclick="selectChat('${escapeHtml(meta.id)}')">
           ${avatarMarkup(other, "", true)}
           <div class="chat-meta">
@@ -2280,7 +2672,7 @@
             </div>
             <div class="chat-row-top" style="margin-bottom:0;">
               <span class="chat-preview ${isOtherActive ? "typing-preview" : ""}">${isOtherActive ? escapeHtml(otherActText) : escapeHtml(previewText)}</span>
-              ${isArchived ? `<button class="btn btn-ghost" style="padding:2px 8px; font-size:11px; border-radius:8px;" onclick="event.stopPropagation(); toggleArchiveChat('${escapeHtml(meta.id)}', false)">আনআর্কাইভ</button>` : (unread > 0 ? `<span class="nav-badge" style="position:static; border:none;">${toBnNumber(unread)}</span>` : "")}
+              ${unread > 0 ? `<span class="nav-badge" style="position:static; border:none;">${toBnNumber(unread)}</span>` : ""}
             </div>
           </div>
           <button class="chat-row-more-btn" title="চ্যাট অপশন" onclick="event.stopPropagation(); openChatRowMenuModal('${escapeHtml(meta.id)}')">${ICONS.moreDots}</button>
@@ -2307,15 +2699,7 @@
         });
       }
 
-      if (archivedChats.length > 0 && !cleanQuery) {
-        html += `<div class="archive-toggle-pill ${state.showArchived ? "active" : ""}" id="toggle-archive-view-btn"><span style="display:flex; align-items:center; gap:7px;">${ICONS.archive} আর্কাইভ করা চ্যাট (${toBnNumber(archivedChats.length)})</span><span>${state.showArchived ? "লুকান ▲" : "দেখুন ▼"}</span></div>`;
-        if (state.showArchived) archivedChats.forEach((item) => { html += renderRow(item); });
-      }
       normalChats.forEach((item) => { html += renderRow(item); });
-      if (cleanQuery && archivedChats.length > 0) {
-        html += `<div class="section-tag"><span>${ICONS.archive} আর্কাইভ ফোল্ডার (${toBnNumber(archivedChats.length)})</span></div>`;
-        archivedChats.forEach((item) => { html += renderRow(item); });
-      }
 
       const friendsWithoutChat = Object.keys(state.friendsMap || {})
         .filter((fid) => state.friendsMap[fid] && fid !== uid && !activeOtherIds.has(fid) && state.usersMap[fid])
@@ -2364,7 +2748,6 @@
 
       container.innerHTML = html || `<div style="text-align:center; padding:42px 16px; color:var(--text-muted); font-size:13px; line-height:1.65;">${cleanQuery ? "এই নামে কাউকে পাওয়া যায়নি।" : "আপনার এখনো কোনো ফ্রেন্ড বা চ্যাট নেই।<br>উপরের সার্চ বক্সে সঙ্গীর <strong>@ইউজারনেম</strong> বা নাম লিখে সার্চ করে অ্যাড ফ্রেন্ড পাঠান।"}</div>`;
       container.scrollTop = prevScroll;
-      if ($("toggle-archive-view-btn")) $("toggle-archive-view-btn").onclick = () => { playChatSfx("tap"); state.showArchived = !state.showArchived; renderChatList(true); };
     }
 
     window.openChatRowMenuModal = (cid) => {
@@ -2372,18 +2755,16 @@
       playChatSfx("tap");
       const uid = state.currentUser.uid, meta = chat.meta, other = getOtherParticipant(cid);
       const displayName = (other && meta.nicknames?.[other.uid]) || other?.name || "চ্যাট";
-      const isPinned = Boolean(meta.pinnedBy?.[uid]), isArchived = Boolean(meta.archivedBy?.[uid]);
+      const isPinned = Boolean(meta.pinnedBy?.[uid]);
       openModal(`
         <div class="modal-head"><h3>${escapeHtml(displayName)}</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
         <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">${other ? `@${escapeHtml(other.username)} • ` : ""}চ্যাট ম্যানেজমেন্ট অপশন</p>
         <div style="display:flex; flex-direction:column; gap:9px;">
           <button class="btn btn-ghost" style="justify-content:flex-start;" id="row-pin-btn">${ICONS.pin} ${isPinned ? "আনপিন করুন" : "চ্যাট পিন করুন (তালিকার উপরে রাখুন)"}</button>
-          <button class="btn btn-ghost" style="justify-content:flex-start;" id="row-archive-btn">${ICONS.archive} ${isArchived ? "আনআর্কাইভ করুন" : "আর্কাইভ করুন"}</button>
           <button class="btn btn-danger-ghost" style="justify-content:flex-start;" id="row-delete-history-btn">${ICONS.trash} আমার দিক থেকে চ্যাট ক্লিয়ার করুন</button>
         </div>
       `);
       $("row-pin-btn").onclick = async () => { await togglePinChat(cid, !isPinned); closeModal(); };
-      $("row-archive-btn").onclick = async () => { await toggleArchiveChat(cid, !isArchived); closeModal(); };
       $("row-delete-history-btn").onclick = () => confirmClearChatModal(cid, displayName);
     };
 
@@ -2400,12 +2781,6 @@
     }
 
     window.togglePinChat = async (cid, pinState) => { await DB.set(`chats/${cid}/meta/pinnedBy/${state.currentUser.uid}`, pinState ? true : null); playChatSfx("tap"); };
-    window.toggleArchiveChat = async (cid, archState) => {
-      await DB.set(`chats/${cid}/meta/archivedBy/${state.currentUser.uid}`, archState ? true : null);
-      if (archState && state.activeChatId === cid) $("chat-workspace").classList.remove("mobile-open");
-      playChatSfx("tap");
-      updateSnakeAlertTheme();
-    };
     window.clearChatForMe = async (cid) => {
       await DB.set(`chats/${cid}/meta/clearedBy/${state.currentUser.uid}`, Date.now());
       state.lastRenderHash = ""; state.renderedMsgIds.clear(); state.lastMsgCount = 0; state.lastLatestMsgId = null;
@@ -2432,28 +2807,31 @@
       const chat = state.chats[cid] || (await DB.get(`chats/${cid}`));
       if (!chat) return;
       state.chats[cid] = chat;
-      const pin = localStorage.getItem(`pp_lock_${cid}`);
-      if (pin && !state.unlockedChats.has(cid)) { openPinPromptModal(cid, pin); return; }
       if (state.typingUnsub) { try { state.typingUnsub(); } catch {} state.typingUnsub = null; }
       clearActivityIndicator();
 
       Object.assign(state, { activeChatId: cid, visibleMsgLimit: 90, lastRenderHash: "", lastAppliedThemeKey: "", lastHeaderKey: "", lastMsgCount: 0, lastLatestMsgId: null, replyTo: null, editingMsgId: null });
       state.renderedMsgIds.clear();
       $("messages-feed").innerHTML = "";
-      ["reply-preview-bar", "inchat-search-bar", "gift-popover", "chat-header-dropdown", "react-picker", "empty-chat-state"].forEach((id) => $(id).classList.add("hidden"));
+      ["reply-preview-bar", "inchat-search-bar", "chat-header-dropdown", "react-picker", "empty-chat-state", "rel-request-banner"].forEach((id) => $(id).classList.add("hidden"));
       $("inchat-search-input").value = "";
       $("active-chat-container").classList.remove("hidden"); $("chat-workspace").classList.add("mobile-open");
 
       state.activeMessages = chat.messages || {}; state.activeTyping = chat.typing || {};
-      updateActiveChatHeader(); applyChatTheme(chat.meta?.theme); renderMessages(true, true);
+      updateActiveChatHeader(); renderRelationshipBanner(cid); applyChatTheme(chat.meta?.theme); renderMessages(true, true);
       renderQuickComposerBar();
       scrollFeedToBottom(true);
       playChatSfx("tap");
 
+      if (!isSnakeMode) checkAndTriggerIncomingSpecialEffect(cid);
+
       setTimeout(() => {
         if (state.activeChatId === cid) {
           scrollFeedToBottom(true);
-          if (!isSnakeMode) markChatSeen(cid);
+          if (!isSnakeMode) {
+            checkAndTriggerIncomingSpecialEffect(cid);
+            markChatSeen(cid);
+          }
           renderChatList(true);
         }
       }, 60);
@@ -2473,53 +2851,6 @@
 
     $("mobile-back-btn").onclick = () => { playChatSfx("tap"); clearActivityIndicator(); $("chat-workspace").classList.remove("mobile-open"); };
     $("chat-header-clickable").onclick = (e) => { if (!e.target.closest("#mobile-back-btn")) { playChatSfx("tap"); openChatInfoModal(); } };
-
-    function openPinPromptModal(cid, correctPin) {
-      function renderPinEntry() {
-        openModal(`
-          <div class="modal-head"><h3>${ICONS.lock} চ্যাটটি লক করা আছে</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
-          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">প্রবেশ করতে ৪ ডিজিটের PIN দিন:</p>
-          <input type="password" inputmode="numeric" id="unlock-pin-input" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
-          <button class="btn btn-primary" style="width:100%; margin-top:14px;" id="verify-pin-btn">আনলক করুন</button>
-          <div style="text-align:center; margin-top:12px;"><button type="button" class="link-btn" id="forgot-chat-pin-btn">পিন ভুলে গেছেন?</button></div>
-        `);
-        const input = $("unlock-pin-input"); setTimeout(() => input?.focus(), 60);
-        const tryUnlock = () => {
-          if (input.value === correctPin) { state.unlockedChats.add(cid); playChatSfx("unlock"); closeModal(); selectChat(cid); }
-          else { playChatSfx("error"); showToast("ভুল PIN দিয়েছেন!"); input.value = ""; input.focus(); }
-        };
-        $("verify-pin-btn").onclick = tryUnlock; input.onkeydown = (e) => { if (e.key === "Enter") tryUnlock(); };
-        $("forgot-chat-pin-btn").onclick = renderForgotPinView;
-      }
-
-      function renderForgotPinView() {
-        const u = state.currentUser, needsPass = Boolean(state.isFirebase || u.demoPass);
-        openModal(`
-          <div class="modal-head"><h3>${ICONS.lock} চ্যাট PIN রিসেট করুন</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
-          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px; line-height:1.55;">আপনার অ্যাকাউন্ট যাচাই করে নতুন PIN সেট করুন অথবা লক সরিয়ে ফেলুন।</p>
-          <div class="form-group"><label class="form-label">আপনার অ্যাকাউন্টের ইমেইল বা @ইউজারনেম</label><input type="text" id="pin-reset-identity" placeholder="${escapeHtml(u.email || "@" + u.username)}" /></div>
-          ${needsPass ? `<div class="form-group"><label class="form-label">অ্যাকাউন্টের পাসওয়ার্ড ${!state.isFirebase && u.uid === "demo_me" ? "(ডেমো: 123456)" : ""}</label><input type="password" id="pin-reset-pass" placeholder="••••••••" /></div>` : ""}
-          <div class="form-group"><label class="form-label">নতুন ৪ ডিজিটের PIN (খালি রাখলে লক সরে যাবে)</label><input type="password" inputmode="numeric" id="pin-reset-newpin" maxlength="4" placeholder="••••" style="text-align:center; font-size:18px; letter-spacing:8px;" /></div>
-          <div style="display:flex; gap:8px; margin-top:14px;"><button class="btn btn-ghost" id="back-to-pin-btn">← ফিরে যান</button><button class="btn btn-primary" style="flex:1;" id="confirm-reset-pin-btn">যাচাই ও রিসেট</button></div>
-        `);
-        $("back-to-pin-btn").onclick = renderPinEntry;
-        $("confirm-reset-pin-btn").onclick = async () => {
-          const idVal = $("pin-reset-identity").value.trim().toLowerCase().replace(/^@/, "");
-          if (!idVal || ((u.email || "").toLowerCase() !== idVal && (u.username || "").toLowerCase() !== idVal)) { playChatSfx("error"); return showToast("আপনার অ্যাকাউন্টের সঠিক ইমেইল বা ইউজারনেম দিন"); }
-          if (needsPass) {
-            const pass = $("pin-reset-pass").value; if (!pass) { playChatSfx("error"); return showToast("অ্যাকাউন্টের পাসওয়ার্ড দিন"); }
-            if (state.isFirebase) { try { await signInWithEmailAndPassword(state.fbAuth, u.email, pass); } catch { playChatSfx("error"); return showToast("পাসওয়ার্ড সঠিক নয়!"); } }
-            else if (u.demoPass && u.demoPass !== pass) { playChatSfx("error"); return showToast("পাসওয়ার্ড সঠিক নয়!"); }
-          }
-          const newPin = $("pin-reset-newpin").value.trim();
-          if (newPin && !/^\d{4}$/.test(newPin)) { playChatSfx("error"); return showToast("নতুন PIN অবশ্যই ৪ সংখ্যার হতে হবে (অথবা লক সরাতে খালি রাখুন)"); }
-          if (newPin) { localStorage.setItem(`pp_lock_${cid}`, newPin); state.unlockedChats.add(cid); showToast("নতুন চ্যাট PIN সেট হয়েছে"); }
-          else { localStorage.removeItem(`pp_lock_${cid}`); state.unlockedChats.delete(cid); showToast("চ্যাট লক সরিয়ে ফেলা হয়েছে"); }
-          playChatSfx("unlock"); closeModal(); selectChat(cid);
-        };
-      }
-      renderPinEntry();
-    }
 
     async function markChatSeen(cid) {
       if (!cid || !state.currentUser || isSnakeMode) return;
@@ -2548,9 +2879,11 @@
       const uid = state.currentUser.uid, meta = state.chats[cid].meta, other = getOtherParticipant(cid);
       if (!other) return;
 
-      const nick = meta.nicknames?.[other.uid], title = nick || other.name, hasLock = Boolean(localStorage.getItem(`pp_lock_${cid}`));
+      const nick = meta.nicknames?.[other.uid], title = nick || other.name;
       const tInfo = state.activeTyping?.[other.uid];
       const isActivityLive = Boolean(tInfo?.isTyping && (Date.now() - (tInfo.timestamp || 0) < 7000));
+      const partnerOnline = isPartnerOnline(other);
+
       let statusHtml = "";
       if (isActivityLive) {
         if (tInfo.activity === "emoji") {
@@ -2560,7 +2893,7 @@
         } else {
           statusHtml = `<span class="header-activity-pill typing"><span class="pulse-online-dot" style="background:var(--purple-400);"></span> টাইপ করছে<span class="act-dots"><span>.</span><span>.</span><span>.</span></span></span>`;
         }
-      } else if (other.online && other.showOnline !== false) {
+      } else if (partnerOnline) {
         if (other.playingGame) {
           statusHtml = `<span class="pulse-online-dot" style="background:#a855f7;"></span><span style="color:var(--accent-text); font-weight:600;">🐍 সাপ গেম খেলছে</span>`;
         } else {
@@ -2572,17 +2905,20 @@
         statusHtml = `<span style="color:var(--text-secondary);">● ${escapeHtml(formatLastSeen(other.lastSeen))}</span>`;
       }
 
+      const quota = getCallQuotaInfo();
+      const callTitle = `অডিও কল (আজ বাকি: ${toBnNumber(quota.remaining)}/${toBnNumber(DAILY_CALL_LIMIT)})`;
+      if ($("audio-call-btn")) $("audio-call-btn").title = callTitle;
+
       const iBlocked = Boolean(meta.blockedBy?.[uid]), theyBlocked = Boolean(meta.blockedBy?.[other.uid]);
       const clearedAt = meta.clearedBy?.[uid] || 0, pinId = meta.pinnedMessageId, pinnedMsg = pinId && state.activeMessages[pinId];
       const showPin = Boolean(pinnedMsg && pinnedMsg.timestamp > clearedAt && !pinnedMsg.deleted && (!pinnedMsg.expiresAt || pinnedMsg.expiresAt > Date.now()));
-      const pinText = showPin ? ((pinnedMsg.type === "wrapped" && !pinnedMsg.wrappedOpened) ? "🎁 সারপ্রাইজ মেসেজ" : (pinnedMsg.text || pinnedMsg.giftData?.title || (pinnedMsg.stickerUrl || pinnedMsg.imageUrl ? "✨ পিন করা স্টিকার" : "পিন করা মেসেজ"))) : "";
-      const headerKey = JSON.stringify([cid, title, hasLock, statusHtml, iBlocked, theyBlocked, showPin ? pinId : "", pinText, other.photoURL || other.avatar, other.avatarColor, Boolean(other.playingGame)]);
+      const pinText = showPin ? getMessagePreviewLabel(pinnedMsg, uid) : "";
+      const headerKey = JSON.stringify([cid, title, statusHtml, iBlocked, theyBlocked, showPin ? pinId : "", pinText, other.photoURL || other.avatar, other.avatarColor, Boolean(other.playingGame), partnerOnline, quota.remaining]);
       if (headerKey === state.lastHeaderKey) return;
       state.lastHeaderKey = headerKey;
 
       $("chat-header-name").textContent = title;
       applyAvatarToElement($("chat-header-avatar"), other);
-      $("chat-lock-indicator").classList.toggle("hidden", !hasLock);
       $("chat-header-status").innerHTML = statusHtml;
 
       if (iBlocked || theyBlocked) {
@@ -2605,12 +2941,68 @@
       }
     }
 
+    function renderRelationshipBanner(cid) {
+      const banner = $("rel-request-banner");
+      if (!banner || !cid || !state.currentUser) return;
+      const uid = state.currentUser.uid, meta = state.chats[cid]?.meta, req = meta?.relationshipRequest;
+      const other = getOtherParticipant(cid);
+      if (!req || !req.value || req.fromUid === uid || !other) {
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+        return;
+      }
+      const otherName = meta.nicknames?.[other.uid] || other.name;
+      banner.classList.remove("hidden");
+      banner.innerHTML = `
+        <div style="min-width:0; flex:1;">
+          💜 <strong>${escapeHtml(otherName)}</strong> সম্পর্ক সেট করতে চান: <strong style="color:var(--accent-text);">${escapeHtml(req.value)}</strong>
+        </div>
+        <div style="display:flex; gap:6px; flex-shrink:0;">
+          <button type="button" class="btn-mini-pill btn-mini-accept" onclick="acceptRelationshipRequest('${escapeHtml(cid)}')">কনফার্ম</button>
+          <button type="button" class="btn-mini-pill btn-mini-ghost" onclick="declineRelationshipRequest('${escapeHtml(cid)}')">বাতিল</button>
+        </div>
+      `;
+    }
+
+    window.acceptRelationshipRequest = async (cid) => {
+      if (!cid || !state.currentUser) return;
+      const uid = state.currentUser.uid, req = state.chats[cid]?.meta?.relationshipRequest;
+      if (!req || !req.value) return;
+      await DB.update(`chats/${cid}/meta`, {
+        relationship: { value: req.value, requestedBy: req.fromUid, confirmedBy: uid, timestamp: Date.now() },
+        relationshipRequest: null
+      });
+      playChatSfx("friend");
+      triggerConfetti();
+      showToast(`সম্পর্ক কনফার্ম হয়েছে: ${req.value} 💜`);
+    };
+
+    window.declineRelationshipRequest = async (cid) => {
+      if (!cid) return;
+      await DB.set(`chats/${cid}/meta/relationshipRequest`, null);
+      playChatSfx("tap");
+      showToast("সম্পর্কের অনুরোধ বাতিল করা হয়েছে");
+    };
+
+    window.cancelRelationshipRequest = async (cid) => {
+      if (!cid) return;
+      await DB.set(`chats/${cid}/meta/relationshipRequest`, null);
+      playChatSfx("tap");
+      showToast("পেন্ডিং অনুরোধ প্রত্যাহার করা হয়েছে");
+    };
+
     window.unblockPartner = async (cid) => { await DB.set(`chats/${cid}/meta/blockedBy/${state.currentUser.uid}`, null); playChatSfx("unlock"); showToast("আনব্লক করা হয়েছে"); };
     $("unpin-btn").onclick = async (e) => { e.stopPropagation(); if (state.activeChatId) { playChatSfx("tap"); await DB.update(`chats/${state.activeChatId}/meta`, { pinnedMessageId: null }); } };
 
-    /* ================= HEADER MENU & SCROLL ================= */
+    /* ================= HEADER MENU, CALL BUTTON & SCROLL ================= */
+    $("audio-call-btn").onclick = () => {
+      if (!state.activeChatId) return;
+      playChatSfx("tap");
+      startAudioCall(state.activeChatId);
+    };
     $("chat-header-menu-btn").onclick = (e) => { e.stopPropagation(); playChatSfx("tap"); $("chat-header-dropdown").classList.toggle("hidden"); };
     $("menu-inchat-search-btn").onclick = () => { playChatSfx("tap"); $("chat-header-dropdown").classList.add("hidden"); $("inchat-search-bar").classList.remove("hidden"); $("inchat-search-input").focus(); };
+    $("menu-chat-rel-btn").onclick = () => { playChatSfx("tap"); $("chat-header-dropdown").classList.add("hidden"); openRelationshipLevelModal(state.activeChatId); };
     $("menu-chat-theme-btn").onclick = () => { playChatSfx("tap"); $("chat-header-dropdown").classList.add("hidden"); openChatThemeModal(); };
     $("menu-chat-info-btn").onclick = () => { playChatSfx("tap"); $("chat-header-dropdown").classList.add("hidden"); openChatInfoModal(); };
 
@@ -2638,7 +3030,7 @@
       });
     }
 
-    /* ================= RENDER MESSAGES (ZERO-FLICKER KEYED SYNC) ================= */
+    /* ================= RENDER MESSAGES ================= */
     function ensureTypingSlot(feed) {
       let slot = $("typing-indicator-slot");
       if (!slot) {
@@ -2646,9 +3038,7 @@
         slot.id = "typing-indicator-slot";
         slot.className = "hidden";
       }
-      if (slot.parentElement !== feed || feed.lastElementChild !== slot) {
-        feed.appendChild(slot);
-      }
+      if (slot.parentElement !== feed || feed.lastElementChild !== slot) feed.appendChild(slot);
       return slot;
     }
 
@@ -2673,13 +3063,23 @@
       }
     }
 
-    function buildMsgInnerHtml(m, uid, other, searchQ) {
+    function buildMsgInnerHtml(m, uid, other, searchQ, showTime = true, showReceiptHere = true) {
       const isSelf = m.senderId === uid, isDeleted = m.deleted;
       let extraCls = "", contentHtml = "";
 
       if (isDeleted) {
         contentHtml = `এই মেসেজটি মুছে ফেলা হয়েছে`;
-      } else if (m.type === "wrapped" && !m.wrappedOpened) {
+      } else if (m.type === "call") {
+        const isMissed = m.callStatus === "missed" || m.callStatus === "declined";
+        const label = isMissed
+          ? (m.callerId === uid ? "উত্তর দেওয়া হয়নি (মিসড কল)" : "মিসড অডিও কল")
+          : `অডিও কল • ${formatCallDurationBn(m.durationSec || 0)}${m.callStatus === "both_muted" ? " (মিউট থাকায় বিচ্ছিন্ন)" : ""}`;
+        contentHtml = `
+          <div class="call-history-pill">
+            <span class="call-history-icon ${isMissed ? "missed" : "ok"}">${isMissed ? ICONS.phoneOff : ICONS.phone}</span>
+            <span>${escapeHtml(label)}</span>
+          </div>`;
+      } else if (m.type === "wrapped" && !isWrappedOpenedFor(m, uid)) {
         extraCls = "wrapped-bubble";
         contentHtml = `
           <div class="wrapped-msg-card" onclick="event.stopPropagation(); openWrappedMsg('${escapeHtml(m.id)}')">
@@ -2690,13 +3090,13 @@
       } else if (m.type === "gift" && m.giftData) {
         extraCls = "gift-bubble";
         const g = m.giftData;
+        const giftOpened = isGiftOpenedFor(m, uid);
+        const noteText = (g.note || "").trim();
         contentHtml = `
           <div class="gift-card" style="background:${escapeHtml(g.grad)};">
             <div class="gift-icon-wrap">${escapeHtml(g.icon)}</div>
-            <div class="gift-title">${escapeHtml(g.title)}</div>
-            <div class="gift-sub">${escapeHtml(g.sub)}</div>
-            ${g.note ? `<div class="gift-note">"${escapeHtml(g.note)}"</div>` : ""}
-            ${g.opened ? `<div class="gift-opened-badge">✨ গিফট ওপেন করা হয়েছে ✓</div>` : `<button class="gift-open-btn" onclick="openGiftCard('${escapeHtml(m.id)}')">🎁 গিফট ওপেন করুন</button>`}
+            ${noteText ? `<div class="gift-note">"${escapeHtml(noteText)}"</div>` : ""}
+            ${giftOpened ? `<div class="gift-opened-badge">✨ গিফট ওপেন করা হয়েছে ✓</div>` : `<button class="gift-open-btn" onclick="openGiftCard('${escapeHtml(m.id)}')">🎁 গিফট ওপেন করুন</button>`}
           </div>`;
       } else if ((m.type === "sticker" && m.stickerUrl) || (m.type === "image" && m.imageUrl)) {
         extraCls = "sticker-bubble";
@@ -2720,12 +3120,20 @@
         ? `<div class="reply-quote" onclick="event.stopPropagation(); jumpToMessage('${escapeHtml(m.replyTo.id)}')"><strong>${escapeHtml(m.replyTo.senderName)}</strong><br>${escapeHtml(m.replyTo.text)}</div>`
         : "";
       const isSeen = other && m.seenBy?.[other.uid];
-      const receipt = isSelf ? `<span style="color:${isSeen ? "var(--accent-text)" : "var(--text-muted)"}; display:inline-flex; align-items:center;" title="${isSeen ? "দেখেছেন" : "পাঠানো হয়েছে"}">${isSeen ? ICONS.checkDouble : ICONS.check}</span>` : "";
+      const receipt = (isSelf && showReceiptHere) ? `<span style="color:${isSeen ? "var(--accent-text)" : "var(--text-muted)"}; display:inline-flex; align-items:center;" title="${isSeen ? "দেখেছেন" : "পাঠানো হয়েছে"}">${isSeen ? ICONS.checkDouble : ICONS.check}</span>` : "";
+
+      const showMeta = showTime || Boolean(m.starredBy?.[uid]) || Boolean(m.edited) || Boolean(receipt);
+      const metaHtml = showMeta ? `
+        <div class="msg-meta">
+          ${m.starredBy?.[uid] ? `<span style="color:#facc15; display:inline-flex;">${ICONS.star}</span>` : ""}
+          ${showTime ? `<span>${formatTime(m.timestamp)}</span>` : ""}
+          ${m.edited ? "<span>(সম্পাদিত)</span>" : ""}${receipt}
+        </div>` : "";
 
       return `
         <div class="swipe-reply-badge">${ICONS.reply}</div>
         <div class="msg-wrapper">
-          ${!isDeleted ? `<div class="msg-actions-hover">
+          ${!isDeleted && m.type !== "call" ? `<div class="msg-actions-hover">
             <button class="mini-act-btn" onclick="openReactPicker(event, '${escapeHtml(m.id)}')" title="রিয়্যাকশন">${ICONS.smile}</button>
             <button class="mini-act-btn" onclick="toggleStarMsg('${escapeHtml(m.id)}')" title="স্টার">${ICONS.star}</button>
             <button class="mini-act-btn" onclick="pinMsg('${escapeHtml(m.id)}')" title="পিন">${ICONS.pin}</button>
@@ -2737,17 +3145,13 @@
           </div>
         </div>
         ${reactHtml}
-        <div class="msg-meta">
-          ${m.starredBy?.[uid] ? `<span style="color:#facc15; display:inline-flex;">${ICONS.star}</span>` : ""}
-          <span>${formatTime(m.timestamp)}</span>
-          ${m.edited ? "<span>(সম্পাদিত)</span>" : ""}${receipt}
-        </div>`;
+        ${metaHtml}`;
     }
 
     window.openWrappedMsg = async (mid) => {
-      if (!state.activeChatId) return;
-      const msg = state.activeMessages[mid];
-      await DB.update(`chats/${state.activeChatId}/messages/${mid}`, { wrappedOpened: true });
+      if (!state.activeChatId || !state.currentUser) return;
+      const uid = state.currentUser.uid, msg = state.activeMessages[mid];
+      await DB.set(`chats/${state.activeChatId}/messages/${mid}/wrappedOpenedBy/${uid}`, true);
       playChatSfx("gift");
       triggerConfetti();
       if (msg?.text) checkAndLaunchEmojiShower(msg.text);
@@ -2769,7 +3173,7 @@
 
       const renderHash = JSON.stringify({
         cid, searchQ, clearedAt, hiddenCount, otherSeenKey: other?.uid || "",
-        msgs: msgs.map((m) => [m.id, m.text, m.deleted, m.edited, m.wrappedOpened, m.stickerUrl || m.imageUrl, m.giftData?.opened, JSON.stringify(m.reactions || {}), JSON.stringify(m.seenBy || {}), JSON.stringify(m.starredBy || {})])
+        msgs: msgs.map((m) => [m.id, m.text, m.type, m.callStatus, m.durationSec, m.deleted, m.edited, isWrappedOpenedFor(m, uid), m.stickerUrl || m.imageUrl, isGiftOpenedFor(m, uid), JSON.stringify(m.reactions || {}), JSON.stringify(m.seenBy || {}), JSON.stringify(m.starredBy || {})])
       });
       if (!forceRender && renderHash === state.lastRenderHash) {
         if (scrollToBottom) scrollFeedToBottom(true);
@@ -2800,19 +3204,26 @@
 
       $("empty-feed-placeholder")?.remove();
 
-      const desiredItems = [];
-      if (hiddenCount > 0) {
-        desiredItems.push({ key: "load_older_btn", type: "older", count: hiddenCount });
+      let lastSelfMsgId = null;
+      for (let i = msgs.length - 1; i >= 0; i--) {
+        if (msgs[i].senderId === uid) { lastSelfMsgId = msgs[i].id; break; }
       }
+
+      const desiredItems = [];
+      if (hiddenCount > 0) desiredItems.push({ key: "load_older_btn", type: "older", count: hiddenCount });
+
       let lastDateKey = "";
-      msgs.forEach((m) => {
+      msgs.forEach((m, idx) => {
         const dKey = new Date(m.timestamp).toDateString();
         if (dKey !== lastDateKey) {
           lastDateKey = dKey;
           desiredItems.push({ key: `d_${dKey}`, type: "date", label: formatDateLabel(m.timestamp) });
         }
-        const sig = JSON.stringify([m.text, m.deleted, m.edited, m.wrappedOpened, m.stickerUrl || m.imageUrl, m.giftData?.opened, m.reactions || null, m.seenBy || null, m.starredBy || null, m.replyTo || null, searchQ]);
-        desiredItems.push({ key: `m_${m.id}`, type: "msg", m, sig });
+        const nextM = msgs[idx + 1];
+        const showTime = !nextM || getMinuteKey(nextM.timestamp) !== getMinuteKey(m.timestamp);
+        const showReceiptHere = (m.senderId === uid) && (showTime || m.id === lastSelfMsgId);
+        const sig = JSON.stringify([m.text, m.type, m.callStatus, m.durationSec, m.deleted, m.edited, isWrappedOpenedFor(m, uid), m.stickerUrl || m.imageUrl, isGiftOpenedFor(m, uid), m.reactions || null, m.seenBy || null, m.starredBy || null, m.replyTo || null, searchQ, showTime, showReceiptHere]);
+        desiredItems.push({ key: `m_${m.id}`, type: "msg", m, sig, showTime, showReceiptHere });
       });
 
       const desiredKeys = new Set(desiredItems.map((it) => it.key));
@@ -2858,11 +3269,11 @@
             el.dataset.rkey = item.key;
             el.dataset.mid = m.id;
             el.dataset.sig = item.sig;
-            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ);
+            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ, item.showTime, item.showReceiptHere);
           } else if (el.dataset.sig !== item.sig) {
             el.className = `msg-row ${isSelf ? "self" : "other"}`;
             el.dataset.sig = item.sig;
-            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ);
+            el.innerHTML = buildMsgInnerHtml(m, uid, other, searchQ, item.showTime, item.showReceiptHere);
           }
           state.renderedMsgIds.add(m.id);
         }
@@ -2901,7 +3312,7 @@
       if (row && !row.contains(e.relatedTarget)) row.classList.remove("actions-dismissed");
     });
 
-    /* ================= SWIPE TO REPLY (MENTION - ZERO COLOR TEARING) ================= */
+    /* ================= SWIPE TO REPLY ================= */
     (function setupSwipeToReply() {
       const feed = $("messages-feed");
       let sw = null;
@@ -2910,7 +3321,7 @@
         const row = target.closest(".msg-row[data-mid]");
         if (!row || target.closest("button, a, .spoiler-text, .reply-quote, .reactions-pill, .wrapped-msg-card")) return;
         const mid = row.dataset.mid, m = state.activeMessages[mid];
-        if (!m || m.deleted) return;
+        if (!m || m.deleted || m.type === "call") return;
         const wrapper = row.querySelector(".msg-wrapper"), badge = row.querySelector(".swipe-reply-badge");
         if (!wrapper) return;
         sw = { row, mid, wrapper, badge, startX: x, startY: y, locked: null, dx: 0, triggered: false };
@@ -2953,31 +3364,20 @@
         sw = null;
         row.classList.remove("swiping");
         wrapper.style.transform = "";
-        if (badge) {
-          badge.style.opacity = "0";
-          badge.style.transform = "scale(0.5)";
-          badge.classList.remove("ready");
-        }
-        if (locked === "x" && triggered) {
-          window.setReply(mid);
-        }
+        if (badge) { badge.style.opacity = "0"; badge.style.transform = "scale(0.5)"; badge.classList.remove("ready"); }
+        if (locked === "x" && triggered) window.setReply(mid);
       }
 
-      feed.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }, { passive: true });
-      feed.addEventListener("touchmove", (e) => {
-        if (sw && e.touches.length === 1) moveSwipe(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
-      }, { passive: false });
+      feed.addEventListener("touchstart", (e) => { if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+      feed.addEventListener("touchmove", (e) => { if (sw && e.touches.length === 1) moveSwipe(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); }); }, { passive: false });
       feed.addEventListener("touchend", endSwipe, { passive: true });
       feed.addEventListener("touchcancel", endSwipe, { passive: true });
-
       feed.addEventListener("mousedown", (e) => { if (e.button === 0) startSwipe(e.clientX, e.clientY, e.target); });
       window.addEventListener("mousemove", (e) => { if (sw && (e.buttons & 1)) moveSwipe(e.clientX, e.clientY); });
       window.addEventListener("mouseup", endSwipe);
     })();
 
-    /* ================= IN-CHAT SEARCH & GIFT OPEN ================= */
+    /* ================= IN-CHAT SEARCH & INDEPENDENT GIFT OPEN ================= */
     function updateSearchMatches() {
       state.searchMatches = [...$("messages-feed").querySelectorAll("mark.search-match")];
       if (!state.searchMatches.length) { $("search-match-count").textContent = "০/০"; return; }
@@ -2993,28 +3393,96 @@
     $("close-inchat-search-btn").onclick = () => { playChatSfx("tap"); $("inchat-search-bar").classList.add("hidden"); $("inchat-search-input").value = ""; state.searchMatches = []; renderMessages(true, true); };
 
     window.openGiftCard = async (mid) => {
-      if (!state.activeChatId) return;
-      await DB.update(`chats/${state.activeChatId}/messages/${mid}/giftData`, { opened: true });
+      if (!state.activeChatId || !state.currentUser) return;
+      const uid = state.currentUser.uid;
+      await DB.set(`chats/${state.activeChatId}/messages/${mid}/giftData/openedBy/${uid}`, true);
       playChatSfx("gift");
       triggerConfetti();
     };
 
-    /* ================= QUICK PHRASES / EMOJI BAR TOGGLE & AUTO SCROLL ================= */
-    let quickBarScrollPos = 0;
-    let quickBarPauseUntil = 0;
-    let quickBarLastFrame = 0;
-    let quickBarRaf = null;
+    /* ================= INTEGRATED QUICK BAR ================= */
+    let quickBarScrollPos = 0, giftBarScrollPos = 0;
+    let quickBarPauseUntil = 0, giftBarPauseUntil = 0;
+    let quickBarLastFrame = 0, quickBarRaf = null;
+
+    function renderCompactGiftStrip() {
+      const strip = $("gift-scroll-strip");
+      if (!strip) return;
+      const itemsHtml = GIFT_CATALOG.map((g) => `
+        <button type="button" class="gift-chip-card ${state.selectedGiftId === g.id ? "selected" : ""}" style="background:${g.grad};" data-gid="${g.id}" aria-label="গিফট">
+          ${g.icon}
+        </button>`).join("");
+      strip.innerHTML = itemsHtml + itemsHtml;
+      giftBarScrollPos = 0;
+      strip.scrollLeft = 0;
+
+      let downX = 0, downY = 0;
+      strip.querySelectorAll(".gift-chip-card").forEach((card) => {
+        card.addEventListener("mousedown", (e) => e.preventDefault());
+        card.addEventListener("pointerdown", (e) => { downX = e.clientX; downY = e.clientY; });
+        card.addEventListener("click", (e) => {
+          if (Math.hypot((e.clientX || downX) - downX, (e.clientY || downY) - downY) > 10) return;
+          state.selectedGiftId = card.dataset.gid;
+          strip.querySelectorAll(".gift-chip-card").forEach((c) => c.classList.toggle("selected", c.dataset.gid === state.selectedGiftId));
+          playChatSfx("tap");
+        });
+      });
+    }
+
+    async function sendSelectedGiftFromDrawer() {
+      if (!state.activeChatId) return;
+      const g = GIFT_CATALOG.find((x) => x.id === state.selectedGiftId) || GIFT_CATALOG[0];
+      const note = ($("pop-gift-note")?.value || "").trim();
+      clearActivityIndicator();
+      const previewTxt = note ? `🎁 ${note}` : "🎁 গিফট";
+      if (await deliverMessageToChat(state.activeChatId, previewTxt, {
+        type: "gift",
+        giftData: { id: g.id, icon: g.icon, grad: g.grad, note },
+        replyTo: state.replyTo
+      })) {
+        cancelReplyAndEdit();
+        if ($("pop-gift-note")) $("pop-gift-note").value = "";
+        state.composerBarMode = "phrases";
+        renderQuickComposerBar();
+        playChatSfx("gift");
+        triggerConfetti();
+      }
+    }
+
+    $("pop-send-gift-btn").onclick = sendSelectedGiftFromDrawer;
+    $("pop-gift-note").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendSelectedGiftFromDrawer(); }
+    });
 
     function renderQuickComposerBar() {
-      const bar = $("quick-phrases-bar");
-      const btn = $("toggle-emoji-btn");
-      if (!bar || !btn) return;
-      const isEmoji = state.composerBarMode === "emojis";
+      const bar = $("quick-phrases-bar"), giftDrawer = $("gift-drawer"), btn = $("toggle-emoji-btn");
+      if (!bar || !giftDrawer || !btn) return;
+      const mode = state.composerBarMode;
 
-      btn.innerHTML = isEmoji ? ICONS.textMsgBtn : ICONS.smileBtn;
-      btn.title = isEmoji ? "কুইক মেসেজ দেখুন" : "ইমোজি দেখুন";
-      btn.classList.toggle("active-tool", isEmoji);
+      if (mode === "phrases") {
+        btn.innerHTML = ICONS.smileBtn;
+        btn.title = "ইমোজি দেখুন";
+        btn.classList.remove("active-tool");
+        bar.classList.remove("hidden");
+        giftDrawer.classList.add("hidden");
+      } else if (mode === "emojis") {
+        btn.innerHTML = ICONS.giftBtn;
+        btn.title = "গিফট পাঠান";
+        btn.classList.add("active-tool");
+        bar.classList.remove("hidden");
+        giftDrawer.classList.add("hidden");
+      } else {
+        btn.innerHTML = ICONS.textMsgBtn;
+        btn.title = "কুইক মেসেজ দেখুন";
+        btn.classList.add("active-tool");
+        bar.classList.add("hidden");
+        giftDrawer.classList.remove("hidden");
+        renderCompactGiftStrip();
+        startQuickBarAutoScroll();
+        return;
+      }
 
+      const isEmoji = mode === "emojis";
       const itemsHtml = isEmoji
         ? QUICK_EMOJIS.map((em) => `<button type="button" class="chip-btn emoji-bar-chip" data-kind="emoji" data-val="${em}">${em}</button>`).join("")
         : QUICK_PHRASES.map((p) => `<button type="button" class="chip-btn" data-kind="phrase" data-val="${escapeHtml(p.phrase)}">${escapeHtml(p.label)}</button>`).join("");
@@ -3045,36 +3513,49 @@
       startQuickBarAutoScroll();
     }
 
+    function bindAutoScrollStrip(el, getPause, setPause, getPos, setPos) {
+      if (!el || el.dataset.scrollBound) return;
+      el.dataset.scrollBound = "1";
+      const pauseManual = () => setPause(performance.now() + 2200);
+      el.addEventListener("pointerdown", pauseManual, { passive: true });
+      el.addEventListener("touchstart", pauseManual, { passive: true });
+      el.addEventListener("wheel", pauseManual, { passive: true });
+      el.addEventListener("pointerup", pauseManual, { passive: true });
+      el.addEventListener("touchend", pauseManual, { passive: true });
+      el.addEventListener("scroll", () => {
+        if (performance.now() < getPause()) setPos(el.scrollLeft);
+      }, { passive: true });
+    }
+
     function startQuickBarAutoScroll() {
       cancelAnimationFrame(quickBarRaf);
       quickBarLastFrame = performance.now();
-      const bar = $("quick-phrases-bar");
-      if (!bar) return;
-
-      if (!bar.dataset.scrollBound) {
-        bar.dataset.scrollBound = "1";
-        const pauseManual = () => { quickBarPauseUntil = performance.now() + 2200; };
-        bar.addEventListener("pointerdown", pauseManual, { passive: true });
-        bar.addEventListener("touchstart", pauseManual, { passive: true });
-        bar.addEventListener("wheel", pauseManual, { passive: true });
-        bar.addEventListener("pointerup", pauseManual, { passive: true });
-        bar.addEventListener("touchend", pauseManual, { passive: true });
-        bar.addEventListener("scroll", () => {
-          if (performance.now() < quickBarPauseUntil) quickBarScrollPos = bar.scrollLeft;
-        }, { passive: true });
-      }
+      const bar = $("quick-phrases-bar"), giftStrip = $("gift-scroll-strip");
+      bindAutoScrollStrip(bar, () => quickBarPauseUntil, (v) => { quickBarPauseUntil = v; }, () => quickBarScrollPos, (v) => { quickBarScrollPos = v; });
+      bindAutoScrollStrip(giftStrip, () => giftBarPauseUntil, (v) => { giftBarPauseUntil = v; }, () => giftBarScrollPos, (v) => { giftBarScrollPos = v; });
 
       function step(now) {
         const dt = Math.min(0.05, Math.max(0, (now - quickBarLastFrame) / 1000));
         quickBarLastFrame = now;
-        if (!isSnakeMode && state.activeChatId && state.activeNav === "chats" && bar.scrollWidth > bar.clientWidth + 10) {
-          if (now >= quickBarPauseUntil) {
-            const halfW = bar.scrollWidth / 2;
-            quickBarScrollPos += 26 * dt;
-            if (quickBarScrollPos >= halfW) quickBarScrollPos -= halfW;
-            bar.scrollLeft = quickBarScrollPos;
-          } else {
-            quickBarScrollPos = bar.scrollLeft;
+        if (!isSnakeMode && state.activeChatId && state.activeNav === "chats") {
+          if (state.composerBarMode === "gifts" && giftStrip && giftStrip.scrollWidth > giftStrip.clientWidth + 10) {
+            if (now >= giftBarPauseUntil) {
+              const halfW = giftStrip.scrollWidth / 2;
+              giftBarScrollPos += 26 * dt;
+              if (giftBarScrollPos >= halfW) giftBarScrollPos -= halfW;
+              giftStrip.scrollLeft = giftBarScrollPos;
+            } else {
+              giftBarScrollPos = giftStrip.scrollLeft;
+            }
+          } else if (state.composerBarMode !== "gifts" && bar && bar.scrollWidth > bar.clientWidth + 10) {
+            if (now >= quickBarPauseUntil) {
+              const halfW = bar.scrollWidth / 2;
+              quickBarScrollPos += 26 * dt;
+              if (quickBarScrollPos >= halfW) quickBarScrollPos -= halfW;
+              bar.scrollLeft = quickBarScrollPos;
+            } else {
+              quickBarScrollPos = bar.scrollLeft;
+            }
           }
         }
         quickBarRaf = requestAnimationFrame(step);
@@ -3085,11 +3566,14 @@
     $("toggle-emoji-btn").addEventListener("mousedown", (e) => e.preventDefault());
     $("toggle-emoji-btn").onclick = (e) => {
       e.stopPropagation();
-      $("gift-popover").classList.add("hidden");
       playChatSfx("tap");
-      state.composerBarMode = state.composerBarMode === "phrases" ? "emojis" : "phrases";
+      if (state.composerBarMode === "phrases") state.composerBarMode = "emojis";
+      else if (state.composerBarMode === "emojis") state.composerBarMode = "gifts";
+      else state.composerBarMode = "phrases";
+
       renderQuickComposerBar();
       if (state.composerBarMode === "emojis") emitActivity("emoji");
+      else if (state.composerBarMode === "gifts") emitActivity("gift");
       else clearActivityIndicator();
     };
 
@@ -3174,8 +3658,8 @@
         state.lastTypingSentAt = now;
         await DB.set(`chats/${cid}/typing/${uid}`, { isTyping: true, activity, timestamp: now });
         state.activityKeepAliveTimer = setInterval(() => {
-          if (state.activeChatId === cid && !isSnakeMode && (state.composerBarMode === "emojis" || !$("gift-popover").classList.contains("hidden"))) {
-            DB.set(`chats/${cid}/typing/${uid}`, { isTyping: true, activity, timestamp: Date.now() }).catch(() => {});
+          if (state.activeChatId === cid && !isSnakeMode && (state.composerBarMode === "emojis" || state.composerBarMode === "gifts")) {
+            DB.set(`chats/${cid}/typing/${uid}`, { isTyping: true, activity: state.composerBarMode === "gifts" ? "gift" : "emoji", timestamp: Date.now() }).catch(() => {});
           } else {
             clearInterval(state.activityKeepAliveTimer);
           }
@@ -3185,9 +3669,7 @@
           state.lastTypingSentAt = now;
           await DB.set(`chats/${cid}/typing/${uid}`, { isTyping: true, activity: "typing", timestamp: now });
         }
-        state.typingTimer = setTimeout(() => {
-          clearActivityIndicator();
-        }, 3000);
+        state.typingTimer = setTimeout(() => { clearActivityIndicator(); }, 3000);
       }
     }
 
@@ -3236,16 +3718,13 @@
     async function syncChatMetaLastMessage(cid) {
       const chat = (await DB.get(`chats/${cid}`)) || state.chats[cid]; if (!chat) return;
       const now = Date.now(), latest = Object.values(chat.messages || {}).filter((m) => !m.expiresAt || m.expiresAt > now).sort((a, b) => b.timestamp - a.timestamp)[0];
-      let preview = "";
-      if (latest) preview = latest.deleted ? "মেসেজটি মুছে ফেলা হয়েছে" : (latest.type === "wrapped" && !latest.wrappedOpened ? "🎁 সারপ্রাইজ মেসেজ" : (latest.type === "gift" ? `🎁 গিফট: ${latest.giftData?.title || ""}` : ((latest.type === "sticker" || latest.type === "image") ? "✨ স্টিকার" : latest.text)));
+      const preview = latest ? getMessagePreviewLabel(latest, state.currentUser?.uid) : "";
       await DB.update(`chats/${cid}/meta`, { lastMessage: preview, lastMessageTime: latest?.timestamp || chat.meta?.lastMessageTime || now });
     }
 
     async function sendCurrentMessage(keepFocus = false) {
       const text = getComposerText().trim(), cid = state.activeChatId;
-      if (keepFocus || document.activeElement === msgInput) {
-        msgInput.focus({ preventScroll: true });
-      }
+      if (keepFocus || document.activeElement === msgInput) msgInput.focus({ preventScroll: true });
       if (!text || !cid) return;
       const meta = state.chats[cid]?.meta, other = getOtherParticipant(cid);
       if (meta?.blockedBy?.[state.currentUser.uid] || (other && meta?.blockedBy?.[other.uid])) { playChatSfx("error"); return showToast("এই চ্যাটটি ব্লক করা আছে"); }
@@ -3277,7 +3756,6 @@
 
       await deliverMessageToChat(cid, text, {
         type: asWrapped ? "wrapped" : "text",
-        wrappedOpened: asWrapped ? false : null,
         replyTo: replySnapshot
       });
     }
@@ -3292,12 +3770,13 @@
       const mid = DB.genKey(), expSec = meta.disappearingSec || 0;
       const msgObj = {
         id: mid, senderId: uid, senderName: state.currentUser.name, text, type: opts.type || "text",
-        wrappedOpened: opts.type === "wrapped" ? Boolean(opts.wrappedOpened) : null,
         giftData: opts.giftData || null, stickerUrl: opts.stickerUrl || null, replyTo: opts.replyTo || null,
         seenBy: { [uid]: true }, timestamp: Date.now(),
         expiresAt: expSec > 0 ? Date.now() + expSec * 1000 : null
       };
-      const preview = opts.type === "wrapped" ? "🎁 সারপ্রাইজ মেসেজ" : (opts.type === "gift" ? `🎁 গিফট: ${opts.giftData.title}` : (opts.type === "sticker" ? "✨ স্টিকার" : text));
+      const preview = opts.type === "wrapped" ? "🎁 সারপ্রাইজ মেসেজ"
+        : (opts.type === "gift" ? (opts.giftData?.note ? `🎁 ${opts.giftData.note}` : "🎁 গিফট")
+        : (opts.type === "sticker" ? "✨ স্টিকার" : text));
       await DB.set(`chats/${cid}/messages/${mid}`, msgObj);
       await DB.update(`chats/${cid}/meta`, { lastMessage: preview, lastMessageTime: Date.now(), lastSenderId: uid });
       DB.update(`users/${uid}`, { online: true, playingGame: false, lastSeen: Date.now() }).catch(() => {});
@@ -3324,7 +3803,7 @@
     window.setReply = (mid) => {
       const m = state.activeMessages[mid]; if (!m) return;
       state.editingMsgId = null;
-      const preview = (m.type === "wrapped" && !m.wrappedOpened) ? "🎁 সারপ্রাইজ মেসেজ" : (m.text || m.giftData?.title || (m.stickerUrl || m.imageUrl ? "✨ স্টিকার" : "মেসেজ"));
+      const preview = getMessagePreviewLabel(m, state.currentUser.uid);
       state.replyTo = { id: mid, senderName: m.senderName, text: preview };
       $("reply-preview-bar").classList.remove("hidden"); $("reply-preview-user").textContent = `রিপ্লাই: ${m.senderName}`; $("reply-preview-text").textContent = preview;
       placeCaretAtEnd(msgInput);
@@ -3361,49 +3840,137 @@
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#react-picker")) $("react-picker").classList.add("hidden");
       if (!e.target.closest(".msg-row")) document.querySelectorAll(".msg-row.actions-open").forEach((r) => r.classList.remove("actions-open"));
-      if (!$("gift-popover").classList.contains("hidden") && !$("gift-popover").contains(e.target) && !$("toggle-gift-btn").contains(e.target)) {
-        $("gift-popover").classList.add("hidden"); clearActivityIndicator();
-      }
       if (!$("chat-header-dropdown").classList.contains("hidden") && !$("chat-header-dropdown").contains(e.target) && !$("chat-header-menu-btn").contains(e.target)) $("chat-header-dropdown").classList.add("hidden");
     });
 
-    /* ================= GIFTS POPOVER ================= */
-    $("toggle-gift-btn").onclick = (e) => {
-      e.stopPropagation();
-      playChatSfx("tap");
-      const willOpen = $("gift-popover").classList.contains("hidden");
-      $("gift-popover").classList.toggle("hidden", !willOpen);
-      if (willOpen) { emitActivity("gift"); renderGiftPopover(); }
-      else clearActivityIndicator();
-    };
-    $("close-gift-btn").onclick = () => { playChatSfx("tap"); $("gift-popover").classList.add("hidden"); clearActivityIndicator(); };
+    /* ================= RELATIONSHIP (PENDING + CONFIRMATION) & UNLIMITED LEVEL MODAL ================= */
+    window.openRelationshipLevelModal = (cid) => {
+      if (!cid || !state.currentUser) return;
+      const chat = state.chats[cid];
+      if (!chat?.meta) return;
+      const uid = state.currentUser.uid, meta = chat.meta, other = getOtherParticipant(cid);
+      if (!other) return;
 
-    function renderGiftPopover() {
-      const body = $("gift-grid-body");
-      body.innerHTML = `
-        <div class="gift-grid">${GIFT_CATALOG.map((g) => `<div class="gift-opt-card ${state.selectedGiftId === g.id ? "selected" : ""}" data-gid="${g.id}"><div style="font-size:28px; margin-bottom:2px;">${g.icon}</div><div style="font-weight:700; font-size:12.5px;">${g.title}</div><div style="font-size:10.5px; color:var(--text-secondary);">${g.sub}</div></div>`).join("")}</div>
-        <div class="form-group" style="margin-bottom:8px;"><input type="text" id="pop-gift-note" maxlength="60" placeholder="গিফটের সাথে শুভেচ্ছা বার্তা (ঐচ্ছিক)..." style="padding:8px 11px; font-size:12.5px;" /></div>
-        <button class="btn btn-primary" style="width:100%; padding:9px;" id="pop-send-gift-btn">🎁 গিফট পাঠান</button>`;
-      body.querySelectorAll(".gift-opt-card[data-gid]").forEach((card) => {
-        card.onclick = () => { playChatSfx("tap"); state.selectedGiftId = card.dataset.gid; body.querySelectorAll(".gift-opt-card[data-gid]").forEach((c) => c.classList.remove("selected")); card.classList.add("selected"); };
-      });
-      $("pop-send-gift-btn").onclick = async () => {
-        if (!state.activeChatId) return;
-        const g = GIFT_CATALOG.find((x) => x.id === state.selectedGiftId) || GIFT_CATALOG[0], note = $("pop-gift-note").value.trim();
-        clearActivityIndicator();
-        if (await deliverMessageToChat(state.activeChatId, `🎁 গিফট: ${g.title}`, { type: "gift", giftData: { ...g, note, opened: false }, replyTo: state.replyTo })) {
-          cancelReplyAndEdit(); $("gift-popover").classList.add("hidden"); playChatSfx("gift"); triggerConfetti();
+      const displayName = meta.nicknames?.[other.uid] || other.name;
+      const confirmedRel = meta.relationship?.value || "";
+      const req = meta.relationshipRequest || null;
+      const prog = computeConversationProgress(chat, uid);
+
+      let pendingHtml = "";
+      if (req && req.value) {
+        if (req.fromUid === uid) {
+          pendingHtml = `
+            <div class="rel-pending-box">
+              <div style="font-weight:700; color:#fde68a; margin-bottom:4px;">⏳ পেন্ডিং সম্পর্ক: ${escapeHtml(req.value)}</div>
+              <div style="color:var(--text-secondary); font-size:12px; margin-bottom:8px;">${escapeHtml(displayName)}-এর কনফার্মেশনের জন্য অপেক্ষা করছে। সে কনফার্ম করলে দুজনের কাছেই দেখাবে।</div>
+              <button type="button" class="btn btn-ghost" style="padding:6px 12px; font-size:12px;" id="cancel-rel-req-btn">অনুরোধ বাতিল করুন</button>
+            </div>`;
+        } else {
+          pendingHtml = `
+            <div class="rel-incoming-box">
+              <div style="font-weight:700; color:#f3e8ff; margin-bottom:4px;">💌 সম্পর্কের অনুরোধ: ${escapeHtml(req.value)}</div>
+              <div style="color:var(--text-secondary); font-size:12px; margin-bottom:10px;"><strong>${escapeHtml(displayName)}</strong> এই সম্পর্কটি স্থাপন করতে চান। কনফার্ম করলে দুজনের কাছেই এটি সেভ হবে।</div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-primary" style="flex:1; padding:7px 12px; font-size:12.5px;" id="confirm-rel-req-btn">✓ কনফার্ম করুন</button>
+                <button type="button" class="btn btn-ghost" style="padding:7px 12px; font-size:12.5px;" id="decline-rel-req-btn">বাতিল</button>
+              </div>
+            </div>`;
         }
-      };
-    }
+      }
 
-    /* ================= CHAT THEME & PRIVATE WALLPAPER ================= */
+      openModal(`
+        <div class="modal-head"><h3>${ICONS.heart} সম্পর্ক ও কথার লেভেল</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
+
+        <div class="level-hero-card">
+          <div class="level-badge-pill">✨ লেভেল ${toBnNumber(prog.level)} • ∞ আনলিমিটেড</div>
+          <div style="font-size:17px; font-weight:700; color:var(--text-primary); margin-bottom:2px;">${escapeHtml(prog.tierTitle)}</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(displayName)}-এর সাথে আপনার কথোপকথন</div>
+          ${confirmedRel ? `<div style="margin-top:8px;"><span class="sidebar-sub-pill" style="font-size:12px; padding:4px 12px;">💞 নিশ্চিত সম্পর্ক: ${escapeHtml(confirmedRel)}</span></div>` : ""}
+          <div class="level-progress-track">
+            <div class="level-progress-fill" style="width:${prog.pct}%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-secondary);">
+            <span>অগ্রগতি: ${toBnNumber(prog.inLevelProgress)} / ${toBnNumber(prog.inLevelGoal)}</span>
+            <span>লেভেল ${toBnNumber(prog.level + 1)}-এ যেতে আর ${toBnNumber(prog.neededForNext)}টি কথা</span>
+          </div>
+        </div>
+
+        <div class="stats-mini-grid" style="margin-bottom:14px;">
+          <div class="stat-mini-card"><span class="stat-mini-val">${toBnNumber(prog.totalMsgs)}</span><span class="stat-mini-lbl">মোট কথোপকথন</span></div>
+          <div class="stat-mini-card"><span class="stat-mini-val">${toBnNumber(prog.myMsgs)}</span><span class="stat-mini-lbl">আপনার পাঠানো</span></div>
+          <div class="stat-mini-card"><span class="stat-mini-val">${toBnNumber(prog.theirMsgs)}</span><span class="stat-mini-lbl">${escapeHtml(displayName.split(" ")[0])}-এর পাঠানো</span></div>
+          <div class="stat-mini-card"><span class="stat-mini-val">${toBnNumber(prog.specialCount)}</span><span class="stat-mini-lbl">গিফট ও সারপ্রাইজ</span></div>
+        </div>
+
+        ${pendingHtml}
+
+        <div class="mini-card" style="margin-bottom:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label class="form-label" style="margin-bottom:0;">সে আসলে আপনার কী হয়? (কনফার্মেশন প্রয়োজন)</label>
+            ${confirmedRel ? `<span style="font-size:11.5px; color:var(--accent-text); font-weight:700;">${escapeHtml(confirmedRel)}</span>` : ""}
+          </div>
+          <div class="rel-chip-grid" id="rel-presets-grid">
+            ${RELATIONSHIP_PRESETS.map((r) => `<button type="button" class="rel-preset-chip ${confirmedRel === r ? "active" : ""}" data-rel="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join("")}
+          </div>
+          <input type="text" id="rel-custom-input" maxlength="32" value="${escapeHtml((req?.fromUid === uid ? req.value : confirmedRel) || "")}" placeholder="অথবা নিজের মতো সম্পর্ক লিখুন..." style="margin-bottom:10px;" />
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary" style="flex:1;" id="save-rel-btn">সম্পর্ক সেভ করুন (রিকোয়েস্ট পাঠান)</button>
+            ${confirmedRel ? `<button type="button" class="btn btn-ghost" id="clear-rel-btn">সরান</button>` : ""}
+          </div>
+        </div>
+      `);
+
+      const inp = $("rel-custom-input");
+      $("rel-presets-grid").addEventListener("click", (e) => {
+        const chip = e.target.closest(".rel-preset-chip");
+        if (!chip) return;
+        playChatSfx("tap");
+        inp.value = chip.dataset.rel;
+        $("rel-presets-grid").querySelectorAll(".rel-preset-chip").forEach((c) => c.classList.toggle("active", c === chip));
+      });
+
+      if ($("cancel-rel-req-btn")) {
+        $("cancel-rel-req-btn").onclick = async () => { await cancelRelationshipRequest(cid); closeModal(); };
+      }
+      if ($("confirm-rel-req-btn")) {
+        $("confirm-rel-req-btn").onclick = async () => { await acceptRelationshipRequest(cid); closeModal(); };
+      }
+      if ($("decline-rel-req-btn")) {
+        $("decline-rel-req-btn").onclick = async () => { await declineRelationshipRequest(cid); closeModal(); };
+      }
+
+      const sendRelRequest = async () => {
+        const val = inp.value.trim();
+        if (!val) { playChatSfx("error"); return showToast("দয়া করে একটি সম্পর্ক বেছে নিন বা লিখুন"); }
+        if (val === confirmedRel) { return showToast("এই সম্পর্কটি ইতিমধ্যেই সেভ করা আছে"); }
+        await DB.set(`chats/${cid}/meta/relationshipRequest`, { value: val, fromUid: uid, timestamp: Date.now() });
+        playChatSfx("friend");
+        showToast(`"${val}" পেন্ডিং আছে — ${displayName} কনফার্ম করলে দুজনের কাছেই দেখাবে`);
+        closeModal();
+      };
+      $("save-rel-btn").onclick = sendRelRequest;
+      inp.onkeydown = (e) => { if (e.key === "Enter") sendRelRequest(); };
+
+      if ($("clear-rel-btn")) {
+        $("clear-rel-btn").onclick = async () => {
+          await DB.update(`chats/${cid}/meta`, { relationship: null, relationshipRequest: null });
+          playChatSfx("tap");
+          showToast("সম্পর্ক মুছে ফেলা হয়েছে");
+          closeModal();
+        };
+      }
+    };
+
+    /* ================= SHARED CHAT THEME & WALLPAPER ================= */
     function applyChatTheme(themeObj) {
       const container = $("active-chat-container"), overlay = $("chat-bg-overlay"), feed = $("messages-feed"), uid = state.currentUser?.uid;
       const preset = CHAT_THEMES.find((t) => t.id === (themeObj?.preset || "velvet")) || CHAT_THEMES[0];
-      const selfBg = themeObj?.customSelf || preset.selfBg, personalWp = (uid && themeObj?.wallpaperBy?.[uid]) || null;
-      const wpUrl = sanitizeImageUrl(personalWp?.url || themeObj?.wallpaper), dim = personalWp?.overlayOpacity ?? themeObj?.overlayOpacity ?? 0.55;
-      const blur = personalWp?.wallpaperBlur ?? themeObj?.wallpaperBlur ?? false, mode = document.documentElement.getAttribute("data-theme") || "dark";
+      const selfBg = themeObj?.customSelf || preset.selfBg;
+      const personalWp = (uid && themeObj?.wallpaperBy?.[uid]) || null;
+      const wpUrl = sanitizeImageUrl(themeObj?.wallpaper || personalWp?.url);
+      const dim = themeObj?.overlayOpacity ?? personalWp?.overlayOpacity ?? 0.55;
+      const blur = themeObj?.wallpaperBlur ?? personalWp?.wallpaperBlur ?? false;
+      const mode = document.documentElement.getAttribute("data-theme") || "dark";
       const themeKey = JSON.stringify([state.activeChatId, selfBg, themeObj?.customBg || preset.bg, wpUrl, dim, blur, mode]);
       if (themeKey === state.lastAppliedThemeKey) return;
       state.lastAppliedThemeKey = themeKey;
@@ -3422,18 +3989,21 @@
     function openChatThemeModal() {
       if (!state.activeChatId) return;
       const uid = state.currentUser.uid, curTheme = state.chats[state.activeChatId]?.meta?.theme || { preset: "velvet" };
-      const myWp = curTheme.wallpaperBy?.[uid] || (curTheme.wallpaper ? { url: curTheme.wallpaper, overlayOpacity: curTheme.overlayOpacity ?? 0.55, wallpaperBlur: curTheme.wallpaperBlur } : null);
+      const sharedWpUrl = sanitizeImageUrl(curTheme.wallpaper || curTheme.wallpaperBy?.[uid]?.url);
+      const curDim = curTheme.overlayOpacity ?? curTheme.wallpaperBy?.[uid]?.overlayOpacity ?? 0.55;
+      const curBlur = curTheme.wallpaperBlur ?? curTheme.wallpaperBy?.[uid]?.wallpaperBlur ?? false;
+
       openModal(`
-        <div class="modal-head"><h3>${ICONS.image} চ্যাট থিম ও ব্যক্তিগত ওয়ালপেপার</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
+        <div class="modal-head"><h3>${ICONS.image} চ্যাট থিম ও শেয়ার্ড ওয়ালপেপার</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
         <label class="form-label">প্রিমিয়াম অ্যাটমোসফেরিক থিম:</label>
         <div class="theme-swatches">${CHAT_THEMES.map((t) => `<div class="swatch-card ${curTheme.preset === t.id && !curTheme.customSelf ? "active" : ""}" onclick="selectChatPreset('${t.id}')"><div class="swatch-dot" style="background:${t.selfBg};"></div><span class="swatch-name">${t.name}</span></div>`).join("")}</div>
         <div class="mini-card" style="margin-top:10px;">
-          <label class="form-label">আমার স্ক্রিনের জন্য ওয়ালপেপার</label>
+          <label class="form-label">চ্যাট ওয়ালপেপার (আপলোড করলে দুজনের কাছেই পরিবর্তন হবে)</label>
           <div style="display:flex; gap:8px; margin-top:6px;">
             <label class="btn btn-primary" style="flex:1; cursor:pointer;">${ICONS.image} ওয়ালপেপার ছবি বাছুন<input type="file" id="chat-wallpaper-file" accept="image/*" class="hidden" /></label>
-            ${myWp ? `<button class="btn btn-danger-ghost" id="remove-wallpaper-btn">সরান</button>` : ""}
+            ${sharedWpUrl ? `<button class="btn btn-danger-ghost" id="remove-wallpaper-btn">সরান</button>` : ""}
           </div>
-          ${myWp ? `<div style="margin-top:12px;"><div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-bottom:4px;"><span>ওয়ালপেপার ওভারলে</span><span id="dim-val-label">${toBnNumber(Math.round((myWp.overlayOpacity ?? 0.55) * 100))}%</span></div><input type="range" id="wallpaper-dim-slider" min="0.15" max="0.88" step="0.05" value="${myWp.overlayOpacity ?? 0.55}" style="padding:0;" /><div class="switch-row" style="margin-top:6px;"><span>সফট ব্লার ইফেক্ট</span><div class="switch-pill ${myWp.wallpaperBlur ? "on" : ""}" id="toggle-wp-blur"></div></div></div>` : ""}
+          ${sharedWpUrl ? `<div style="margin-top:12px;"><div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-bottom:4px;"><span>ওয়ালপেপার ওভারলে</span><span id="dim-val-label">${toBnNumber(Math.round(curDim * 100))}%</span></div><input type="range" id="wallpaper-dim-slider" min="0.15" max="0.88" step="0.05" value="${curDim}" style="padding:0;" /><div class="switch-row" style="margin-top:6px;"><span>সফট ব্লার ইফেক্ট</span><div class="switch-pill ${curBlur ? "on" : ""}" id="toggle-wp-blur"></div></div></div>` : ""}
         </div>
         <div class="mini-card">
           <label class="form-label">কাস্টম মেসেজ বাবল রঙ</label>
@@ -3443,13 +4013,44 @@
       $("chat-wallpaper-file").onchange = async (e) => {
         const f = e.target.files?.[0]; if (!f) return;
         try {
-          await DB.set(`chats/${state.activeChatId}/meta/theme/wallpaperBy/${uid}`, { url: await compressImageFile(f, 900, 900, 0.72), overlayOpacity: myWp?.overlayOpacity ?? 0.55, wallpaperBlur: myWp?.wallpaperBlur ?? false });
-          playChatSfx("tap"); closeModal();
+          const wpDataUrl = await compressImageFile(f, 800, 800, 0.7);
+          await DB.update(`chats/${state.activeChatId}/meta/theme`, {
+            wallpaper: wpDataUrl,
+            overlayOpacity: curDim,
+            wallpaperBlur: curBlur,
+            wallpaperBy: null,
+            wallpaperUpdatedBy: uid,
+            wallpaperUpdatedAt: Date.now()
+          });
+          playChatSfx("tap");
+          showToast("ওয়ালপেপার দুজনের জন্যই আপডেট হয়েছে");
+          closeModal();
         } catch { playChatSfx("error"); showToast("ছবি লোড করতে সমস্যা হয়েছে"); }
       };
-      if ($("remove-wallpaper-btn")) $("remove-wallpaper-btn").onclick = async () => { await DB.set(`chats/${state.activeChatId}/meta/theme/wallpaperBy/${uid}`, null); await DB.set(`chats/${state.activeChatId}/meta/theme/wallpaper`, null); playChatSfx("tap"); closeModal(); };
-      if ($("wallpaper-dim-slider")) $("wallpaper-dim-slider").oninput = async (e) => { const v = Number(e.target.value); $("dim-val-label").textContent = `${toBnNumber(Math.round(v * 100))}%`; await DB.update(`chats/${state.activeChatId}/meta/theme/wallpaperBy/${uid}`, { url: myWp.url, overlayOpacity: v, wallpaperBlur: myWp.wallpaperBlur ?? false }); };
-      if ($("toggle-wp-blur")) $("toggle-wp-blur").onclick = async () => { const b = !(myWp.wallpaperBlur ?? false); myWp.wallpaperBlur = b; await DB.update(`chats/${state.activeChatId}/meta/theme/wallpaperBy/${uid}`, { url: myWp.url, overlayOpacity: myWp.overlayOpacity ?? 0.55, wallpaperBlur: b }); $("toggle-wp-blur").classList.toggle("on", b); playChatSfx("tap"); };
+      if ($("remove-wallpaper-btn")) {
+        $("remove-wallpaper-btn").onclick = async () => {
+          await DB.update(`chats/${state.activeChatId}/meta/theme`, { wallpaper: null, wallpaperBy: null });
+          playChatSfx("tap");
+          showToast("ওয়ালপেপার সরানো হয়েছে");
+          closeModal();
+        };
+      }
+      if ($("wallpaper-dim-slider")) {
+        $("wallpaper-dim-slider").oninput = async (e) => {
+          const v = Number(e.target.value);
+          $("dim-val-label").textContent = `${toBnNumber(Math.round(v * 100))}%`;
+          await DB.update(`chats/${state.activeChatId}/meta/theme`, { overlayOpacity: v });
+        };
+      }
+      if ($("toggle-wp-blur")) {
+        let liveBlur = curBlur;
+        $("toggle-wp-blur").onclick = async () => {
+          liveBlur = !liveBlur;
+          await DB.update(`chats/${state.activeChatId}/meta/theme`, { wallpaperBlur: liveBlur });
+          $("toggle-wp-blur").classList.toggle("on", liveBlur);
+          playChatSfx("tap");
+        };
+      }
       $("apply-bubble-color-btn").onclick = async () => { await DB.update(`chats/${state.activeChatId}/meta/theme`, { preset: "custom", customSelf: $("custom-bubble-color").value }); playChatSfx("tap"); closeModal(); };
     }
 
@@ -3460,25 +4061,36 @@
       playChatSfx("tap"); closeModal();
     };
 
-    /* ================= CHAT INFO MODAL ================= */
+    /* ================= CHAT INFO MODAL (ARCHIVE & PIN LOCK REMOVED) ================= */
     function openChatInfoModal() {
       if (!state.activeChatId) return;
       const cid = state.activeChatId, uid = state.currentUser.uid, meta = state.chats[cid]?.meta || {}, other = getOtherParticipant(cid);
       if (!other) return;
-      const curNick = meta.nicknames?.[other.uid] || "", isBlocked = meta.blockedBy?.[uid], isArchived = Boolean(meta.archivedBy?.[uid]);
-      const isPinned = Boolean(meta.pinnedBy?.[uid]), hasLock = Boolean(localStorage.getItem(`pp_lock_${cid}`));
+      const curNick = meta.nicknames?.[other.uid] || "";
+      const confirmedRel = meta.relationship?.value || "";
+      const pendingRel = meta.relationshipRequest?.value || "";
+      const prog = computeConversationProgress(state.chats[cid], uid);
+      const quota = getCallQuotaInfo();
+      const isBlocked = meta.blockedBy?.[uid], isPinned = Boolean(meta.pinnedBy?.[uid]);
       const visibleMsgs = getVisibleMessagesForUser(state.chats[cid], uid), starred = visibleMsgs.filter((m) => m.starredBy?.[uid]);
 
       openModal(`
         <div class="modal-head"><h3>চ্যাট ইনফো ও কাস্টমাইজেশন</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
         <div class="profile-cover-preview" style="background:${escapeHtml(other.coverStyle || PROFILE_COVERS[0])};"><div class="profile-avatar-float">${avatarMarkup(other, "avatar-lg")}</div></div>
-        <div style="padding:0 4px 14px;"><h4 style="font-size:17px;">${escapeHtml(other.name)}</h4><p style="font-size:12.5px; color:var(--text-secondary);">@${escapeHtml(other.username)} ${other.bio ? `• ${escapeHtml(other.bio)}` : ""}</p></div>
+        <div style="padding:0 4px 14px;">
+          <h4 style="font-size:17px; display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <span>${escapeHtml(other.name)}</span>
+            ${confirmedRel ? `<span class="sidebar-sub-pill">${escapeHtml(confirmedRel)}</span>` : (pendingRel ? `<span class="sidebar-sub-pill">⏳ ${escapeHtml(pendingRel)}</span>` : "")}
+            <span class="sidebar-sub-pill">লেভেল ${toBnNumber(prog.level)}</span>
+          </h4>
+          <p style="font-size:12.5px; color:var(--text-secondary);">@${escapeHtml(other.username)} ${other.bio ? `• ${escapeHtml(other.bio)}` : ""}</p>
+        </div>
         <div class="form-group"><label class="form-label">সঙ্গীর নিকনেম সেট করুন</label><div style="display:flex; gap:8px;"><input type="text" id="nickname-input" value="${escapeHtml(curNick)}" placeholder="প্রিয় ডাকনাম লিখুন..." /><button class="btn btn-primary" id="save-nick-btn">সেভ</button></div></div>
         <div class="form-group"><label class="form-label">ডিসঅ্যাপিয়ারিং (অটো-ডিলিট) মেসেজ</label><select id="disappear-select"><option value="0" ${!meta.disappearingSec ? "selected" : ""}>বন্ধ (অটো-ডিলিট হবে না)</option><option value="30" ${meta.disappearingSec === 30 ? "selected" : ""}>৩০ সেকেন্ড পর গায়েব</option><option value="300" ${meta.disappearingSec === 300 ? "selected" : ""}>৫ মিনিট পর গায়েব</option><option value="86400" ${meta.disappearingSec === 86400 ? "selected" : ""}>২৪ ঘণ্টা পর গায়েব</option></select></div>
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          <button class="btn btn-ghost" id="info-call-btn">${ICONS.phone} অডিও কল করুন (আজ বাকি: ${toBnNumber(quota.remaining)}/${toBnNumber(DAILY_CALL_LIMIT)})</button>
+          <button class="btn btn-ghost" id="info-rel-level-btn">${ICONS.heart} সম্পর্ক ও কথার লেভেল (${toBnNumber(prog.totalMsgs)}টি কথা)</button>
           <button class="btn btn-ghost" id="info-pin-chat-btn">${ICONS.pin} ${isPinned ? "চ্যাট আনপিন করুন" : "চ্যাট পিন করুন"}</button>
-          <button class="btn btn-ghost" id="info-archive-chat-btn">${ICONS.archive} ${isArchived ? "আনআর্কাইভ করুন" : "আর্কাইভ করুন"}</button>
-          <button class="btn btn-ghost" id="toggle-lock-btn">${ICONS.lock} ${hasLock ? "চ্যাট লক (PIN) বন্ধ করুন" : "চ্যাট PIN লক চালু করুন"}</button>
           <button class="btn btn-ghost" id="view-starred-btn">${ICONS.star} স্টার করা মেসেজ দেখুন (${toBnNumber(starred.length)})</button>
           <button class="btn btn-ghost" id="export-chat-btn">${ICONS.download} চ্যাট এক্সপোর্ট করুন (.txt)</button>
           <button class="btn btn-danger-ghost" id="info-del-history-btn">${ICONS.trash} আমার দিক থেকে চ্যাট ক্লিয়ার করুন</button>
@@ -3488,30 +4100,10 @@
       const saveNick = async () => { await DB.set(`chats/${cid}/meta/nicknames/${other.uid}`, $("nickname-input").value.trim() || null); playChatSfx("tap"); closeModal(); };
       $("save-nick-btn").onclick = saveNick; $("nickname-input").onkeydown = (e) => { if (e.key === "Enter") saveNick(); };
       $("disappear-select").onchange = async (e) => { await DB.update(`chats/${cid}/meta`, { disappearingSec: Number(e.target.value) }); playChatSfx("tap"); };
+      $("info-call-btn").onclick = () => { playChatSfx("tap"); closeModal(); startAudioCall(cid); };
+      $("info-rel-level-btn").onclick = () => { playChatSfx("tap"); openRelationshipLevelModal(cid); };
       $("info-pin-chat-btn").onclick = async () => { await togglePinChat(cid, !isPinned); closeModal(); };
-      $("info-archive-chat-btn").onclick = async () => { await toggleArchiveChat(cid, !isArchived); closeModal(); };
       $("info-del-history-btn").onclick = () => confirmClearChatModal(cid, curNick || other.name);
-
-      $("toggle-lock-btn").onclick = () => {
-        if (hasLock) {
-          localStorage.removeItem(`pp_lock_${cid}`); state.unlockedChats.delete(cid);
-          playChatSfx("unlock"); showToast("চ্যাট লক সরানো হয়েছে"); closeModal(); updateActiveChatHeader(); renderChatList(true);
-        } else {
-          openModal(`
-            <div class="modal-head"><h3>${ICONS.lock} নতুন ৪-ডিজিট PIN সেট করুন</h3><button class="btn-icon" onclick="closeModal()">${ICONS.close}</button></div>
-            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">চ্যাটটি সুরক্ষিত রাখতে ৪ সংখ্যার একটি গোপন PIN দিন:</p>
-            <input type="password" inputmode="numeric" id="new-chat-pin-input" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
-            <button class="btn btn-primary" style="width:100%; margin-top:14px;" id="confirm-set-pin-btn">PIN সেভ করুন</button>
-          `);
-          const pinInp = $("new-chat-pin-input"); setTimeout(() => pinInp?.focus(), 60);
-          const savePin = () => {
-            const pin = pinInp.value.trim();
-            if (/^\d{4}$/.test(pin)) { localStorage.setItem(`pp_lock_${cid}`, pin); state.unlockedChats.add(cid); playChatSfx("unlock"); showToast("চ্যাট ৪-ডিজিট PIN দিয়ে লক করা হয়েছে"); closeModal(); updateActiveChatHeader(); }
-            else { playChatSfx("error"); showToast("সঠিক ৪ সংখ্যার PIN দিন"); }
-          };
-          $("confirm-set-pin-btn").onclick = savePin; pinInp.onkeydown = (e) => { if (e.key === "Enter") savePin(); };
-        }
-      };
 
       $("view-starred-btn").onclick = () => {
         playChatSfx("tap");
@@ -3520,18 +4112,539 @@
           ${starred.length ? starred.sort((a, b) => b.timestamp - a.timestamp).map((m) => `
             <div class="mini-card" style="cursor:pointer;" onclick="closeModal(); jumpToMessage('${escapeHtml(m.id)}')">
               <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><strong style="color:var(--accent-text);">${escapeHtml(m.senderName)}</strong><span style="color:var(--text-muted);">${formatDateTime(m.timestamp)}</span></div>
-              <p style="font-size:13px;">${escapeHtml((m.type === "wrapped" && !m.wrappedOpened) ? "🎁 সারপ্রাইজ মেসেজ" : (m.text || m.giftData?.title || (m.stickerUrl || m.imageUrl ? "✨ স্টিকার" : "মেসেজ")))}</p>
+              <p style="font-size:13px;">${escapeHtml(getMessagePreviewLabel(m, uid))}</p>
             </div>`).join("") : `<p style="color:var(--text-muted); text-align:center; padding:24px 0; font-size:13px;">কোনো স্টার করা মেসেজ নেই</p>`}
         `);
       };
 
       $("export-chat-btn").onclick = () => {
         playChatSfx("tap");
-        const lines = visibleMsgs.slice().sort((a, b) => a.timestamp - b.timestamp).map((m) => `[${formatDateTime(m.timestamp)}] ${m.senderName}: ${m.deleted ? "(মুছে ফেলা)" : ((m.type === "wrapped" && !m.wrappedOpened) ? "[🎁 সারপ্রাইজ মেসেজ]" : (m.text || m.giftData?.title || "[স্টিকার]"))}`).join("\n");
+        const lines = visibleMsgs.slice().sort((a, b) => a.timestamp - b.timestamp).map((m) => `[${formatDateTime(m.timestamp)}] ${m.senderName}: ${m.deleted ? "(মুছে ফেলা)" : getMessagePreviewLabel(m, uid)}`).join("\n");
         const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines], { type: "text/plain;charset=utf-8" }));
         a.download = `MyMessenger_${other.username}.txt`; a.click(); URL.revokeObjectURL(a.href);
       };
       $("toggle-block-btn").onclick = async () => { await DB.set(`chats/${cid}/meta/blockedBy/${uid}`, isBlocked ? null : true); playChatSfx("tap"); showToast(isBlocked ? "আনব্লক করা হয়েছে" : "ব্লক করা হয়েছে"); closeModal(); updateActiveChatHeader(); };
+    }
+
+    /* ================= AUDIO CALLING ENGINE (WEBRTC + DAILY LIMIT + 1-MIN BOTH-MUTED CUT) ================= */
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getCallQuotaInfo() {
+      const uid = state.currentUser?.uid, today = getTodayDateKey();
+      let dbUsed = 0, lsUsed = 0;
+      const q = state.currentUser?.callQuota;
+      if (q && q.date === today) dbUsed = Number(q.count || 0);
+      if (uid) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(`pp_call_quota_${uid}`) || "null");
+          if (raw && raw.date === today) lsUsed = Number(raw.count || 0);
+        } catch {}
+      }
+      const used = Math.max(dbUsed, lsUsed);
+      return { used, remaining: Math.max(0, DAILY_CALL_LIMIT - used), today };
+    }
+
+    async function incrementCallQuota() {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.uid, { used, today } = getCallQuotaInfo();
+      const next = { date: today, count: used + 1 };
+      state.currentUser.callQuota = next;
+      try { localStorage.setItem(`pp_call_quota_${uid}`, JSON.stringify(next)); } catch {}
+      await DB.set(`users/${uid}/callQuota`, next);
+      updateActiveChatHeader();
+    }
+
+    function startRingtoneLoop(kind = "out") {
+      stopRingtoneLoop();
+      const ringOnce = () => {
+        if (isSnakeMode || localStorage.getItem("pp_sound_muted") === "true") return;
+        if (kind === "in") {
+          playSynthNote(659.25, 680, 0.16, "sine", 0.28, 0);
+          playSynthNote(880, 920, 0.22, "triangle", 0.26, 0.14);
+        } else {
+          playSynthNote(440, 440, 0.35, "sine", 0.15, 0);
+        }
+      };
+      ringOnce();
+      callState.ringtoneTimer = setInterval(ringOnce, kind === "in" ? 2100 : 2600);
+    }
+
+    function stopRingtoneLoop() {
+      if (callState.ringtoneTimer) { clearInterval(callState.ringtoneTimer); callState.ringtoneTimer = null; }
+    }
+
+    function cleanupCallResources(hideOverlay = true) {
+      stopRingtoneLoop();
+      clearTimeout(callState.ringTimeoutTimer); callState.ringTimeoutTimer = null;
+      clearInterval(callState.callTickTimer); callState.callTickTimer = null;
+      if (callState.pc) {
+        try { callState.pc.onicecandidate = null; callState.pc.ontrack = null; callState.pc.onconnectionstatechange = null; callState.pc.close(); } catch {}
+        callState.pc = null;
+      }
+      if (callState.localStream) {
+        try { callState.localStream.getTracks().forEach((t) => t.stop()); } catch {}
+        callState.localStream = null;
+      }
+      const remAudio = $("remote-call-audio");
+      if (remAudio) remAudio.srcObject = null;
+      if (hideOverlay) $("call-overlay")?.classList.add("hidden");
+      Object.assign(callState, {
+        activeCid: null, callId: null, isCaller: false, partnerUid: null,
+        status: "idle", isMuted: false, remoteDescSet: false,
+        connectedAt: 0, localBothMutedFallbackAt: null, endingLock: false
+      });
+      callState.processedRemoteIce.clear();
+    }
+
+    async function logCallHistoryMessage(cid, cId, callStatus, callerId, durationSec = 0) {
+      if (!cid || !cId || callState.loggedCallIds.has(cId) || !state.currentUser) return;
+      callState.loggedCallIds.add(cId);
+      const mid = DB.genKey();
+      const uid = state.currentUser.uid;
+      const isMissed = callStatus === "missed" || callStatus === "declined";
+      const preview = isMissed ? "📞 মিসড অডিও কল" : `📞 অডিও কল (${formatCallDurationBn(durationSec)})`;
+      await DB.set(`chats/${cid}/messages/${mid}`, {
+        id: mid, senderId: callerId, senderName: state.usersMap[callerId]?.name || state.currentUser.name,
+        text: preview, type: "call", callStatus, callerId, durationSec,
+        seenBy: { [uid]: true }, timestamp: Date.now()
+      });
+      await DB.update(`chats/${cid}/meta`, { lastMessage: preview, lastMessageTime: Date.now(), lastSenderId: callerId });
+    }
+
+    function gatherIceWithTimeout(pc, iceList, ms = 1100) {
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        const t = setTimeout(finish, ms);
+        const orig = pc.onicegatheringstatechange;
+        pc.onicegatheringstatechange = () => {
+          if (typeof orig === "function") orig();
+          if (pc.iceGatheringState === "complete") { clearTimeout(t); finish(); }
+        };
+        if (pc.iceGatheringState === "complete") { clearTimeout(t); finish(); }
+      });
+    }
+
+    function createPeerConnection(cid, localIceArr, isCallerSide) {
+      const pc = new RTCPeerConnection({
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" }
+        ]
+      });
+      pc.onicecandidate = (ev) => {
+        if (ev.candidate) localIceArr.push(ev.candidate.toJSON());
+      };
+      pc.ontrack = (ev) => {
+        const audioEl = $("remote-call-audio");
+        if (audioEl && ev.streams?.[0]) {
+          audioEl.srcObject = ev.streams[0];
+          audioEl.play().catch(() => {});
+        }
+      };
+      pc.onconnectionstatechange = () => {
+        if (pc.connectionState === "failed" && callState.activeCid === cid) {
+          showToast("নেটওয়ার্ক সমস্যার কারণে কল সংযোগ বিচ্ছিন্ন হয়েছে");
+          endActiveCall("hangup");
+        }
+      };
+      return pc;
+    }
+
+    async function applyRemoteIceCandidates(pc, arr) {
+      if (!pc || !Array.isArray(arr)) return;
+      for (const c of arr) {
+        const key = JSON.stringify(c);
+        if (callState.processedRemoteIce.has(key)) continue;
+        callState.processedRemoteIce.add(key);
+        try { await pc.addIceCandidate(new RTCIceCandidate(c)); } catch {}
+      }
+    }
+
+    window.startAudioCall = async (cid) => {
+      if (!cid || !state.currentUser) return;
+      if (callState.status !== "idle") return showToast("ইতিমধ্যেই একটি কল চালু আছে");
+      const uid = state.currentUser.uid, meta = state.chats[cid]?.meta, other = getOtherParticipant(cid);
+      if (!meta || !other) return;
+      if (!areFriends(other.uid)) { playChatSfx("error"); return showToast("কল করার আগে ফ্রেন্ড হতে হবে"); }
+      if (meta.blockedBy?.[uid] || meta.blockedBy?.[other.uid]) { playChatSfx("error"); return showToast("এই চ্যাটটি ব্লক করা আছে"); }
+
+      const quota = getCallQuotaInfo();
+      if (quota.remaining <= 0) {
+        playChatSfx("error");
+        return showToast(`আজকের দৈনিক কল লিমিট (${toBnNumber(DAILY_CALL_LIMIT)}টি) শেষ! আগামীকাল আবার কল করতে পারবেন।`);
+      }
+
+      const existing = state.callsMap[cid];
+      if (existing && (existing.status === "ringing" || existing.status === "connected") && (Date.now() - (existing.createdAt || 0) < 45000)) {
+        return showToast("এই চ্যাটে ইতিমধ্যেই একটি কল চলছে");
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia || typeof RTCPeerConnection === "undefined") {
+        playChatSfx("error");
+        return showToast("আপনার ব্রাউজারে অডিও কল সাপোর্ট করছে না (HTTPS প্রয়োজন)");
+      }
+
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch {
+        playChatSfx("error");
+        return showToast("অডিও কলের জন্য মাইক্রোফোন অনুমতি (Permission) দিন");
+      }
+
+
+      const cId = DB.genKey();
+      const localIce = [];
+      const pc = createPeerConnection(cid, localIce, true);
+      stream.getTracks().forEach((tr) => pc.addTrack(tr, stream));
+
+      Object.assign(callState, {
+        activeCid: cid, callId: cId, isCaller: true, partnerUid: other.uid,
+        status: "ringing-out", isMuted: false, pc, localStream: stream,
+        remoteDescSet: false, connectedAt: 0, localBothMutedFallbackAt: null, endingLock: false
+      });
+      callState.processedRemoteIce.clear();
+
+      renderCallOverlay();
+      startRingtoneLoop("out");
+
+      try {
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await gatherIceWithTimeout(pc, localIce, 1100);
+
+        if (callState.activeCid !== cid || callState.callId !== cId) return;
+
+        await DB.set(`calls/${cid}`, {
+          callId: cId, callerId: uid, callerName: state.currentUser.name, calleeId: other.uid,
+          status: "ringing", createdAt: Date.now(),
+          offer: { type: offer.type, sdp: offer.sdp },
+          callerIce: [...localIce],
+          muted: { [uid]: false, [other.uid]: false },
+          bothMutedSince: null
+        });
+
+        setTimeout(() => {
+          if (callState.activeCid === cid && callState.callId === cId && localIce.length > 0) {
+            DB.update(`calls/${cid}`, { callerIce: [...localIce] }).catch(() => {});
+          }
+        }, 2400);
+
+        callState.ringTimeoutTimer = setTimeout(() => {
+          if (callState.activeCid === cid && callState.callId === cId && callState.status === "ringing-out") {
+            showToast("উত্তর পাওয়া যায়নি (মিসড কল)");
+            endActiveCall("missed");
+          }
+        }, CALL_RING_TIMEOUT_MS);
+      } catch {
+        cleanupCallResources(true);
+        showToast("কল শুরু করতে সমস্যা হয়েছে");
+      }
+    };
+
+    window.acceptIncomingCall = async () => {
+      const cid = callState.activeCid, cId = callState.callId;
+      if (!cid || !cId || callState.status !== "ringing-in") return;
+      const callData = state.callsMap[cid];
+      if (!callData || callData.callId !== cId || callData.status !== "ringing") {
+        cleanupCallResources(true);
+        return showToast("কলটি ইতিমধ্যেই কেটে গেছে");
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia || typeof RTCPeerConnection === "undefined") {
+        playChatSfx("error");
+        showToast("মাইক্রোফোন বা WebRTC সাপোর্ট করছে না");
+        return declineIncomingCall();
+      }
+
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch {
+        playChatSfx("error");
+        showToast("কল রিসিভ করতে মাইক্রোফোন অনুমতি প্রয়োজন");
+        return declineIncomingCall();
+      }
+
+      stopRingtoneLoop();
+      clearTimeout(callState.ringTimeoutTimer);
+
+      const uid = state.currentUser.uid;
+      const localIce = [];
+      const pc = createPeerConnection(cid, localIce, false);
+      stream.getTracks().forEach((tr) => pc.addTrack(tr, stream));
+
+      Object.assign(callState, {
+        status: "connected", isMuted: false, pc, localStream: stream,
+        remoteDescSet: true, connectedAt: Date.now(), localBothMutedFallbackAt: null
+      });
+
+      try {
+        await pc.setRemoteDescription(new RTCSessionDescription(callData.offer));
+        await applyRemoteIceCandidates(pc, callData.callerIce);
+
+        const answer = await pc.createAnswer();
+        await pc.setLocalDescription(answer);
+        await gatherIceWithTimeout(pc, localIce, 1100);
+
+        if (callState.activeCid !== cid || callState.callId !== cId) return;
+
+        await DB.update(`calls/${cid}`, {
+          status: "connected", connectedAt: callState.connectedAt,
+          answer: { type: answer.type, sdp: answer.sdp },
+          calleeIce: [...localIce],
+          [`muted/${uid}`]: false,
+          bothMutedSince: null
+        });
+
+        setTimeout(() => {
+          if (callState.activeCid === cid && callState.callId === cId && localIce.length > 0) {
+            DB.update(`calls/${cid}`, { calleeIce: [...localIce] }).catch(() => {});
+          }
+        }, 2400);
+
+        startConnectedCallTick();
+        renderCallOverlay();
+      } catch {
+        showToast("কলে জয়েন করতে সমস্যা হয়েছে");
+        endActiveCall("hangup");
+      }
+    };
+
+    window.declineIncomingCall = () => {
+      playChatSfx("tap");
+      endActiveCall("declined");
+    };
+
+    window.toggleCallMute = async () => {
+      if (callState.status !== "connected" || !callState.activeCid || !state.currentUser) return;
+      const cid = callState.activeCid, uid = state.currentUser.uid;
+      callState.isMuted = !callState.isMuted;
+      if (callState.localStream) {
+        callState.localStream.getAudioTracks().forEach((t) => { t.enabled = !callState.isMuted; });
+      }
+      playChatSfx("tap");
+
+      const cur = state.callsMap[cid] || {};
+      const otherMuted = Boolean(cur.muted?.[callState.partnerUid]);
+      const updates = { [`muted/${uid}`]: callState.isMuted };
+
+      if (callState.isMuted && otherMuted) {
+        const since = cur.bothMutedSince || Date.now();
+        callState.localBothMutedFallbackAt = since;
+        updates.bothMutedSince = since;
+      } else {
+        callState.localBothMutedFallbackAt = null;
+        updates.bothMutedSince = null;
+      }
+
+      renderCallOverlay();
+      await DB.update(`calls/${cid}`, updates).catch(() => {});
+    };
+
+    window.endActiveCall = async (reason = "hangup") => {
+      if (callState.endingLock || !callState.activeCid) return;
+      callState.endingLock = true;
+
+      const cid = callState.activeCid;
+      const cId = callState.callId;
+      const wasConnected = callState.status === "connected";
+      const started = callState.connectedAt;
+      const callerId = callState.isCaller ? state.currentUser?.uid : callState.partnerUid;
+      const durSec = wasConnected && started ? Math.max(1, Math.round((Date.now() - started) / 1000)) : 0;
+      const finalReason = (wasConnected && (reason === "missed" || reason === "declined")) ? "hangup" : reason;
+
+      cleanupCallResources(true);
+
+      await DB.update(`calls/${cid}`, {
+        status: "ended", endReason: finalReason, endedAt: Date.now(), bothMutedSince: null
+      }).catch(() => {});
+
+      const logStatus = finalReason === "both_muted" ? "both_muted" : (wasConnected ? "completed" : finalReason);
+      await logCallHistoryMessage(cid, cId, logStatus, callerId, durSec).catch(() => {});
+
+      if (finalReason === "both_muted") showToast("দুজনেই ১ মিনিটের বেশি মিউট থাকায় কল কেটে গেছে");
+    };
+
+    function startConnectedCallTick() {
+      clearInterval(callState.callTickTimer);
+      callState.callTickTimer = setInterval(() => {
+        if (callState.status !== "connected" || !callState.activeCid) return;
+        const elapsedSec = Math.max(0, Math.floor((Date.now() - callState.connectedAt) / 1000));
+        const timerEl = $("call-timer-text");
+        if (timerEl) timerEl.textContent = formatCallDurationBn(elapsedSec);
+
+        const cur = state.callsMap[callState.activeCid];
+        const myMuted = callState.isMuted;
+        const partnerMuted = Boolean(cur?.muted?.[callState.partnerUid]);
+        const warnEl = $("call-mute-warn-slot");
+
+        if (myMuted && partnerMuted) {
+          const since = cur?.bothMutedSince || callState.localBothMutedFallbackAt || Date.now();
+          if (!callState.localBothMutedFallbackAt) callState.localBothMutedFallbackAt = since;
+          const mutedElapsed = Date.now() - since;
+          const remSec = Math.max(0, Math.ceil((BOTH_MUTED_CUT_MS - mutedElapsed) / 1000));
+          if (warnEl) {
+            warnEl.className = "call-mute-warn";
+            warnEl.textContent = `🔇 উভয়েই মিউট • ${toBnNumber(remSec)} সেকেন্ড পর কল কেটে যাবে`;
+          }
+          if (mutedElapsed >= BOTH_MUTED_CUT_MS) {
+            endActiveCall("both_muted");
+          }
+        } else {
+          callState.localBothMutedFallbackAt = null;
+          if (warnEl) { warnEl.className = "hidden"; warnEl.textContent = ""; }
+        }
+      }, 1000);
+    }
+
+    function checkIncomingCallsSnapshot() {
+      if (isSnakeMode || !state.currentUser || callState.status !== "idle") return;
+      const uid = state.currentUser.uid, now = Date.now();
+      for (const [cid, c] of Object.entries(state.callsMap || {})) {
+        if (!c || c.calleeId !== uid || c.status !== "ringing") continue;
+        if (now - (c.createdAt || 0) > 35000) continue;
+        if (!state.chats[cid]?.meta) continue;
+        const meta = state.chats[cid].meta;
+        if (meta.blockedBy?.[uid] || meta.blockedBy?.[c.callerId]) continue;
+
+        Object.assign(callState, {
+          activeCid: cid, callId: c.callId, isCaller: false, partnerUid: c.callerId,
+          status: "ringing-in", isMuted: false, remoteDescSet: false,
+          connectedAt: 0, localBothMutedFallbackAt: null, endingLock: false
+        });
+        callState.processedRemoteIce.clear();
+
+        startRingtoneLoop("in");
+        renderCallOverlay();
+
+        callState.ringTimeoutTimer = setTimeout(() => {
+          if (callState.activeCid === cid && callState.callId === c.callId && callState.status === "ringing-in") {
+            cleanupCallResources(true);
+          }
+        }, 35000);
+        break;
+      }
+    }
+
+    async function handleCallsSnapshot() {
+      if (!state.currentUser) return;
+      if (callState.status === "idle") {
+        checkIncomingCallsSnapshot();
+        return;
+      }
+
+      const cid = callState.activeCid;
+      if (!cid) return;
+      const cur = state.callsMap[cid];
+      if (!cur || (cur.callId && cur.callId !== callState.callId)) return;
+
+      if (cur.status === "ended") {
+        const wasConnected = callState.status === "connected";
+        const reason = cur.endReason || "hangup";
+        cleanupCallResources(true);
+        if (reason === "declined") showToast("কলটি রিসিভ করা হয়নি");
+        else if (reason === "missed") showToast("উত্তর পাওয়া যায়নি (মিসড কল)");
+        else if (reason === "both_muted") showToast("দুজনেই ১ মিনিটের বেশি মিউট থাকায় কল কেটে গেছে");
+        else if (wasConnected) showToast("কল শেষ হয়েছে");
+        return;
+      }
+
+      if (cur.status === "connected") {
+        if (callState.isCaller && callState.status === "ringing-out" && cur.answer && !callState.remoteDescSet && callState.pc) {
+          callState.remoteDescSet = true;
+          clearTimeout(callState.ringTimeoutTimer);
+          stopRingtoneLoop();
+          callState.status = "connected";
+          callState.connectedAt = cur.connectedAt || Date.now();
+          try {
+            await callState.pc.setRemoteDescription(new RTCSessionDescription(cur.answer));
+            await applyRemoteIceCandidates(callState.pc, cur.calleeIce);
+          } catch {}
+          startConnectedCallTick();
+          await incrementCallQuota();
+        }
+        if (callState.pc && callState.remoteDescSet) {
+          const remoteArr = callState.isCaller ? cur.calleeIce : cur.callerIce;
+          await applyRemoteIceCandidates(callState.pc, remoteArr);
+        }
+        renderCallOverlay();
+      }
+    }
+
+    function renderCallOverlay() {
+      const overlay = $("call-overlay");
+      if (!overlay) return;
+      if (callState.status === "idle" || isSnakeMode) {
+        overlay.classList.add("hidden");
+        return;
+      }
+      const cid = callState.activeCid, meta = state.chats[cid]?.meta || {};
+      const partner = state.usersMap[callState.partnerUid] || { name: "সঙ্গী", avatar: "💜", avatarColor: "#6d28d9" };
+      const displayName = meta.nicknames?.[partner.uid] || partner.name;
+      const cur = state.callsMap[cid] || {};
+      const partnerMuted = Boolean(cur.muted?.[callState.partnerUid]);
+      const bothMuted = callState.status === "connected" && callState.isMuted && partnerMuted;
+
+      let statusHtml = "";
+      if (callState.status === "ringing-out") statusHtml = `<div class="call-status-text">রিং হচ্ছে...</div>`;
+      else if (callState.status === "ringing-in") statusHtml = `<div class="call-status-text">ইনকামিং অডিও কল...</div>`;
+      else statusHtml = `<div class="call-status-text" id="call-timer-text">${formatCallDurationBn(Math.max(0, Math.floor((Date.now() - callState.connectedAt) / 1000)))}</div>`;
+
+      let muteWarnHtml = `<div id="call-mute-warn-slot" class="hidden"></div>`;
+      if (bothMuted) {
+        const since = cur.bothMutedSince || callState.localBothMutedFallbackAt || Date.now();
+        const rem = Math.max(0, Math.ceil((BOTH_MUTED_CUT_MS - (Date.now() - since)) / 1000));
+        muteWarnHtml = `<div id="call-mute-warn-slot" class="call-mute-warn">🔇 উভয়েই মিউট • ${toBnNumber(rem)} সেকেন্ড পর কল কেটে যাবে</div>`;
+      }
+
+      let controlsHtml = "";
+      if (callState.status === "ringing-in") {
+        controlsHtml = `
+          <div>
+            <button type="button" class="call-btn-circle call-btn-accept" onclick="acceptIncomingCall()" title="রিসিভ করুন">${ICONS.phone}</button>
+            <div class="call-btn-lbl">রিসিভ</div>
+          </div>
+          <div>
+            <button type="button" class="call-btn-circle call-btn-decline" onclick="declineIncomingCall()" title="কেটে দিন">${ICONS.phoneOff}</button>
+            <div class="call-btn-lbl">কেটে দিন</div>
+          </div>`;
+      } else if (callState.status === "ringing-out") {
+        controlsHtml = `
+          <div>
+            <button type="button" class="call-btn-circle call-btn-decline" onclick="endActiveCall('missed')" title="কল বাতিল করুন">${ICONS.phoneOff}</button>
+            <div class="call-btn-lbl">বাতিল করুন</div>
+          </div>`;
+      } else {
+        controlsHtml = `
+          <div>
+            <button type="button" class="call-btn-circle call-btn-mute ${callState.isMuted ? "muted" : ""}" onclick="toggleCallMute()" title="মিউট / আনমিউট">${callState.isMuted ? ICONS.micOff : ICONS.micOn}</button>
+            <div class="call-btn-lbl">${callState.isMuted ? "আনমিউট" : "মিউট"}</div>
+          </div>
+          <div>
+            <button type="button" class="call-btn-circle call-btn-decline" onclick="endActiveCall('hangup')" title="কল কাটুন">${ICONS.phoneOff}</button>
+            <div class="call-btn-lbl">কল কাটুন</div>
+          </div>`;
+      }
+
+      overlay.classList.remove("hidden");
+      overlay.innerHTML = `
+        <div class="call-card">
+          <div class="call-avatar-rings">
+            ${callState.status !== "connected" ? `<div class="call-pulse-ring"></div><div class="call-pulse-ring"></div>` : ""}
+            ${avatarMarkup(partner, "call-avatar-core")}
+          </div>
+          <div class="call-partner-name">${escapeHtml(displayName)}</div>
+          ${statusHtml}
+          ${callState.status === "connected" && partnerMuted ? `<div class="call-partner-muted-tag">🔇 ${escapeHtml(displayName.split(" ")[0])} মিউট করেছেন</div>` : ""}
+          ${muteWarnHtml}
+          <div class="call-controls-row">${controlsHtml}</div>
+        </div>
+      `;
     }
 
     /* ================= MEMORIES, EXPIRY & PROFILE ================= */
@@ -3544,7 +4657,7 @@
         (starred.length ? starred.map((m) => `
           <div class="mini-card" style="cursor:pointer;" onclick="openMemoryMessage('${escapeHtml(cid)}', '${escapeHtml(m.id)}')">
             <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:4px;"><strong style="color:var(--accent-text);">${escapeHtml(m.senderName)}</strong><span style="color:var(--text-muted);">${formatDateTime(m.timestamp)}</span></div>
-            <p style="font-size:13px; color:var(--text-primary);">${escapeHtml((m.type === "wrapped" && !m.wrappedOpened) ? "🎁 সারপ্রাইজ মেসেজ" : (m.text || m.giftData?.title || (m.stickerUrl || m.imageUrl ? "✨ স্টিকার" : "মেসেজ")))}</p>
+            <p style="font-size:13px; color:var(--text-primary);">${escapeHtml(getMessagePreviewLabel(m, uid))}</p>
           </div>`).join("") : `<div class="mini-card" style="text-align:center; color:var(--text-muted); font-size:12.5px; line-height:1.55;">গুরুত্বপূর্ণ কোনো মেসেজ বা গিফট স্টার (★) করলে এখানে জমা থাকবে।</div>`);
     }
 
@@ -3657,6 +4770,7 @@
       $("settings-sound-btn").onclick = () => { const m = !(localStorage.getItem("pp_sound_muted") === "true"); localStorage.setItem("pp_sound_muted", String(m)); if (!m) playNotificationSound(); renderSettingsPanel(); };
       $("logout-btn").onclick = async () => {
         clearActivityIndicator();
+        if (callState.activeCid) await endActiveCall(callState.status === "connected" ? "hangup" : "missed");
         await DB.update(`users/${u.uid}`, { online: false, playingGame: false, lastSeen: Date.now() });
         if (localStorage.getItem("purplepulse_demo_uid")) { localStorage.removeItem("purplepulse_demo_uid"); showAuthScreen(); }
         else if (state.isFirebase && state.fbAuth) await signOut(state.fbAuth);
@@ -3673,4 +4787,4 @@
     initBackend();
   </script>
 </body>
-</html>
+</html>1
